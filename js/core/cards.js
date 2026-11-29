@@ -245,6 +245,17 @@ Object.assign(ART, {
     <path d="M130 300 L330 250" stroke="#e8e0c8" stroke-width="16" stroke-linecap="round"/>
     <path d="M350 310 C390 250 400 180 360 120 C340 170 330 240 350 310" fill="#c8551e" stroke="#6a2a0a" stroke-width="5"/>
     <circle cx="190" cy="320" r="16" fill="none" stroke="#c9963e" stroke-width="7"/>`,
+  brindille: u => `
+    <ellipse cx="250" cy="360" rx="130" ry="18" fill="#000" opacity=".25"/>
+    <path d="M200 200 C190 260 180 320 190 345 L310 345 C320 320 310 260 300 200 Z" fill="url(#${u}cloth)" stroke="#4a1a1a" stroke-width="6"/>
+    <path d="M200 215 C170 235 150 270 145 300" stroke="#e8d0a8" stroke-width="22" stroke-linecap="round"/>
+    <path d="M300 215 C312 225 318 232 320 238" stroke="#e8d0a8" stroke-width="22" stroke-linecap="round"/>
+    <path d="M316 228 l10 12 M322 222 l12 8" stroke="#8a6a4a" stroke-width="4"/>
+    <circle cx="250" cy="160" r="48" fill="#efdcb8" stroke="#6a4a2a" stroke-width="6"/>
+    <g stroke="#6b4a2b" stroke-width="7" stroke-linecap="round" fill="none"><path d="M215 125 L190 85 M235 115 L228 70 M260 113 L270 68 M282 122 L310 85 M222 118 L205 92"/></g>
+    <g fill="#3a2a1a"><circle cx="234" cy="158" r="6"/><circle cx="266" cy="158" r="6"/></g>
+    <path d="M232 182 C245 192 258 192 270 182" stroke="#8a2a2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M220 240 h60 M225 280 h50" stroke="#f0c0a0" stroke-width="4" stroke-dasharray="8 6"/>`,
   // ressources (R-xx) et butin
   fagot: u => `
     <ellipse cx="250" cy="355" rx="170" ry="20" fill="#000" opacity=".25"/>

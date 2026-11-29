@@ -84,9 +84,12 @@ def where(prefix):
         chain = [IF(AT('lise', cell), [toast(f'{prefix} : <b>{txt}</b> (tuile <b>{code}</b>).<br><i>Notez-le.</i>', 8000), setf('liseReperee'), counter('indices')], chain)]
     return IF(F('liseReveillee'), [toast('Lise est déjà avec vous.')], chain)
 
-lise_cond = ANY(*[c for i, cell in enumerate(LISE_PATH[:-1]) for c in (
-    ALL(AT('lise', cell), GLAS(LISE_T[i]), PSIZE(2)),
-    ALL(AT('lise', cell), GLAS(LISE_T[i] + 2)))])
+# l'horaire suit la difficulté : Facile +2 glas de répit, Difficile −1 ; et 2 glas de répit en solo
+def DIFF(d): return {'type': 'difficulty', 'level': d}
+LISE_OFF = {'facile': 2, 'normal': 0, 'difficile': -1}
+lise_cond = ANY(*[c for i, cell in enumerate(LISE_PATH[:-1]) for d, off in LISE_OFF.items() for c in (
+    ALL(AT('lise', cell), DIFF(d), GLAS(max(1, LISE_T[i] + off)), PSIZE(2)),
+    ALL(AT('lise', cell), DIFF(d), GLAS(max(1, LISE_T[i] + off) + 2)))])
 
 # ------------------------------------------------------------------ objets
 items = {
@@ -98,7 +101,7 @@ items = {
     'barque': {'name': 'Barque de Grève-Basse', 'icon': 'map', 'code': 'O-11', 'type': 'equip', 'art': 'barque',
                'desc': "Une barque de passeur, goudronnée, avec sa gaffe. Pour l'eau libre entre les glaces.",
                'effect': "Le groupe traverse l'eau libre (Agilité) et résiste au tourbillon de la Fosse. Rendue en fin d'étape."},
-    'brindille': {'name': 'Brindille', 'icon': 'person', 'code': 'O-12', 'type': 'quete', 'art': 'poupee',
+    'brindille': {'name': 'Brindille', 'icon': 'person', 'code': 'O-12', 'type': 'quete', 'art': 'brindille',
                   'desc': "La poupée de chiffon de Lise. Elle dort avec, d'habitude.",
                   'effect': "Mettez-la dans les mains de Lise endormie : elle se réveille, sans jet de dés."},
     'crampons': {'name': 'Crampons du meunier', 'icon': 'shield', 'code': 'O-13', 'type': 'equip', 'art': 'crampons',

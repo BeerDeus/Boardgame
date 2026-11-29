@@ -2986,6 +2986,50 @@
          "cell": "6,2"
         },
         {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 3
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,2"
+        },
+        {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 5
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,2"
+        },
+        {
+         "type": "difficulty",
+         "level": "normal"
+        },
+        {
          "type": "glas",
          "n": 1
         },
@@ -3004,6 +3048,50 @@
          "cell": "6,2"
         },
         {
+         "type": "difficulty",
+         "level": "normal"
+        },
+        {
+         "type": "glas",
+         "n": 3
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,2"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 1
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,2"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
          "type": "glas",
          "n": 3
         }
@@ -3016,6 +3104,50 @@
          "type": "walkerAt",
          "cast": "lise",
          "cell": "6,3"
+        },
+        {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 6
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,3"
+        },
+        {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 8
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,3"
+        },
+        {
+         "type": "difficulty",
+         "level": "normal"
         },
         {
          "type": "glas",
@@ -3036,6 +3168,10 @@
          "cell": "6,3"
         },
         {
+         "type": "difficulty",
+         "level": "normal"
+        },
+        {
          "type": "glas",
          "n": 6
         }
@@ -3047,7 +3183,91 @@
         {
          "type": "walkerAt",
          "cast": "lise",
+         "cell": "6,3"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 3
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,3"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 5
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
          "cell": "7,3"
+        },
+        {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 9
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,3"
+        },
+        {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 11
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,3"
+        },
+        {
+         "type": "difficulty",
+         "level": "normal"
         },
         {
          "type": "glas",
@@ -3068,6 +3288,10 @@
          "cell": "7,3"
         },
         {
+         "type": "difficulty",
+         "level": "normal"
+        },
+        {
          "type": "glas",
          "n": 9
         }
@@ -3079,7 +3303,91 @@
         {
          "type": "walkerAt",
          "cast": "lise",
+         "cell": "7,3"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 6
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,3"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 8
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
          "cell": "7,4"
+        },
+        {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 12
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,4"
+        },
+        {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 14
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,4"
+        },
+        {
+         "type": "difficulty",
+         "level": "normal"
         },
         {
          "type": "glas",
@@ -3100,6 +3408,10 @@
          "cell": "7,4"
         },
         {
+         "type": "difficulty",
+         "level": "normal"
+        },
+        {
          "type": "glas",
          "n": 12
         }
@@ -3111,7 +3423,91 @@
         {
          "type": "walkerAt",
          "cast": "lise",
+         "cell": "7,4"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 9
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,4"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 11
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
          "cell": "7,5"
+        },
+        {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 15
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,5"
+        },
+        {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 17
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,5"
+        },
+        {
+         "type": "difficulty",
+         "level": "normal"
         },
         {
          "type": "glas",
@@ -3132,6 +3528,10 @@
          "cell": "7,5"
         },
         {
+         "type": "difficulty",
+         "level": "normal"
+        },
+        {
          "type": "glas",
          "n": 15
         }
@@ -3143,7 +3543,91 @@
         {
          "type": "walkerAt",
          "cast": "lise",
+         "cell": "7,5"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 12
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,5"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 14
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
          "cell": "7,6"
+        },
+        {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 18
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,6"
+        },
+        {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 20
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,6"
+        },
+        {
+         "type": "difficulty",
+         "level": "normal"
         },
         {
          "type": "glas",
@@ -3164,6 +3648,10 @@
          "cell": "7,6"
         },
         {
+         "type": "difficulty",
+         "level": "normal"
+        },
+        {
          "type": "glas",
          "n": 18
         }
@@ -3175,7 +3663,91 @@
         {
          "type": "walkerAt",
          "cast": "lise",
+         "cell": "7,6"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 15
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,6"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 17
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
          "cell": "7,7"
+        },
+        {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 21
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,7"
+        },
+        {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 23
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,7"
+        },
+        {
+         "type": "difficulty",
+         "level": "normal"
         },
         {
          "type": "glas",
@@ -3196,8 +3768,52 @@
          "cell": "7,7"
         },
         {
+         "type": "difficulty",
+         "level": "normal"
+        },
+        {
          "type": "glas",
          "n": 21
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,7"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 18
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "7,7"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 20
         }
        ]
       },
@@ -3210,8 +3826,12 @@
          "cell": "6,7"
         },
         {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
          "type": "glas",
-         "n": 21
+         "n": 23
         },
         {
          "type": "partySize",
@@ -3228,40 +3848,212 @@
          "cell": "6,7"
         },
         {
-         "type": "glas",
-         "n": 23
-        }
-       ]
-      },
-      {
-       "type": "all",
-       "conds": [
-        {
-         "type": "walkerAt",
-         "cast": "lise",
-         "cell": "6,6"
-        },
-        {
-         "type": "glas",
-         "n": 23
-        },
-        {
-         "type": "partySize",
-         "n": 2
-        }
-       ]
-      },
-      {
-       "type": "all",
-       "conds": [
-        {
-         "type": "walkerAt",
-         "cast": "lise",
-         "cell": "6,6"
+         "type": "difficulty",
+         "level": "facile"
         },
         {
          "type": "glas",
          "n": 25
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,7"
+        },
+        {
+         "type": "difficulty",
+         "level": "normal"
+        },
+        {
+         "type": "glas",
+         "n": 21
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,7"
+        },
+        {
+         "type": "difficulty",
+         "level": "normal"
+        },
+        {
+         "type": "glas",
+         "n": 23
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,7"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 20
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,7"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 22
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,6"
+        },
+        {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 25
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,6"
+        },
+        {
+         "type": "difficulty",
+         "level": "facile"
+        },
+        {
+         "type": "glas",
+         "n": 27
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,6"
+        },
+        {
+         "type": "difficulty",
+         "level": "normal"
+        },
+        {
+         "type": "glas",
+         "n": 23
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,6"
+        },
+        {
+         "type": "difficulty",
+         "level": "normal"
+        },
+        {
+         "type": "glas",
+         "n": 25
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,6"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 22
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,6"
+        },
+        {
+         "type": "difficulty",
+         "level": "difficile"
+        },
+        {
+         "type": "glas",
+         "n": 24
         }
        ]
       }
@@ -3817,7 +4609,7 @@
    "icon": "person",
    "code": "O-12",
    "type": "quete",
-   "art": "poupee",
+   "art": "brindille",
    "desc": "La poupée de chiffon de Lise. Elle dort avec, d'habitude.",
    "effect": "Mettez-la dans les mains de Lise endormie : elle se réveille, sans jet de dés."
   },

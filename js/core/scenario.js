@@ -251,7 +251,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
   const g = {
     flag: k => !!S.flags[k], set: (k, v = true) => { S.flags[k] = v; },
     // --- lecture de l'état (conditions de l'éditeur)
-    activeId: () => active(), skillOf, hpOf: id => S.figs[id]?.hp ?? 0, maxHpOf: id => def(id)?.hp ?? 0, partySize: () => S.party.length, round: () => S.round, glasNow: () => S.glas,
+    activeId: () => active(), skillOf, hpOf: id => S.figs[id]?.hp ?? 0, maxHpOf: id => def(id)?.hp ?? 0, partySize: () => S.party.length, difficulty: () => S.difficulty, round: () => S.round, glasNow: () => S.glas,
     isNight: () => S.tod === 'night', counterOf: k => S.counters[k] || 0,
     /** {héros} → nom du héros actif */
     fill: t => String(t ?? '').replace(/\{h[ée]ros\}|\{hero\}/gi, activeDef()?.name || 'vous'),

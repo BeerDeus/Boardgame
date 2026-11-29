@@ -71,6 +71,7 @@ export const CONDS = {
   hpBelow:   { label: 'PV du héros actif ≤', fields: [['n', 'number', 3, 'PV']] },
   wounded:   { label: 'Le héros actif est blessé', fields: [] },
   partySize: { label: 'Nombre de héros ≥', fields: [['n', 'number', 2, 'Au moins']] },
+  difficulty: { label: 'Difficulté choisie', fields: [['level', 'diff', 'normal', 'Difficulté']] },
   round:     { label: 'Manche ≥', fields: [['n', 'number', 3, 'Manche']] },
   glas:      { label: 'Glas ≥', fields: [['n', 'number', 5, 'Glas']] },
   night:     { label: 'C\'est la nuit', fields: [] },
@@ -121,6 +122,7 @@ export function evalCond(c, g) {
     case 'hpBelow': return g.hpOf(g.activeId()) <= (+c.n || 0);
     case 'wounded': return g.hpOf(g.activeId()) < g.maxHpOf(g.activeId());
     case 'partySize': return g.partySize() >= (+c.n || 1);
+    case 'difficulty': return (g.difficulty?.() || 'normal') === (c.level || 'normal');
     case 'round': return g.round() >= (+c.n || 1);
     case 'glas': return g.glasNow() >= (+c.n || 1);
     case 'night': return g.isNight();
