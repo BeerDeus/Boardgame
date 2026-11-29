@@ -7625,13 +7625,6 @@
        },
        "next": "menu2"
       }
-     ],
-     "effects": [
-      {
-       "type": "set",
-       "flag": "gaspardVu",
-       "value": true
-      }
      ]
     },
     "menu2": {
@@ -7643,6 +7636,13 @@
      "s": "gaspard",
      "t": "Parlez vite. La ronde passe à chaque glas.",
      "next": null,
+     "effects": [
+      {
+       "type": "set",
+       "flag": "gaspardVu",
+       "value": true
+      }
+     ],
      "choices": [
       {
        "t": "Pourquoi le baron, Gaspard ?",
@@ -7974,7 +7974,7 @@
     "a": {
      "s": "ermeline",
      "t": "Vous n'êtes pas des gardes.",
-     "next": null,
+     "next": "choix",
      "variants": [
       {
        "cond": {
@@ -7992,7 +7992,12 @@
        },
        "next": "menu"
       }
-     ],
+     ]
+    },
+    "choix": {
+     "s": "narrator",
+     "t": "Elle vous regarde sans bouger, le menton sur les genoux.",
+     "next": null,
      "choices": [
       {
        "t": "S'accroupir à sa hauteur, et parler doucement.",
