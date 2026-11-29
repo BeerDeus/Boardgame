@@ -3,7 +3,7 @@
 //  • Assets lourds (modèles, textures, HDRI, polices) : cache d'abord + rafraîchissement en arrière-plan.
 //  • Le navigateur vérifie sw.js à chaque visite (updateViaCache: 'none') ; nouvelle version = activée
 //    immédiatement et la page se recharge toute seule. Aucune réinstallation nécessaire.
-const VERSION = 'grimoire-1795914184';
+const VERSION = 'grimoire-1795949641';
 const PRECACHE = [
 "./",
 "assets/bg/painting1.jpg",
@@ -101,6 +101,11 @@ const PRECACHE = [
 "js/three/textures.js",
 "js/version.js",
 "levels/campaign.json",
+"levels/etape1.json",
+"levels/etape2.json",
+"levels/etape3.json",
+"levels/etape4.json",
+"levels/etape5.json",
 "levels/heroes.json",
 "levels/maps/etape1.map.json",
 "levels/maps/etape2.map.json",

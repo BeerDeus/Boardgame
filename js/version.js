@@ -1,2 +1,2 @@
 // Mis à jour par tools/build-sw.py à chaque préparation de déploiement
-export const VERSION = '2026-11-29 01:03';
+export const VERSION = '2026-11-29 10:54';

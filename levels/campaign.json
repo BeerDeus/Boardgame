@@ -10,12 +10,49 @@
    "desc": "Une cloche sonne sans sonneur, la brume monte du fleuve et le fanal de la Tour du Guet s'est éteint. Le hameau de Vieille-Ronce n'a plus que vous.",
    "image": "assets/bg/painting3.jpg",
    "steps": [
-    { "id": "prologue", "num": "Prologue", "title": "Le Pont de Brume", "tag": "Tutoriel", "level": "levels/prologue.json", "image": "assets/bg/painting1.jpg", "desc": "Rallumez le fanal de la Tour du Guet avant que la brume n'avale le hameau." },
-    { "id": "e1", "num": "Étape I", "title": "À venir", "soon": true },
-    { "id": "e2", "num": "Étape II", "title": "À venir", "soon": true },
-    { "id": "e3", "num": "Étape III", "title": "À venir", "soon": true },
-    { "id": "e4", "num": "Étape IV", "title": "À venir", "soon": true },
-    { "id": "e5", "num": "Étape V", "title": "À venir", "soon": true }
+    {
+     "id": "prologue",
+     "num": "Prologue",
+     "title": "Le Pont de Brume",
+     "tag": "Tutoriel",
+     "level": "levels/prologue.json",
+     "image": "assets/bg/painting1.jpg",
+     "desc": "Rallumez le fanal de la Tour du Guet avant que la brume n'avale le hameau."
+    },
+    {
+     "id": "e1",
+     "num": "Étape I",
+     "title": "Le premier hiver",
+     "soon": true,
+     "level": "levels/etape1.json",
+     "image": "assets/bg/painting2.jpg",
+     "status": "test",
+     "desc": "Six semaines après le fanal, une cloche sonne sous la glace et Lise disparaît. Suivez la Lente jusqu'à la Fosse aux Dames avant qu'elle ne l'atteigne."
+    },
+    {
+     "id": "e2",
+     "num": "Étape II",
+     "title": "À venir",
+     "soon": true
+    },
+    {
+     "id": "e3",
+     "num": "Étape III",
+     "title": "À venir",
+     "soon": true
+    },
+    {
+     "id": "e4",
+     "num": "Étape IV",
+     "title": "À venir",
+     "soon": true
+    },
+    {
+     "id": "e5",
+     "num": "Étape V",
+     "title": "À venir",
+     "soon": true
+    }
    ]
   },
   {

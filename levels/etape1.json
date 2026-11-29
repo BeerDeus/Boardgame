@@ -5889,7 +5889,20 @@
       {
        "t": "Vos passeurs viendraient avec nous, à la Fosse ?",
        "next": "passeurs",
-       "once": true
+       "once": true,
+       "cond": {
+        "type": "notFlag",
+        "flag": "seleneRagnier"
+       }
+      },
+      {
+       "t": "Vos passeurs viendraient avec nous, à la Fosse ?",
+       "next": "passeurs_s",
+       "once": true,
+       "cond": {
+        "type": "flag",
+        "flag": "seleneRagnier"
+       }
       },
       {
        "t": "Merci, Ragnier.",
@@ -6185,24 +6198,6 @@
      "s": "ragnier",
      "t": "Personne ne va à la Fosse. Personne de Grève-Basse, en tout cas.",
      "next": null,
-     "variants": [
-      {
-       "cond": {
-        "type": "flag",
-        "flag": "seleneRagnier"
-       },
-       "t": "Pour elle ? Il regarde Sélène, puis la porte. « Mathieu ! Gauvin ! Prenez les lances. » Pour elle, oui. Pas pour vous."
-      }
-     ],
-     "branches": [
-      {
-       "cond": {
-        "type": "flag",
-        "flag": "seleneRagnier"
-       },
-       "next": "passeurs_oui"
-      }
-     ],
      "choices": [
       {
        "t": "Même pour une enfant ?",
@@ -6213,6 +6208,11 @@
        "next": "menu"
       }
      ]
+    },
+    "passeurs_s": {
+     "s": "ragnier",
+     "t": "Pour elle ? Il regarde Sélène, puis la porte. « Mathieu ! Gauvin ! Prenez les lances. » Pour elle, oui. Pas pour vous.",
+     "next": "passeurs_oui"
     },
     "passeurs_oui": {
      "s": "narrator",
