@@ -161,9 +161,9 @@ def E(n, cid, title, text, art, fx, cond=None):
 CH = lambda title, text, opts: {'type': 'choose', 'title': title, 'text': text, 'options': opts}
 O = lambda label, fx, cond=None, need=None: {k: v for k, v in {'label': label, 'effects': fx, 'cond': cond, 'need': need}.items() if v is not None}
 WINTER = [
- E(1, 'cri', 'Le cri sous la glace', "Un cri d'enfant, sous vos pieds. Volonté : réussite +1 boost ; échec −1 boost.", 'visageGlace',
+ E(1, 'cri', 'Le cri sous la glace', "Un cri d'enfant, sous vos pieds. Volonté : réussite +1 boost ; échec −1 boost.", 'criGlace',
    [test('volonte', 'normal', 'Ne pas écouter', [boost(1), toast("Vous continuez. Le cri se tait.", 2500)], [boost(-1), toast("Vous vous êtes mis à genoux pour écouter. Il n'y avait rien. <b>−1 boost</b>.", 3500)])]),
- E(2, 'colporteur', 'Le colporteur gelé', "Assis contre un arbre, les yeux ouverts, la bourse à la ceinture.", 'voyageur',
+ E(2, 'colporteur', 'Le colporteur gelé', "Assis contre un arbre, les yeux ouverts, la bourse à la ceinture.", 'colporteur',
    [CH('Le colporteur gelé', "Il est mort de froid cette nuit. Il a encore sa bourse et sa flasque.", [
       O("Prendre la flasque", [give('eaudevie')]),
       O("Lui fermer les yeux et le couvrir", [boost(1, 'here'), toast("Vous lui fermez les yeux. Ça ne coûte rien et ça fait du bien. <b>+1 boost</b>.", 3500)])])]),
@@ -173,9 +173,9 @@ WINTER = [
       O("Serrer les dents", [boost(-1, 'here'), dmg(1, 'here'), toast("Le froid entre partout : <b>−1 boost et −1 PV</b> pour les héros présents.", 3500)])])]),
  E(4, 'traces', 'Des traces fraîches', "Des traces dans la neige, toutes neuves. Intelligence : savoir où elles mènent.", 'traces',
    [test('intelligence', 'normal', 'Lire les traces', [{'type': 'revealNearestPlace'}], [boost(-1), toast("Vous tournez en rond dans la neige : <b>−1 boost</b>.", 3000)])]),
- E(5, 'cloche', 'La cloche', "Très bas, sous la glace, une cloche sonne une fois. Tout le monde s'arrête.", 'visageGlace',
+ E(5, 'cloche', 'La cloche', "Très bas, sous la glace, une cloche sonne une fois. Tout le monde s'arrête.", 'clocheGlace',
    [test('volonte', 'facile', 'Garder la tête froide', [toast("Vous repartez.", 2000)], [boost(-1, 'here'), toast("Le son vous reste dans les dents : <b>−1 boost</b> pour les héros présents.", 3500)])]),
- E(6, 'gamin', 'Un gamin de Grève-Basse', "Un gosse emmitouflé, une gaffe à la main : « Vous cherchez la petite ? Je sais où c'est plus court. »", 'voyageur',
+ E(6, 'gamin', 'Un gamin de Grève-Basse', "Un gosse emmitouflé, une gaffe à la main : « Vous cherchez la petite ? Je sais où c'est plus court. »", 'gamin',
    [{'type': 'revealNearestPlace'}, boost(1), toast("Il vous montre un raccourci, puis repart en courant. <b>+1 boost</b>.", 3000)]),
  E(7, 'glacePourrie', 'Glace pourrie', "Le sol craque sous vos pieds. Agilité : sauter à temps.", 'glaceFendue',
    [test('agilite', 'normal', 'Sauter', [toast("Vous sautez juste à temps.", 2000)], [dmg(1), {'type': 'stopMove'}, toast("Vous passez au travers jusqu'à la taille : <b>−1 PV</b>, et vous vous arrêtez là.", 3500)])]),
@@ -188,11 +188,11 @@ WINTER = [
  E(10, 'visage', 'Le visage dans la glace', "Sous la glace, un visage d'enfant, les yeux ouverts. Volonté difficile.", 'visageGlace',
    [test('volonte', 'difficile', 'Soutenir son regard', [boost(2), toast("Vous ne détournez pas les yeux. Il descend, lentement, et disparaît. <b>+2 boosts</b>.", 4000)],
          [boost(-1), {'type': 'status', 'status': 'stun', 'who': 'active'}, toast("Sa main se pose contre la vôtre, de l'autre côté. <b>−1 boost</b>, et vous êtes <b>étourdi</b>.", 4000)])]),
- E(11, 'patrouille', 'La patrouille', "Trois cavaliers aux couleurs de Merlange passent au trot sans s'arrêter. Le dernier se retourne.", 'voyageur',
+ E(11, 'patrouille', 'La patrouille', "Trois cavaliers aux couleurs de Merlange passent au trot sans s'arrêter. Le dernier se retourne.", 'cavaliers',
    [toast("« On vous a à l'œil », dit le dernier cavalier. Il ne dit pas qui, « on ».", 3500)]),
- E(12, 'bourrasque', 'Bourrasque', "Le vent se lève d'un coup et vous jette de la neige plein les yeux.", 'tempete',
+ E(12, 'bourrasque', 'Bourrasque', "Le vent se lève d'un coup et vous jette de la neige plein les yeux.", 'bourrasque',
    [IF(HAS('fagot'), [toast("Vous vous abritez derrière votre fagot, ridicule mais efficace.", 3000)], [boost(-1), toast("Vous perdez le fil : <b>−1 boost</b>.", 2500)])]),
- E(13, 'poisson', 'Le poisson pris dans la glace', "Un gros brochet pris dans la glace, la gueule ouverte. Force : le dégager.", 'glaceFendue',
+ E(13, 'poisson', 'Le poisson pris dans la glace', "Un gros brochet pris dans la glace, la gueule ouverte. Force : le dégager.", 'brochet',
    [test('force', 'normal', 'Dégager le brochet', [give('poisson'), toast("Un brochet gelé. Ça fera un repas. <b>Carte R-02</b>.", 3000)], [toast("La glace ne lâche rien.", 2000)])]),
  E(14, 'niche', 'Une offrande', "Un ruban rouge noué à une branche au-dessus de l'eau, et une pièce posée sur la glace.", 'autelNiche',
    [CH('Une offrande', "Quelqu'un a laissé une pièce pour la Dame.", [
@@ -202,18 +202,18 @@ WINTER = [
    [CH('Le marchand de cordes', "« Une corde, ça sauve un homme sur la glace. Je vous la donne contre un peu de compagnie. » Intelligence ou Volonté : le faire parler.", [
       O("Faire la conversation (Volonté)", [test('volonte', 'normal', 'Faire la conversation', [give('corde'), toast("Il vous raconte toute sa vie, et vous donne la corde. <b>Carte R-03</b>.", 3500)], [toast("Il vous trouve ennuyeux et repart.", 2500)])]),
       O("Le laisser passer", [])])], NHAS('corde')),
- E(16, 'chanson', 'La chanson', "De très loin, une voix de femme chante : « Al-de-gon-de, Al-de-gon-de, le pont tient bon… »", 'visageGlace',
+ E(16, 'chanson', 'La chanson', "De très loin, une voix de femme chante : « Al-de-gon-de, Al-de-gon-de, le pont tient bon… »", 'chanson',
    [boost(1, 'here'), toast("La chanson se tait. Vous ne savez pas pourquoi, mais ça vous donne du courage : <b>+1 boost</b>.", 3500)]),
- E(17, 'givre', 'Givre sur les armes', "Le givre a pris sur les lames et les cordes des arcs. Il faut les dégeler.", 'tempete',
+ E(17, 'givre', 'Givre sur les armes', "Le givre a pris sur les lames et les cordes des arcs. Il faut les dégeler.", 'givre',
    [IF(HAS('fagot'), [take('fagot'), toast("Vous brûlez un fagot pour dégeler les armes.", 3000)],
        [{'type': 'statBonus', 'stat': 'combat', 'n': -5, 'who': 'here', 'duration': 'level'}, toast("Les doigts gourds, les lames collées : <b>−5 Combat</b> pour les héros présents (jusqu'à la fin de l'étape).", 4000)])]),
- E(18, 'loupSeul', 'Le loup seul', "Un loup très maigre vous regarde depuis la lisière. Il ne fuit pas, il n'approche pas.", 'traces',
+ E(18, 'loupSeul', 'Le loup seul', "Un loup très maigre vous regarde depuis la lisière. Il ne fuit pas, il n'approche pas.", 'loupSeul',
    [CH('Le loup seul', "Il a faim. Il est seul.", [
       O("Lui jeter un poisson séché", [take('poisson'), boost(1, 'here'), toast("Il prend le poisson et disparaît. Vous vous sentez moins seuls, bizarrement. <b>+1 boost</b>.", 3500)], HAS('poisson'), 'un poisson séché'),
       O("Le faire fuir (Force)", [test('force', 'facile', 'Faire fuir le loup', [], [dmg(1), toast("Il vous mord avant de fuir : <b>−1 PV</b>.", 3000)])])])]),
- E(19, 'calme', 'Le calme blanc', "Le vent tombe. La neige aussi. Pendant un moment, tout est parfaitement silencieux.", 'tempete',
+ E(19, 'calme', 'Le calme blanc', "Le vent tombe. La neige aussi. Pendant un moment, tout est parfaitement silencieux.", 'calme',
    [boost(1), heal(1), toast("Vous reprenez votre souffle : <b>+1 boost, +1 PV</b>.", 3000)]),
- E(20, 'piege', 'Le piège à loup', "La neige cache quelque chose de métallique. Agilité.", 'glaceFendue',
+ E(20, 'piege', 'Le piège à loup', "La neige cache quelque chose de métallique. Agilité.", 'piegeLoup',
    [test('agilite', 'normal', 'Éviter le piège', [toast("Vous l'avez vu à temps.", 2000)], [dmg(1), {'type': 'stopMove'}, toast("Les mâchoires se referment sur votre botte : <b>−1 PV</b>, et vous restez pris là.", 3500)])]),
 ]
 L['encounters'] = {'id': 'hiver', 'name': "Rencontres d'hiver", 'cards': WINTER}

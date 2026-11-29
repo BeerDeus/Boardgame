@@ -473,6 +473,81 @@ Object.assign(ART, {
     <path d="M300 200 C320 140 380 120 420 130 C400 170 350 200 300 200 Z" fill="url(#${u}leaf)" stroke="#1f3a14" stroke-width="5"/>
     <path d="M190 205 C170 150 120 130 90 140 C110 175 150 200 190 205 Z" fill="url(#${u}leaf2)" stroke="#1f3a14" stroke-width="5"/>
     <path d="M330 240 L420 170" stroke="#6b4a2b" stroke-width="10" stroke-linecap="round"/>`,
+  // paquet « Rencontres d'hiver » : une illustration par carte
+  criGlace: u => `
+    <rect x="40" y="80" width="420" height="280" rx="16" fill="#c8dce8" stroke="#5a7a8a" stroke-width="6"/>
+    <ellipse cx="250" cy="250" rx="60" ry="70" fill="#8aa8b8" opacity=".6"/>
+    <ellipse cx="250" cy="270" rx="22" ry="30" fill="#1a2a3a" opacity=".75"/>
+    <circle cx="228" cy="228" r="7" fill="#1a2a3a" opacity=".7"/><circle cx="272" cy="228" r="7" fill="#1a2a3a" opacity=".7"/>
+    <g fill="none" stroke="#3a5a6a" stroke-width="5" opacity=".8"><path d="M330 220 q20 30 0 60"/><path d="M355 205 q30 45 0 90"/><path d="M170 220 q-20 30 0 60"/><path d="M145 205 q-30 45 0 90"/></g>`,
+  clocheGlace: u => `
+    <rect x="40" y="80" width="420" height="280" rx="16" fill="#b9d3e0" stroke="#5a7a8a" stroke-width="6"/>
+    <path d="M250 150 C290 150 305 190 310 240 L325 280 L175 280 L190 240 C195 190 210 150 250 150 Z" fill="#7a6a4a" stroke="#2a2a1a" stroke-width="6" opacity=".55"/>
+    <path d="M250 140 v-30" stroke="#2a2a1a" stroke-width="6" opacity=".5"/>
+    <path d="M90 120 L180 200 L150 260 M410 130 L330 190 L370 300 M200 340 L250 300 L300 345" stroke="#1a2a3a" stroke-width="5" fill="none"/>`,
+  chanson: u => `
+    <rect x="40" y="60" width="420" height="300" fill="#dde4ea" opacity=".35"/>
+    <path d="M330 330 C330 260 345 200 360 180 C375 200 390 260 390 330 Z" fill="#6a7a8a" opacity=".5"/>
+    <circle cx="360" cy="168" r="14" fill="#6a7a8a" opacity=".5"/>
+    <g fill="#2a2a32" stroke="#2a2a32" stroke-width="5">
+      <path d="M120 230 v-80 l50 -15 v80" fill="none"/><ellipse cx="112" cy="232" rx="14" ry="10"/><ellipse cx="162" cy="217" rx="14" ry="10"/>
+      <path d="M240 190 v-70" fill="none"/><ellipse cx="232" cy="192" rx="14" ry="10"/><path d="M240 120 q25 10 20 35" fill="none"/></g>
+    <path d="M60 330 C150 300 250 340 460 320" stroke="#fff" stroke-width="8" fill="none" opacity=".8"/>`,
+  colporteur: u => `
+    <ellipse cx="250" cy="360" rx="170" ry="18" fill="#000" opacity=".25"/>
+    <path d="M330 360 L330 90 C330 70 370 70 370 90 L370 360 Z" fill="#4a3a2a" stroke="#1a120a" stroke-width="7"/>
+    <path d="M170 360 C160 300 190 250 230 245 C280 240 310 260 320 300 L330 360 Z" fill="#5a4a3a" stroke="#1a120a" stroke-width="7"/>
+    <circle cx="265" cy="215" r="30" fill="#c8c0b8" stroke="#1a120a" stroke-width="6"/>
+    <path d="M232 205 C240 175 290 175 298 205" fill="#3a2e22" stroke="#1a120a" stroke-width="5"/>
+    <circle cx="200" cy="320" r="18" fill="#8a6a3a" stroke="#1a120a" stroke-width="5"/>
+    <g fill="#fff">${[[200, 230], [300, 270], [180, 280], [240, 330]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6"/>`).join('')}</g>`,
+  gamin: u => `
+    <ellipse cx="240" cy="360" rx="120" ry="16" fill="#000" opacity=".25"/>
+    <path d="M240 180 C275 180 285 210 285 240 L295 350 L185 350 L195 240 C195 210 205 180 240 180 Z" fill="#7a4a2a" stroke="#1a120a" stroke-width="7"/>
+    <circle cx="240" cy="160" r="30" fill="#e0c0a0" stroke="#1a120a" stroke-width="6"/>
+    <path d="M208 150 C210 120 270 120 272 150 Z" fill="#b8323a" stroke="#1a120a" stroke-width="5"/>
+    <path d="M195 230 C175 250 170 270 172 290 M285 230 C330 200 350 170 360 150" stroke="#b8323a" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M360 90 L320 370" stroke="#6b4a2b" stroke-width="9" stroke-linecap="round"/><path d="M360 90 l18 -10 M360 90 l-6 -20" stroke="#5a5a62" stroke-width="7" stroke-linecap="round"/>`,
+  cavaliers: u => `
+    <rect x="40" y="300" width="420" height="70" fill="#e8eef5" opacity=".8"/>
+    ${[[130, 1], [250, .9], [360, .8]].map(([x, s]) => `<g transform="translate(${x} 300) scale(${s})" fill="#2a2a32">
+      <path d="M-60 -10 C-60 -50 40 -50 50 -20 L75 -55 L85 -45 L65 -5 L55 0 L50 50 L40 50 L35 5 L-35 5 L-40 50 L-50 50 Z"/>
+      <path d="M-15 -45 C-15 -75 15 -75 15 -45 Z"/><circle cx="0" cy="-88" r="12"/><path d="M-5 -100 l20 -25" stroke="#7a1a1a" stroke-width="6"/></g>`).join('')}`,
+  bourrasque: u => `
+    <rect x="40" y="70" width="420" height="300" fill="#4a5a6a" opacity=".4"/>
+    <g fill="none" stroke="#e8eef5" stroke-width="8" stroke-linecap="round">
+      <path d="M60 140 C200 120 320 140 340 180 C355 210 320 230 300 210"/><path d="M80 230 C200 210 360 230 400 270 C420 295 390 315 370 295"/><path d="M60 310 C160 300 230 310 260 330"/></g>
+    <g fill="#fff">${[[150, 180], [260, 200], [380, 150], [200, 280], [320, 330], [110, 270]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8"/>`).join('')}</g>`,
+  givre: u => `
+    <ellipse cx="250" cy="350" rx="160" ry="16" fill="#000" opacity=".25"/>
+    <path d="M110 320 L360 110 L380 130 L130 340 Z" fill="url(#${u}metal)" stroke="#1a1a22" stroke-width="6"/>
+    <path d="M120 300 l40 40 M100 330 l30 -30" stroke="#5a3a1e" stroke-width="12" stroke-linecap="round"/>
+    <g stroke="#e8f4ff" stroke-width="4" stroke-linecap="round">${[[220, 230], [280, 180], [330, 140], [170, 270]].map(([x, y]) => `<path d="M${x - 14} ${y} h28 M${x} ${y - 14} v28 M${x - 10} ${y - 10} l20 20 M${x + 10} ${y - 10} l-20 20"/>`).join('')}</g>`,
+  calme: u => `
+    <rect x="40" y="70" width="420" height="300" fill="#2a3a4a" opacity=".45"/>
+    <circle cx="350" cy="140" r="38" fill="#f4f0e0"/><circle cx="335" cy="132" r="38" fill="#2a3a4a" opacity=".25"/>
+    <path d="M40 300 C140 270 260 290 460 270 L460 370 L40 370 Z" fill="#e8eef5"/>
+    <g fill="#1e2a22"><path d="M100 300 L125 220 L150 300 Z"/><path d="M140 296 L160 240 L180 296 Z"/></g>
+    <g fill="#fff" opacity=".7"><circle cx="120" cy="120" r="3"/><circle cx="200" cy="100" r="2"/><circle cx="250" cy="150" r="3"/><circle cx="420" cy="220" r="2"/></g>`,
+  loupSeul: u => `
+    <g fill="#1e2a22">${[60, 110, 400, 440].map(x => `<path d="M${x} 330 L${x + 25} 120 L${x + 50} 330 Z"/>`).join('')}</g>
+    <path d="M40 330 L460 330 L460 370 L40 370 Z" fill="#e8eef5"/>
+    <path d="M230 330 C215 280 220 230 245 210 L250 170 L262 190 L274 172 L278 212 C300 235 300 290 290 330 Z" fill="#5a5a62" stroke="#1a1a22" stroke-width="6"/>
+    <path d="M290 325 C330 330 340 310 335 295" stroke="#5a5a62" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <circle cx="255" cy="215" r="4" fill="#e8c56a"/><circle cx="272" cy="215" r="4" fill="#e8c56a"/>`,
+  brochet: u => `
+    <rect x="40" y="80" width="420" height="280" rx="16" fill="#b9d3e0" stroke="#5a7a8a" stroke-width="6"/>
+    <path d="M90 230 C150 180 300 180 370 220 L420 190 L410 230 L420 270 L370 240 C300 280 150 280 90 230 Z" fill="#5a6a3a" stroke="#1a2a14" stroke-width="6" opacity=".85"/>
+    <path d="M90 230 L130 222 L130 238 Z" fill="#e8eef5"/><circle cx="120" cy="222" r="6" fill="#e8c56a"/>
+    <g fill="#8a9a5a" opacity=".8">${[180, 230, 280, 320].map(x => `<ellipse cx="${x}" cy="230" rx="12" ry="7"/>`).join('')}</g>
+    <path d="M60 120 L160 170 M440 320 L360 300" stroke="#1a2a3a" stroke-width="4"/>`,
+  piegeLoup: u => `
+    <path d="M40 300 C140 280 300 290 460 280 L460 370 L40 370 Z" fill="#e8eef5"/>
+    <ellipse cx="250" cy="300" rx="120" ry="26" fill="url(#${u}metal)" stroke="#1a1a22" stroke-width="6"/>
+    <path d="M140 300 C140 200 360 200 360 300" fill="none" stroke="url(#${u}metal)" stroke-width="16"/>
+    <path d="M140 300 C140 200 360 200 360 300" fill="none" stroke="#1a1a22" stroke-width="4"/>
+    <g fill="#c8c8d0" stroke="#1a1a22" stroke-width="3">${[170, 200, 230, 260, 290, 320].map(x => `<path d="M${x} 242 l10 22 l10 -22 Z"/>`).join('')}</g>
+    <path d="M360 300 C400 300 420 320 440 340" stroke="#5a5a62" stroke-width="6" fill="none" stroke-dasharray="10 6"/>`,
 });
 const ICON_ART = { herb: 'herbes', flask: 'huile', drop: 'eau', person: 'poupee', key: 'cle', scroll: 'lettre' };
 
@@ -508,7 +583,7 @@ export function itemCardSVG(item, { width = `${CARD_MM.w}mm`, height = `${CARD_M
   const artKey = ART[item.art] ? item.art : ICON_ART[item.icon];
   const art = artKey ? ART[artKey](u) : `<svg x="110" y="60" width="280" height="280" viewBox="0 0 24 24">${iconSVGString(item.icon || 'coin', '#e8c56a', 1.4).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/^/, '<g fill="none" stroke="#e8c56a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">') + '</g>'}</svg>`;
   const name = item.name || '?', tl = item.typeLabel || ITEM_TYPES[type] || type;
-  const nameSize = name.length > 24 ? 29 : name.length > 21 ? 32 : name.length > 16 ? 40 : 46;
+  const nameSize = name.length > 24 ? 29 : name.length > 19 ? 33 : name.length > 16 ? 40 : 46;
   let lines = wrap(item.effect || item.desc || '', 26), fs = 34;
   if (lines.length > 4) { lines = wrap(item.effect || item.desc || '', 31).slice(0, 6); fs = 28; }
   return `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 880" width="${width}" height="${height}" role="img" aria-label="Carte ${esc(name)}">

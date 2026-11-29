@@ -12238,7 +12238,7 @@
     "code": "H-01",
     "title": "Le cri sous la glace",
     "text": "Un cri d'enfant, sous vos pieds. Volonté : réussite +1 boost ; échec −1 boost.",
-    "art": "visageGlace",
+    "art": "criGlace",
     "effects": [
      {
       "type": "test",
@@ -12278,7 +12278,7 @@
     "code": "H-02",
     "title": "Le colporteur gelé",
     "text": "Assis contre un arbre, les yeux ouverts, la bourse à la ceinture.",
-    "art": "voyageur",
+    "art": "colporteur",
     "effects": [
      {
       "type": "choose",
@@ -12413,7 +12413,7 @@
     "code": "H-05",
     "title": "La cloche",
     "text": "Très bas, sous la glace, une cloche sonne une fois. Tout le monde s'arrête.",
-    "art": "visageGlace",
+    "art": "clocheGlace",
     "effects": [
      {
       "type": "test",
@@ -12448,7 +12448,7 @@
     "code": "H-06",
     "title": "Un gamin de Grève-Basse",
     "text": "Un gosse emmitouflé, une gaffe à la main : « Vous cherchez la petite ? Je sais où c'est plus court. »",
-    "art": "voyageur",
+    "art": "gamin",
     "effects": [
      {
       "type": "revealNearestPlace"
@@ -12636,7 +12636,7 @@
     "code": "H-11",
     "title": "La patrouille",
     "text": "Trois cavaliers aux couleurs de Merlange passent au trot sans s'arrêter. Le dernier se retourne.",
-    "art": "voyageur",
+    "art": "cavaliers",
     "effects": [
      {
       "type": "toast",
@@ -12650,7 +12650,7 @@
     "code": "H-12",
     "title": "Bourrasque",
     "text": "Le vent se lève d'un coup et vous jette de la neige plein les yeux.",
-    "art": "tempete",
+    "art": "bourrasque",
     "effects": [
      {
       "type": "if",
@@ -12685,7 +12685,7 @@
     "code": "H-13",
     "title": "Le poisson pris dans la glace",
     "text": "Un gros brochet pris dans la glace, la gueule ouverte. Force : le dégager.",
-    "art": "glaceFendue",
+    "art": "brochet",
     "effects": [
      {
       "type": "test",
@@ -12835,7 +12835,7 @@
     "code": "H-16",
     "title": "La chanson",
     "text": "De très loin, une voix de femme chante : « Al-de-gon-de, Al-de-gon-de, le pont tient bon… »",
-    "art": "visageGlace",
+    "art": "chanson",
     "effects": [
      {
       "type": "boost",
@@ -12854,7 +12854,7 @@
     "code": "H-17",
     "title": "Givre sur les armes",
     "text": "Le givre a pris sur les lames et les cordes des arcs. Il faut les dégeler.",
-    "art": "tempete",
+    "art": "givre",
     "effects": [
      {
       "type": "if",
@@ -12895,7 +12895,7 @@
     "code": "H-18",
     "title": "Le loup seul",
     "text": "Un loup très maigre vous regarde depuis la lisière. Il ne fuit pas, il n'approche pas.",
-    "art": "traces",
+    "art": "loupSeul",
     "effects": [
      {
       "type": "choose",
@@ -12961,7 +12961,7 @@
     "code": "H-19",
     "title": "Le calme blanc",
     "text": "Le vent tombe. La neige aussi. Pendant un moment, tout est parfaitement silencieux.",
-    "art": "tempete",
+    "art": "calme",
     "effects": [
      {
       "type": "boost",
@@ -12985,7 +12985,7 @@
     "code": "H-20",
     "title": "Le piège à loup",
     "text": "La neige cache quelque chose de métallique. Agilité.",
-    "art": "glaceFendue",
+    "art": "piegeLoup",
     "effects": [
      {
       "type": "test",
