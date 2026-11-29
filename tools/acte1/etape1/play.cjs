@@ -84,6 +84,8 @@ const state = () => E(() => { const g = window.__game; return { round: g.S.round
   await E(() => { localStorage.removeItem('__hold'); window.__hold = false; document.querySelector('[data-go]')?.click(); });
   await page.waitForFunction(() => window.__game?.S?.round >= 1, null, { timeout: 90000 }); await E(m => { window.__MODE = m; }, MODE);
   await idle();
+  // les rencontres d'hiver sont testées à part (mode « vie ») : ici, toutes les tuiles Rencontre sont déjà faites
+  if (MODE !== 'vie') await E(ks => { const g = window.__game; for (const k of ks) g.S.encDone[g.keyOf(k)] = true; g.act(async () => {}); }, Object.entries(LEVEL.tiles).filter(([, t]) => t.encounter).map(([k]) => k));
   let s = await state();
   console.log('début', JSON.stringify({ party: await E(() => window.__game.S.party), ...s }));
   check('intro : page Sélène selon le groupe', (await E(() => window.__narr)).some(t => /Sélène/.test(t)) === want.includes('selene'), JSON.stringify(await E(() => window.__narr)));
@@ -178,7 +180,7 @@ const state = () => E(() => { const g = window.__game; return { round: g.S.round
   }
 
   // 4. avance rapide : glas 10, Lise marche jusqu'à 7,4
-  await run(() => { const g = window.__game; g.S.glas = 9; return g.act(async () => { await g.walkPhase(); await g.walkPhase(); }); });
+  await run(() => { const g = window.__game; g.S.glas = 9; return g.act(async () => { for (let i = 0; i < 4; i++) await g.walkPhase(); }); });
   s = await state();
   console.log('Lise', s.lise, 'glas', s.glas);
   check('Lise suit l\'horaire (7,4 à glas 9)', s.lise === '7,4', s.lise);
