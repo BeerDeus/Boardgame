@@ -23,10 +23,9 @@
      "id": "e1",
      "num": "Étape I",
      "title": "Le premier hiver",
-     "soon": true,
      "level": "levels/etape1.json",
      "image": "assets/bg/painting2.jpg",
-     "status": "test",
+     "status": "live",
      "desc": "Six semaines après le fanal, une cloche sonne sous la glace et Lise disparaît. Suivez la Lente jusqu'à la Fosse aux Dames avant qu'elle ne l'atteigne."
     },
     {
