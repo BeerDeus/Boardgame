@@ -2,6 +2,7 @@
 
 > Histoire complète de l'Acte I (v2). Suite directe du Prologue « Le Pont de Brume ». Transcription en niveaux dans un second temps.
 > Public : 16+. Ton sombre, adulte. Durée visée : 45 min à 1 h par étape dans l'appli, 2 à 3 h en vrai (dés, cartes, figurines).
+> Héros : origine commune (la compagnie du baron) et fils personnels dans [`docs/HEROS.md`](HEROS.md). Chaque étape ci-dessous les reprend dans un bloc **Fils des héros** ; une scène personnelle ne bloque jamais la progression.
 > Inspirations digérées : le pont d'Arta (l'être cher muré dans la pile), les ponts du Diable (l'ouvrage impossible payé par un marché), les lavandières de nuit bretonnes, les trois appels de la mort, l'arbre qui pousse sur une tombe, le silure mangeur d'enfants des rivières d'Europe centrale.
 
 ---
@@ -52,7 +53,9 @@ Dans le registre : Josse (12 ans), puis un nom tous les trente hivers. Les deux 
 ### Les trois nuits avant le prologue
 Le **père Aubrin** a ouvert le registre et vu le nom de Lise. Il a soufflé le fanal pour rompre le marché, en croyant qu'une dette qu'on refuse s'éteint. Le capitaine **Odon** est monté le rallumer, donc pour que Lise soit prise et le pays épargné. Les deux hommes se sont battus en haut de la Tour. Aubrin a poussé Odon. La brume l'a pris avant qu'il touche les marches et en a fait la Sentinelle. (Quand la Sentinelle dit au prologue « il a soufflé la flamme pour que la brume m'emporte », c'est la version d'Odon, déformée par la brume.) Aubrin s'est enfui avec le registre.
 
-**À la fin du prologue, les héros ont rallumé le fanal.** Sans le savoir, ils ont reconnu la dette. Le premier hiver commence.
+**La compagnie du baron.** Trois nuits après l'extinction, le baron fait recruter par Hamelin, au Brochet de Merlange, des épées étrangères qui ne connaissent personne dans le pays (il se trompe : trois des héros y ont des racines). Contrat : rallumer le fanal, ramener des nouvelles d'Odon, garder le fanal jusqu'au printemps ; vingt livres à la signature, vingt au printemps ; et pas un mot. Voir `docs/HEROS.md`.
+
+**À la fin du prologue, les héros ont rallumé le fanal.** Sans le savoir, et pour le compte du baron, ils ont reconnu la dette. Le premier hiver commence.
 
 ### Ce que personne ne sait, pas même la Lente
 Les appels sont annoncés par une cloche qui sonne sous l'eau. Mais la Dame n'a jamais eu besoin de cloche. Quelqu'un d'autre sonne. (Acte III.)
@@ -63,6 +66,8 @@ Les appels sont annoncés par une cloche qui sonne sous l'eau. Mais la Dame n'a 
 
 ### Thème
 Ce qu'on doit à ceux qui ont payé pour nous. La paix de tout un pays repose sur un enfant noyé tous les trente ans, et tout le monde a préféré ne pas compter. Personne n'a entièrement tort : Odon et le baron sauvent cent vies en en sacrifiant une, Aubrin sauve une enfant au risque de cent. Les héros cherchent une troisième voie, et elle a un prix aussi.
+
+Fil de la compagnie : des mercenaires qui ont servi ce marché sans le savoir (ils ont rallumé le fanal pour le baron), et qui choisissent de le payer de leur poche (le contrat rompu, les vingt livres du printemps perdues).
 
 ### Calendrier (deux ans)
 | Quand | Étape | Saison de la Lente |
@@ -126,11 +131,11 @@ Nouveaux principes de jeu suggérés (à valider) :
 |---|---|---|
 | **Hersende** | Grand-mère de Lise, ~70 ans. Sœur jumelle d'**Aélis**, prise à sa place il y a 60 ans : ce soir-là elles avaient échangé leurs bonnets, et la Lente reconnaît les bonnets, pas les visages. Mère de **Colin**, pris il y a 30 ans. Elle sait tout ce qu'une famille se raconte à voix basse, et se tait depuis soixante ans. | Phrases courtes. Ne pleure jamais. |
 | **Père Aubrin** | Le prêtre qui a soufflé le fanal. Ancien novice du prieuré de Sainte-Aude. Lâche et courageux à la fois : il a fait la seule chose juste, de la pire manière. | Parle trop, s'excuse, cite des psaumes qui ne servent à rien. |
-| **Baron Guérin de Merlange** | Seigneur du Bas-Pays. Ni sadique ni avide : il fait des comptes. « Un enfant tous les trente ans. Combien en a noyé la crue de ce printemps ? Comptez. » Il a une fille de l'âge de Lise. | Calme, poli, précis. Ne hausse jamais la voix. |
-| **Sergent Hamelin** | Homme de main du baron. Fait le travail sale sans état d'âme, mais tient parole. | Sec, militaire, presque drôle. |
-| **Ragnier le Passeur** | Chef des passeurs de Grève-Basse. Le baron paie deux sous par noyé repêché. Il a repêché Colin. | Rire gras, yeux tristes. |
-| **Mère Ide** | Prieure de Sainte-Aude. Cache Aubrin. Sait lire les vieilles chartes. Méfiante envers le baron, qui finance son prieuré. | Sèche, ironique. |
-| **Douce** | Cheffe de carrière à Pierrefeu, une géante qui porte bien mal son nom. Les chansons des carriers parlent encore de « la Rousse qui taillait la nuit ». | Grande gueule, généreuse. |
+| **Baron Guérin de Merlange** | Seigneur du Bas-Pays, et employeur des héros (par Hamelin). Ni sadique ni avide : il fait des comptes. « Un enfant tous les trente ans. Combien en a noyé la crue de ce printemps ? Comptez. » Il a une fille de l'âge de Lise. Il sait qui est Aldric. | Calme, poli, précis. Ne hausse jamais la voix. |
+| **Sergent Hamelin** | Homme de main du baron. A recruté les héros au Brochet et lu leur contrat. Fait le travail sale sans état d'âme, mais tient parole. Connaît Sélène (la bourse de la chapelle du château). | Sec, militaire, presque drôle. |
+| **Ragnier le Passeur** | Chef des passeurs de Grève-Basse. Le baron paie deux sous par noyé repêché. Il a repêché Colin. Père de **Sélène**, qu'il n'a pas revue depuis ses treize ans. | Rire gras, yeux tristes. |
+| **Mère Ide** | Prieure de Sainte-Aude. Cache Aubrin. Sait lire les vieilles chartes. Méfiante envers le baron, qui finance son prieuré. A élevé **Ysolde**, novice chez elle de quinze à dix-neuf ans. | Sèche, ironique. |
+| **Douce** | Cheffe de carrière à Pierrefeu, une géante qui porte bien mal son nom. Les chansons des carriers parlent encore de « la Rousse qui taillait la nuit ». Mère de **Brann** ; ne lui a jamais pardonné d'être parti. | Grande gueule, généreuse. |
 | **Mabile** | Vieille femme qui vit près de la Source et sert la Dame Grise. Trouve le marché honnête : « Elle donne, elle prend. » | Douce, inquiétante. |
 | **Aldegonde** | Fantôme aux cheveux de braise sur le pont. Sait qu'elle a été trompée. Veut payer, ne peut pas : ses os ne sont pas dans la Lente. | Chante. Ne parle qu'au final. |
 | **La Dame Grise** | La Lente. Une femme faite d'eau et de brume, au visage jamais tout à fait le même. | Parle comme on compte. |
@@ -148,6 +153,14 @@ Ce qui est posé, et sera repris :
 - Gaspard a vu « une lumière rouge » et un cri. Il en sait plus sur la Tour qu'il ne le dit.
 - Lise2 : « la brume a peur des cloches… » Une enfant qui répète ce qu'on lui a dit, et qui se trompe : c'est la cloche qui appelle.
 
+**Fils des héros au prologue** (voir `docs/HEROS.md`) :
+- **Ouverture (nouveau texte)** : la taverne du Brochet, à Merlange. Hamelin lit le contrat, les héros signent (nom ou croix), chacun avec sa raison dite, jamais son secret. Puis la route et la cloche.
+- **Berthe**, si elle apprend qu'ils viennent de la part du baron : « Il y a mis le temps. Trois nuits. »
+- **Gaspard**, quand il comprend qui les paie : « Il paie toujours quelqu'un pour monter là-haut. Il ne monte jamais lui-même. »
+- **Brann** : variante de Mathilde, « …Tu parles comme ceux de Pierrefeu, toi. Ma grand-mère en venait. »
+- **Ysolde** : nouvelle activité à la chapelle de la Brume. La pierre de l'autel est bien plus vieille que la chapelle : une dame et de l'eau, gravées puis martelées.
+- **Aldric** : la réplique de Gaspard sur les chevaliers ; il plaide pour Gaspard auprès de Berthe (déjà en jeu). **Sélène** : Berthe se méfie de ses doigts, la clé de Gaspard (déjà en jeu).
+
 **Texte de victoire du prologue** (à retoucher, une phrase) : ajouter à la fin « …Le prologue est terminé. Cette nuit-là, pour la première fois depuis trois nuits, personne n'entend la cloche. Sauf la petite Lise, qui se retourne dans son lit et dit, sans se réveiller : *oui, j'arrive*. »
 
 ---
@@ -157,7 +170,7 @@ Ce qui est posé, et sera repris :
 **Carte A, moitié nord (~40 tuiles).** De la berge sous Vieille-Ronce jusqu'à la Fosse aux Dames, en suivant la Lente vers l'aval. Terrains : F, P, M, V (Grève-Basse), R. Plateau étiré le long du fleuve, avec une boucle par la forêt.
 
 **Interlude d'ouverture.**
-> Six semaines ont passé. On a enterré Odon, ou ce qu'on a pu redescendre de la Tour, et l'hiver s'est posé sur Vieille-Ronce comme un couvercle. Berthe a rouvert l'auberge. Gaspard est venu boire une soupe, une fois. Le prêtre n'est jamais revenu.
+> Six semaines ont passé. On a enterré Odon, ou ce qu'on a pu redescendre de la Tour, et l'hiver s'est posé sur Vieille-Ronce comme un couvercle. Le contrat court jusqu'au printemps : chaque soir, l'un de vous monte nourrir le fanal. Berthe a rouvert l'auberge. Gaspard est venu boire une soupe, une fois. Le prêtre n'est jamais revenu.
 > Cette nuit, une cloche a sonné. Une seule fois, très bas, comme si elle sonnait sous la glace. Il n'y a plus de cloche à la chapelle depuis l'été dernier.
 > Au matin, Hersende frappe à la porte de l'auberge, nu-pieds dans la neige. Lise n'est pas dans son lit. Ses draps sont trempés et il y a des cailloux de rivière sur l'oreiller.
 
@@ -179,17 +192,23 @@ Ce qui est posé, et sera repris :
 
 **Scène clé : la Fosse.** Lise est debout au bord, les yeux ouverts. Les noyés l'entourent et ne la touchent pas : ils s'écartent devant elle, ils inclinent la tête. Ils attaquent les héros. La réveiller : l'appeler par son nom (Volonté), lui montrer Brindille si elle a été rendue au prologue (réussite automatique), ou la porter de force (Force, mais elle se débat et crie dans une langue qu'elle ne connaît pas). Le Silure surgit dès qu'un héros touche Lise.
 
-**Le sergent Hamelin.** Pendant la poursuite, une patrouille du baron cherche aussi Lise, « pour la mettre en sûreté au château ». À la Fosse, Hamelin et deux hommes arrivent après le combat :
-> « Le baron vous remercie. Je prends la petite. Elle sera mieux chez nous que dans un hameau où personne ne ferme ses portes. »
-- **Refuser** (Volonté difficile, ou combat contre 3 hommes en armure) : il recule. « Comme vous voudrez. Le baron a tout son temps. » `acte1.hamelinRefuse`
-- **La lui laisser** : il la ramène au château. Elle y sera à l'Étape II (quête : la récupérer). `acte1.liseAuChateau`
-- **Ruser** (Sélène, ou Intelligence) : on lui confie un enfant de Grève-Basse emmitouflé. `acte1.hamelinDupe`, il s'en souviendra à l'Étape IV.
+**Le sergent Hamelin.** Pendant la poursuite, une patrouille du baron cherche aussi Lise, « pour la mettre en sûreté au château ». Hamelin reconnaît ses recrues : « Mes gardiens de fanal. » À la Fosse, Hamelin et deux hommes arrivent après le combat. Il ne demande pas Lise à des inconnus : il la réclame à des hommes payés par son maître.
+> « Le baron vous remercie. Je prends la petite. Elle sera mieux chez nous que dans un hameau où personne ne ferme ses portes. Vous êtes payés par le baron. Vous avez signé. »
+- **Refuser** (Volonté difficile, ou combat contre 3 hommes en armure) : il recule. « Comme vous voudrez. Le contrat est rompu. Les vingt livres du printemps aussi. Le baron a tout son temps. » `acte1.hamelinRefuse` + `acte1.contratRompu`
+- **La lui laisser** : il la ramène au château. Elle y sera à l'Étape II (quête : la récupérer). Le contrat tient. `acte1.liseAuChateau`
+- **Ruser** (Sélène, ou Intelligence) : on lui confie un enfant de Grève-Basse emmitouflé. `acte1.hamelinDupe`, il s'en souviendra à l'Étape IV. Le contrat tient jusqu'à ce qu'il découvre la ruse (Étape III) : `acte1.contratRompu` à ce moment-là.
+
+**Fils des héros** (voir `docs/HEROS.md`).
+- **Tous** : ils restent l'hiver parce que le contrat les oblige à garder le fanal jusqu'au printemps.
+- **Aldric** : face à Hamelin, c'est son serment au baron contre une enfant. S'il est le héros actif et refuse : « J'ai déjà rompu un serment pour moins que ça. » Premier aveu, en passant ; il ne s'explique pas.
+- **Sélène** : à Grève-Basse, elle garde son capuchon devant Ragnier, son père. Choix : se faire reconnaître (en détachant la barque, le nœud de passeur la trahit) ou partir sans un mot. Reconnue : « Tu as les mains de ta mère. Elle volait aussi. » Il donne la barque sans rien demander. Sinon, il la vend. `acte1.seleneRagnier`
+- **Sélène** (si `contratRompu`) : Hamelin, en partant : « Et pour la chapelle, demoiselle, la mémoire me revient. » La dette effacée par le contrat revient (prime à l'Étape II).
 
 **Fin.**
 > Lise se réveille contre vous, grelotte, et dit sans comprendre : « Ils disent que c'est mon tour. »
 > À Vieille-Ronce, Hersende la prend dans ses bras et ne vous remercie pas. Elle vous regarde par-dessus l'épaule de l'enfant : « C'était le premier hiver. Il y en a trois. »
 
-**Appris.** Lise est appelée. Le prêtre est passé vers Merlange. Le baron s'intéresse à l'enfant. Un bonnet brodé d'un H. Un garçon nommé Colin.
+**Appris.** Lise est appelée. Le prêtre est passé vers Merlange. Le baron s'intéresse à l'enfant. Un bonnet brodé d'un H. Un garçon nommé Colin. (Selon les choix : le contrat est rompu.)
 
 ---
 
@@ -208,16 +227,18 @@ Ce qui est posé, et sera repris :
 **Lieux principaux.**
 - **Grève-Basse à moitié noyée** : Ragnier sur son toit. Familles à évacuer (quête secondaire, rapporte de l'XP et la gratitude des passeurs, utile en V : barques, ou hommes sur la glace).
 - **La route des réfugiés** : des charrettes, des gens qui ont tout perdu. Ils parlent du baron, qui distribue du pain, et d'un prêtre « qui a réveillé la Lente ».
-- **Merlange** : le bourg. Marché, taverne du Brochet, pilori (une potence neuve, vide, qui attend). Le crieur annonce une prime pour Aubrin.
-- **Le château de Merlange (dehors)** : audience avec le **baron** (si on la demande, ou si Lise est au château). Il reçoit les héros à table, avec sa fille Ermeline. Sa version :
+- **Merlange** : le bourg. Marché, taverne du Brochet (là où Hamelin les a recrutés), pilori (une potence neuve, vide, qui attend). Le crieur annonce une prime pour Aubrin.
+- **Le château de Merlange (dehors)** : le **baron** les fait chercher au Brochet. Il les reçoit à table, avec sa fille Ermeline, comme ses employés : « Vous avez fait ce pour quoi je vous ai payés. Je voudrais savoir si je peux encore compter sur vous. » (Si `contratRompu` : des employés qui ont rompu leur contrat, et il le leur dit, sans colère.) Sa version :
   > « Deux cents ans sans crue. Vous avez vu ce printemps. Combien de morts, à votre avis ? Moi je les ai comptés : trente-et-un. Pour un enfant tous les trente ans, qui de toute façon est de la famille qui a vendu son propre fils. Je ne vous demande pas d'aimer ça. Je vous demande de compter. »
   Il ne ment pas sur les chiffres. Si Lise est au château (`liseAuChateau`) : la récupérer, en le convainquant (Volonté héroïque) ou par les cuisines la nuit (Agilité, Sélène +). Il la laissera partir s'il est convaincu que les héros « ont un plan » : il est rationnel.
-- **Le prieuré de Sainte-Aude** : sur une butte, hors de l'eau. **Mère Ide** cache Aubrin dans la crypte et nie tout. Pour qu'elle cède : lui montrer qu'on n'est pas au baron (le refus fait à Hamelin en I, ou l'aider à sauver les livres de la bibliothèque inondée).
+- **Le prieuré de Sainte-Aude** : sur une butte, hors de l'eau. **Mère Ide** cache Aubrin dans la crypte et nie tout. Pour qu'elle cède : lui montrer qu'on n'est pas au baron (le refus fait à Hamelin en I, ou l'aider à sauver les livres de la bibliothèque inondée). Avec Ysolde dans le groupe, c'est elle qui décide tout : voir ci-dessous.
 - **La bibliothèque basse inondée** : chartes anciennes à sauver. On y trouve la **chronique du prieuré** : « L'hiver du pont, la bourgmestre est montée à la Source, dans les Dents Grises, pour parler à la Dame. » Piste pour l'Étape III.
 - **La crypte** : Aubrin, malade, le registre serré contre lui.
 
 **La confession d'Aubrin.**
 > « Le prochain nom, c'était Lise. J'ai baptisé cette enfant. J'ai soufflé la flamme. Je croyais qu'une dette qu'on refuse, ça s'éteint. Odon est monté. Je l'ai supplié. Il m'a dit que c'était une enfant contre cent. Il avait raison, c'est ça le pire. Je l'ai poussé. Je ne voulais pas. La brume l'a pris avant qu'il touche les marches. »
+
+C'est ici que les héros comprennent ce qu'ils ont fait au prologue : en rallumant le fanal pour le baron, ils ont renouvelé la dette. (Sélène, si elle est là : « Vingt livres. Il nous a payés vingt livres pour ça. »)
 
 **Le registre.** Une page par dîme, en remontant deux siècles. Chaque fois : *rappelé à la Dame Grise*. Les joueurs lisent (et doivent noter) :
 - le **premier nom** : *Josse, fils d'Aldegonde, douze ans, le jour d'avant le dégel* ;
@@ -233,6 +254,12 @@ Ce qui est posé, et sera repris :
 - **Le ramener à Berthe** : qu'elle juge l'homme qui a tué son frère. Elle le chasse (si `berthePardon` : « J'ai pardonné à un lâche, il y a deux ans. Pas deux. ») ou le frappe avec la louche et s'effondre en pleurant. Il vivra caché dans les bois de Vieille-Ronce (`acte1.aubrinJuge`).
 - **Le cacher** : Mère Ide le garde au prieuré. Il aidera en V : il connaît « les mots qu'on dit au fleuve » (`acte1.aubrinProtege`, baron −).
 - **Le laisser aux morts** pendant le siège : on récupère le registre plus facilement. On ne le reverra pas. (`acte1.aubrinAbandonne`)
+
+**Fils des héros** (voir `docs/HEROS.md`).
+- **Aldric** : au souper, le baron sait qui il est. « Un chevalier qui a refusé un ordre, au Val. Je me suis renseigné. C'est pour ça que je vous ai pris : je voulais savoir jusqu'où vous obéissez. » Aldric ne répond pas.
+- **Ysolde** : Mère Ide la reconnaît au portail. Après les livres : « Tu as grandi. Tu as toujours les doigts pleins d'encre. » C'est pour elle que la prieure leur fait confiance ; l'aide pour les livres devient le prétexte (« c'était pour mes sœurs, qu'elles vous voient porter »). La quête de confiance est raccourcie, et Ysolde lit les chartes deux fois plus vite (elle sait sur quelles étagères chercher).
+- **Sélène** (si `contratRompu`) : le crieur de Merlange annonce une deuxième prime, pour une voleuse « aux doigts fins » (la bourse de la chapelle du château). Hamelin la connaît : la foule et les gardes du bourg la cherchent (événements de bruit plus fréquents à Merlange). Sélène, au crieur : « Dix livres. Il me vexe. »
+- **Sélène** (si `seleneRagnier`) : à Grève-Basse inondée, Ragnier lui tend une gaffe « comme à quelqu'un de la maison ». L'évacuation des familles est plus facile (+10).
 
 **Fin.**
 > Sur le chemin du retour, Hersende vous attend au bord de l'eau. Vous lui lisez les noms. Au troisième, elle s'assoit dans la boue.
@@ -277,6 +304,12 @@ Indice pour l'Acte III : Mabile, quand on lui parle de la cloche :
 
 **Les hommes du baron.** Hamelin a suivi les héros (s'il a été dupé en I, il est furieux et plus coriace). Le baron l'envoie « détruire cette pierre », pour qu'on ne lui demande jamais d'en discuter les termes. Combat sur le chemin du retour, dans la neige. Si Hamelin tombe, on trouve sur lui l'ordre du baron, signé (preuve utile en IV).
 
+**Fils des héros** (voir `docs/HEROS.md`).
+- **Brann** : Douce le reconnaît du haut de la carrière. Longue scène, presque sans paroles : elle ne le serre pas dans ses bras, elle lui met une masse dans les mains (« Le banc du bas. Celui de ton père. Personne ne l'a repris. »). Ni l'un ni l'autre ne parle de l'éboulement. Le soir, elle chante « la Rousse qui taillait la nuit ». Pardon (`acte1.dousePardon`) si Brann prend la masse et tient le banc jusqu'au soir (Force), sans partir avant le chant. Au départ, geste sobre : elle lui donne le sac de silex et lui resserre la courroie sur l'épaule, comme quand il était petit. « Tu repasseras me dire. » Sans pardon, elle donne les silex aux autres héros et ne regarde pas Brann (les silex sont obtenus dans les deux cas).
+- **Brann** aux Lavandières : il connaît leur air depuis l'enfance, c'est celui que sa mère lui chantait pour qu'il ne descende pas au torrent (« tords avec elle, tords comme elle va »). Avec Brann dans le groupe, tordre le linceul est un test facile.
+- **Ysolde** : Mabile regarde sa flamme bleue. « Ta flamme a la couleur de l'eau. Qui te l'a apprise ? » Ysolde n'a pas de réponse. Pas de mécanique ; c'est une graine pour l'Acte III.
+- **Tous** (si `hamelinDupe`) : Hamelin a découvert la ruse ; le contrat est rompu maintenant (`acte1.contratRompu`).
+
 **Fin : avalanche.** La redescente se joue contre le glas : la neige se détache. Ceux qui sont encore sur le glacier au dernier glas sont blessés (pas de défaite si l'objectif est rempli).
 
 > Au pied des Dents Grises, la Lente n'est encore qu'un filet d'eau. Vous la regardez longtemps. Elle a l'air de rien. C'est peut-être ça, le plus inquiétant.
@@ -300,7 +333,7 @@ Indice pour l'Acte III : Mabile, quand on lui parle de la cloche :
 - **Gaspard** : s'il est passé chez le baron (`cleVolee` ou fâché au prologue), il est sergent de la garde de nuit. On peut le retourner (Volonté, +10 si on lui rappelle sa lettre à Berthe) : il ouvre une poterne. Sinon il donne l'alarme.
 
 **Deuxième moitié : le château (carte C).** Trois entrées : la poterne (Gaspard), la crypte (Aubrin ou plan de Mère Ide), l'assaut par la porte (combat lourd). Infiltration : cases de garde, alarme qui déclenche des renforts (règle de bruit : chaque combat dans le château fait avancer une jauge d'alerte).
-- **Les archives** : la copie du marché des barons (identique à la pierre de la Source : les barons ont toujours su que la Lente avait triché, et n'ont rien dit parce que l'arrangement leur convenait). Et le **livre de comptes** : *Pour la Garde du Guet et pour le silence, au capitaine Odon, chaque saint Martin, dix livres.* Odon était payé. Les héros peuvent emporter la page (`acte1.recuOdon`).
+- **Les archives** : la copie du marché des barons (identique à la pierre de la Source : les barons ont toujours su que la Lente avait triché, et n'ont rien dit parce que l'arrangement leur convenait). Et le **livre de comptes** : *Pour la Garde du Guet et pour le silence, au capitaine Odon, chaque saint Martin, dix livres.* Odon était payé. Les héros peuvent emporter la page (`acte1.recuOdon`). Glissé sous les reçus d'Odon : **leur propre contrat**, avec leurs noms ou leurs croix, et en marge, de la même encre, de la même main : *Pour le fanal de la Tour du Guet, et pour le silence, à quatre épées de passage, vingt livres. Vingt autres au printemps, s'il y a lieu.*
 - **La chambre d'Ermeline** : la fille du baron, 9 ans, qui a été gentille avec Lise. Elle peut aider (raccourci, cachette) si on lui parle doucement.
 - **La citerne** : Lise y descend en dormant, marche par marche, au milieu des noyés de la Lente remontés par le puits.
 
@@ -309,6 +342,11 @@ Indice pour l'Acte III : Mabile, quand on lui parle de la cloche :
 - **Le convaincre** : il faut la preuve (la pierre de la Source lue en III, et/ou l'ordre signé trouvé sur Hamelin) et un test de Volonté héroïque (+20 avec la preuve, +10 si Ermeline est là). Il cède : « Si vous vous trompez, c'est tout le pays qui paiera. Je serai sur le pont, le troisième hiver. Avec mes hommes. » `acte1.baronAllie`
 - **Le combattre** : boss (le baron 7 PV + 4 gardes). On ne le tue pas forcément : à 0 PV, choix de l'épargner ou non. `acte1.baronVaincu` / `acte1.baronMort`. Mort, son fils aîné (à Merlange) jurera de venger son père : Acte II.
 - **Fuir avec Lise** : on ne le combat pas, on ne le convainc pas. Il ne lèvera pas le petit doigt au final, ni dans un sens ni dans l'autre. `acte1.baronNeutre`
+
+**Fils des héros** (voir `docs/HEROS.md`).
+- **Tous** : le contrat dans les archives (ci-dessus). Les mercenaires lisent leur nom sous celui du capitaine.
+- **Aldric** : devant la citerne, choix propre : poser son épée sur la marche, poignée vers le baron, avant de parler. +20 au test de Volonté héroïque pour le convaincre. `aldric.epeePosee`
+- **Sélène** : la meilleure pour entrer au château, et pour cause : elle y est déjà entrée (la bourse de la chapelle castrale). Avec elle, l'entrée par la crypte ne fait pas avancer la jauge d'alerte jusqu'aux cuisines.
 
 **Fin.**
 > Sur la route de Vieille-Ronce, Lise dort contre l'épaule d'un héros, et pour la première fois elle dort vraiment.
@@ -354,10 +392,15 @@ Variantes :
 
 **Alliés possibles (selon la mémoire).**
 - **Le baron** (`baronAllie`) et ses hommes tiennent le pont contre les noyés : une vague de moins.
-- **Les passeurs de Grève-Basse** (familles sauvées en II) : ils posent des planches sur la glace fragile.
+- **Les passeurs de Grève-Basse** (familles sauvées en II) : ils posent des planches sur la glace fragile. Si `seleneRagnier`, Ragnier vient en premier sur la glace, « pour ma fille ».
 - **Aubrin** (`aubrinProtege`) : récite « les mots qu'on dit au fleuve », +1 tentative au dialogue final. Ou il marche sur la glace devant Lise pour la ralentir, et la glace s'ouvre sous lui. Choix du joueur.
 - **Le Gardien** (`gardienAmi`) : il descend du pont pour la première fois en deux cents ans et retient Lise une phase.
 - **Berthe** : si elle sait pour Odon et a lu la page des comptes, elle vient sur le pont avec le **médaillon d'Odon** (objet conservé du prologue) et le jette dans la Lente : « Prends-le, lui aussi. Il t'a assez servie. » Les noyés en garde de l'ancienne Garde du Guet se couchent.
+
+**Fils des héros** (voir `docs/HEROS.md`).
+- **Brann** porte les silex de sa mère jusqu'à la forge (si `dousePardon` : « Ma mère. » ; Mathilde, dont la famille vient aussi de Pierrefeu, n'en demande pas plus).
+- **Ysolde** : c'est elle qui lit le marché à la Dame Grise (bonus au dialogue final).
+- **Sélène** : Ragnier sur la glace (ci-dessus), si elle s'est fait reconnaître.
 
 **Le Gardien.** Au milieu du pont, il demande : « Qui suis-je ? » Les joueurs qui ont noté le premier nom du registre (Étape II) répondent **Josse**. Il pleure. Il pose sa lanterne éteinte et attend qu'on la lui rende allumée.
 
@@ -391,6 +434,8 @@ Variantes :
 
 Variantes : Berthe qui sert enfin une soupe à Gaspard (`berthePardon` + `gaspardAmi`) ; Aubrin qui accroche une cloche neuve à la chapelle (« pour qu'on entende la différence ») ; Lise qui garde la tresse rousse, ou le bonnet d'Hersende ; le baron qui fait sonner le tocsin à Merlange en voyant la fumée.
 
+Fils des héros à l'épilogue : **Sélène** entend la cloche sous la glace (« La Dame n'a jamais eu de cloche. »). **Aldric** regarde la fumée sur le Val et reconnaît la direction, celle qu'il a prise dans l'autre sens il y a six ans. Il ne dit rien et prépare son paquetage (il n'a plus de cheval : il l'a vendu avant de signer).
+
 ---
 
 ## 10. Mémoire de campagne
@@ -401,6 +446,10 @@ Variantes : Berthe qui sert enfin une soupe à Gaspard (`berthePardon` + `gaspar
 | Clé | Étape | Effet plus tard |
 |---|---|---|
 | `acte1.liseAuChateau` / `hamelinRefuse` / `hamelinDupe` | I | II (récupérer Lise), IV (Hamelin rancunier) |
+| `acte1.contratRompu` | I (refus à Hamelin) ou III (ruse découverte) | II (accueil du baron, prime sur Sélène), IV (le contrat dans les archives) |
+| `acte1.seleneRagnier` | I | II (Grève-Basse inondée), V (Ragnier en premier sur la glace), Acte II |
+| `acte1.dousePardon` | III | V (les silex de sa mère), Actes II/III (Pierrefeu) |
+| `aldric.epeePosee` | IV | Acte II (le Val) |
 | `acte1.bonnetAelis` | I | II (Hersende), V |
 | `acte1.passeursSauves` | II | V (planches sur la glace) |
 | `acte1.aubrinPendu` / `aubrinJuge` / `aubrinProtege` / `aubrinAbandonne` | II | IV (passage), V (les mots, sacrifice) |
@@ -413,6 +462,8 @@ Variantes : Berthe qui sert enfin une soupe à Gaspard (`berthePardon` + `gaspar
 | `acte1.nomJosse` | II | V |
 | `acte1.fin` = `aldegonde` / `hersende` / `pont` | V | Actes II et III |
 
+Les fils personnels sans choix (Mère Ide et Ysolde, Mabile, le baron et Aldric au souper) ne créent pas de clé : ils se jouent dès que le héros est dans le groupe. Lignes de mémoire par héros (`aldric.*`, `ysolde.*`, `brann.*`, `selene.*`) : voir `docs/HEROS.md`.
+
 ---
 
 ## 11. Rejouabilité
@@ -422,7 +473,7 @@ Variantes : Berthe qui sert enfin une soupe à Gaspard (`berthePardon` + `gaspar
 - **Indices tirés au sort** : à l'Étape I, le témoin qui a vu Lise change d'une partie à l'autre (meunier, passeur, rebouteux) ; à l'Étape III, une page du carnet d'Aldegonde sur trois est lisible.
 - **Paquet d'événements de saison** (une carte tirée à certains glas) : hiver (glace qui cède, loups, froid), crue (tuile qui passe côté inondé, réfugiés, cercueils), été (orage, éboulement, source tarie), selon l'étape.
 - **Deux chemins** par carte au moins (gorges ou col, poterne, crypte ou assaut, glace ou pont).
-- **Les héros changent les scènes** (déjà le cas au prologue) : Sélène pour l'infiltration du château, Brann pour le pommier ou la pile, Ysolde pour lire les chartes et la pierre, Aldric pour l'audience avec le baron.
+- **Les héros changent les scènes** (déjà le cas au prologue) : Sélène pour l'infiltration du château, Brann pour le pommier ou la pile, Ysolde pour lire les chartes et la pierre, Aldric pour l'audience avec le baron. Leurs fils personnels (`docs/HEROS.md`) ne se jouent que si le héros est dans le groupe : une partie à deux héros n'en voit que deux.
 
 ---
 
@@ -430,3 +481,4 @@ Variantes : Berthe qui sert enfin une soupe à Gaspard (`berthePardon` + `gaspar
 
 - **Acte II, Les Cendres du Val** : la fumée à l'est. Si la Lente gardait le pays, le fanal de la Tour du Guet surveillait aussi l'autre rive. Selon la fin : on arrive au Val par le pont, ou par la glace sans retour possible ; le fils du baron en ennemi ou en allié.
 - **Acte III, Le Sonneur sans visage** : la cloche sous l'eau, que la Dame Grise ne sonne pas. Elle a été l'instrument d'un autre, et elle ne le sait peut-être pas elle-même.
+- **Fils des héros** (`docs/HEROS.md`) : Aldric et le Val qui brûle, le pays qu'il a fui (Acte II) ; la flamme bleue d'Ysolde, qui fait hésiter les noyés (Acte III) ; Pierrefeu et ce que les carriers trouvent au fond de la montagne, pour Brann (Actes II/III) ; Sélène, qui entend la cloche et a l'oreille des gens du fleuve (Acte II).

@@ -9,6 +9,34 @@
 
 *Fin d'automne, An 1*
 
+Le Brochet, à Merlange, était une taverne où l'on ne posait pas de questions, et c'est pour ça que le sergent Hamelin y recrutait.
+
+Il avait pris la table du fond, sous le brochet empaillé qui donnait son nom à la maison et qui perdait ses écailles dans la bière des clients. Il déplia un papier et le lut à voix haute, sans lever les yeux, du ton dont on lit un inventaire.
+
+— « Rallumer le fanal de la Tour du Guet, au-dessus de Vieille-Ronce. Ramener des nouvelles du capitaine Odon. Puis garder le fanal jusqu'au printemps, le temps que la Garde soit relevée. Vingt livres à la signature, vingt livres au printemps. Et pas un mot de cette affaire à quiconque. »
+
+Il posa le papier sur la table, avec une plume et un encrier.
+
+— Le baron veut des gens qui ne connaissent personne dans le pays. Vous êtes étrangers, vous ne poserez pas de questions, et au printemps vous repartirez. C'est ce qui me plaît chez vous.
+
+Personne ne le contredit.
+
+Aldric signa le premier, de son nom entier, d'une écriture appliquée. Il avait vendu son cheval le mois d'avant, et sa selle la semaine d'après. Et on venait de lui dire qu'un capitaine était monté seul là-haut et n'était pas redescendu ; il n'aimait pas qu'on laisse un soldat seul.
+
+Ysolde demanda si la chapelle de Vieille-Ronce était aussi vieille qu'on le disait. Hamelin n'en savait rien et s'en moquait. Elle signa quand même, vite, d'une main qui avait l'habitude de la plume, et s'essuya les doigts sur sa robe. Ils restèrent tachés d'encre.
+
+Brann fit une croix. Vieille-Ronce était sur la route du Haut-Pays, dit-il, et il n'y était pas retourné depuis longtemps. Hamelin ne lui demanda pas ce qu'il entendait par là.
+
+Sélène signa sans ôter son capuchon. Une croix, elle aussi.
+
+— Je sais qui vous êtes, avec ou sans croix, dit Hamelin. La bourse de la chapelle du château, je l'oublie. C'était le marché. Ne me faites pas regretter ma mauvaise mémoire.
+
+— Alors vous n'avez pas besoin de mon nom.
+
+Il compta vingt livres sur la table, en quatre tas, et rangea le contrat dans son pourpoint. Ils quittèrent Merlange à l'aube.
+
+---
+
 La cloche sonnait depuis le matin, et personne ne la sonnait.
 
 Ils l'avaient entendue de loin, sur la route, avant même de voir les toits. Un coup, puis un long moment, puis un autre coup, sans rythme, comme une bête qui se cogne contre une porte. Brann avait demandé si c'était une fête. Personne ne lui avait répondu.
@@ -24,6 +52,14 @@ Elle s'appelait Berthe. Elle avait des bras de lavandière, un tablier qui avait
 — Et vous, la demoiselle aux doigts fins, gardez vos mains là où je peux les voir, d'accord ?
 
 Sélène sourit et posa les mains bien à plat sur le comptoir. Berthe n'en fut pas rassurée.
+
+— Et qu'est-ce qui amène quatre étrangers à Vieille-Ronce, à la fin de l'automne ?
+
+— Le baron de Merl…, commença Brann.
+
+Sélène lui marcha sur le pied. C'était trop tard.
+
+— Il y a mis le temps, dit Berthe. Trois nuits.
 
 Elle leur servit la soupe sans qu'ils l'aient demandée, puis elle s'assit en face d'eux, ce qui ne devait pas lui arriver souvent.
 
@@ -85,11 +121,27 @@ Au moulin, les rats étaient gros comme des chiens. Brann soutint plus tard qu'i
 
 — Tiens. Enfin un gaillard avec des bras.
 
-Ils lui expliquèrent le fanal. Elle expliqua la mèche : trois nuits de brume, ça ne s'allume pas avec un briquet de colporteur, il fallait une vraie pierre à feu. Elle regarda le caillou de Lise, le frappa sur le plat d'une lime, l'écouta.
+Brann lui dit bonjour. Elle plissa les yeux.
+
+— …Tu parles comme ceux de Pierrefeu, toi. Ma grand-mère en venait.
+
+Brann répondit qu'il avait beaucoup voyagé. Mathilde n'insista pas. Ils lui expliquèrent le fanal. Elle expliqua la mèche : trois nuits de brume, ça ne s'allume pas avec un briquet de colporteur, il fallait une vraie pierre à feu. Elle regarda le caillou de Lise, le frappa sur le plat d'une lime, l'écouta.
 
 — Ça, c'est du silex. Noir comme une nuit sans lune. Toi, le grand, pas besoin de te faire souffler : tu as des poumons de forge. Pose ça là.
 
 Quand elle eut fini, la pierre crachait des étincelles comme un dragon enrhumé.
+
+---
+
+En repassant par le hameau, Ysolde voulut voir la chapelle de la Brume. Elle était ouverte et vide. Le bénitier était sec, le prêtre introuvable, et sur la chaire quelqu'un avait laissé une chandelle brûler jusqu'au bout.
+
+Ysolde ne regarda ni la chaire ni les saints de plâtre. Elle alla droit à l'autel, souffla la poussière et passa les doigts sur la pierre. Les murs de la chapelle n'avaient pas deux siècles. La pierre de l'autel était bien plus vieille : grise, usée, d'un grain que personne ne taillait plus. Sur le devant, on avait gravé autrefois une femme debout, et autour d'elle des lignes ondulées, de l'eau. Puis quelqu'un avait pris un marteau et avait effacé le visage, les mains, et presque toute l'eau.
+
+— Ils ont bâti la chapelle sur quelque chose, dit-elle.
+
+— Sur un autel, dit Brann. C'est un peu le principe.
+
+Ysolde ne répondit pas. Elle garda encore un moment la main à plat sur la femme sans visage, puis elle les suivit dehors.
 
 ---
 
@@ -100,6 +152,14 @@ Gaspard ne se leva pas quand ils entrèrent dans son camp, mais sa main ne s'él
 Il avait sur sa cape un fermoir de bronze dont on avait limé le motif. Aldric le remarqua, et Gaspard vit qu'il l'avait remarqué. Il leur parla d'abord des loups qui avaient pris sa tanière, au nord, et ils allèrent les tuer, parce que c'était plus simple que de discuter. Quand ils revinrent avec les peaux, il ne pouvait plus faire semblant.
 
 — J'étais là, la nuit où le fanal s'est éteint. Le capitaine Odon est monté seul. Il y a eu un cri, puis une lumière rouge. Je me suis enfui. Voilà. Vous êtes contents ?
+
+Il les regarda l'un après l'autre, et s'arrêta sur Aldric.
+
+— Vous n'êtes pas d'ici. Personne ne monte à cette tour pour rien. C'est le baron qui paie ?
+
+Personne ne répondit. Ça lui suffit.
+
+— Il paie toujours quelqu'un pour monter là-haut. Il ne monte jamais lui-même.
 
 La clé de la Tour pendait à sa ceinture. Il l'avait emportée en fuyant, comme un voleur. Il la leur donnerait, dit-il, mais avant il fallait porter une lettre à Berthe. Il ne pouvait pas la regarder en face. Il tendit un papier plié en quatre, cacheté à la cire de chandelle.
 
@@ -173,7 +233,7 @@ Sauf la petite Lise, qui se retourna dans son lit, Brindille contre la joue, et 
 
 Ils étaient restés.
 
-Ils ne l'avaient pas décidé. L'hiver avait fermé les cols une semaine après le fanal, Berthe ne faisait pas payer les chambres, et Aldric avait fait une promesse à une femme dont il n'avait finalement ramené que les os du frère. Ce n'était pas une raison, mais ça en faisait plusieurs.
+Le contrat disait jusqu'au printemps, et ils l'avaient signé. Chaque soir, l'un d'eux montait à la Tour avec une jarre d'huile et y passait la nuit à nourrir le fanal. L'hiver avait fermé les cols une semaine après, de toute façon, et Berthe ne faisait pas payer les chambres. Aldric, lui, avait promis à cette femme de lui ramener son frère, et il ne lui avait ramené que des os. Il ne se sentait pas quitte.
 
 On avait enterré Odon au petit cimetière derrière la chapelle, par un matin si froid que la terre avait sonné sous les pelles. Pas de prêtre. On avait cherché le père Aubrin partout, chez lui, dans la sacristie, au clocher vide. Sa soutane de fête était encore pliée sur son lit. Berthe avait lu elle-même un psaume, en se trompant de page, et personne ne l'avait corrigée. Gaspard était venu. Il était resté au fond, près du mur, son chapeau à la main. Berthe lui avait fait un signe de tête. C'était déjà beaucoup.
 
@@ -229,6 +289,8 @@ Ysolde s'approcha. Entre une écharpe verte, mangée par les mites, et un tablie
 
 Grève-Basse était un village bâti sur l'eau. Des maisons sur pilotis, des passerelles, des barques retournées sous la neige, et une odeur de poisson et de goudron si forte qu'elle tenait chaud. Les gens qui y vivaient étaient passeurs de père en fils. Ils menaient les marchands d'une rive à l'autre là où le pont ne passait pas, et ils repêchaient ce que le fleuve rendait.
 
+Sélène avait remonté son capuchon avant la première passerelle, et elle ne le baissa plus. Elle marchait derrière les autres, ce qui ne lui ressemblait pas.
+
 Ragnier, leur chef, était un homme carré, avec une barbe en paillasson, un rire de tonneau et des yeux qui ne riaient jamais.
 
 — Une gamine ? Ici ? Non. Mais si elle suit la Lente, elle va à la Fosse. Ils vont tous à la Fosse.
@@ -243,17 +305,37 @@ Il les regarda un moment, puis ajouta :
 
 — Il y a six semaines, j'ai fait passer un prêtre. En soutane, de nuit, avec un gros livre sous le bras. Il m'a payé en argent, ce qui n'est pas courant pour un prêtre. Il allait vers Merlange.
 
-Il leur vendit une barque pour le prix d'une chanson, parce qu'il avait envie, dit-il, de voir pour une fois un gamin remonter vivant de la Fosse.
+Pour couper par l'eau jusqu'à la Fosse, il leur fallait une barque. Ragnier en avait une à vendre, amarrée sous sa maison. Pendant que les autres discutaient le prix, Sélène descendit la détacher. Elle défit le nœud sans le regarder, d'un seul tour de poignet : le nœud de passeur qu'on fait à Grève-Basse et nulle part ailleurs.
+
+Ragnier s'était tu. Il regardait ses mains.
+
+Sélène finit par lever la tête. Puis elle baissa son capuchon.
+
+Il la regarda longtemps. Les autres attendaient sans comprendre.
+
+— Tu as les mains de ta mère, dit-il enfin. Elle volait aussi.
+
+Il ne demanda rien d'autre. Ni où elle avait passé toutes ces années, ni ce qu'elle avait fait de la barque qu'elle lui avait prise, une nuit, à treize ans. Il remonta sur sa passerelle et leur fit signe de partir.
+
+— Et le prix ? demanda Brann.
+
+— Ramenez la gamine vivante. Ça fera une première, du côté de la Fosse.
+
+Sélène rama sans un mot jusqu'aux marais. Personne ne lui posa de question, et Brann, qui en avait plusieurs, réussit à les garder pour lui.
 
 ---
 
 Les marais des Joncs étaient la seule partie de la Lente que la glace ne prenait pas. L'eau y était noire et tiède, d'une tiédeur de chose vivante, et les roseaux, gelés debout, cliquetaient au vent comme des os. Ils y croisèrent des noyés. Pas un : des dizaines, debout dans l'eau jusqu'à la taille, immobiles, le visage tourné vers l'aval.
 
-Dans la brume, une patrouille leur barra le chemin. Quatre hommes en armure, aux couleurs de Merlange, bleu et gris, menés par un sergent au visage de bois.
+Dans la brume, une patrouille leur barra le chemin. Quatre hommes en armure, aux couleurs de Merlange, bleu et gris, et devant eux un visage de bois qu'ils connaissaient.
 
-— Hamelin, sergent du baron. On cherche une enfant. Vous aussi, à ce qu'il paraît.
+— Tiens, dit le sergent Hamelin. Mes gardiens de fanal. Qui le nourrit, pendant que vous vous promenez ?
 
-— Le baron s'inquiète pour une gamine de Vieille-Ronce ? demanda Sélène.
+— Gaspard, dit Aldric.
+
+— Le chasseur. Le baron sera ravi. On cherche une enfant. Vous aussi, à ce qu'il paraît.
+
+— Le baron s'inquiète pour une gamine de Vieille-Ronce ? demanda Sélène, sous son capuchon.
 
 — Le baron s'inquiète pour tout le monde. C'est son métier.
 
@@ -295,9 +377,19 @@ Aldric se plaça entre lui et l'enfant. Il ne mit pas la main à l'épée. Il n'
 
 — Elle rentre chez sa grand-mère.
 
+— Vous êtes payés par le baron, dit Hamelin, sans hausser le ton. Moi aussi. Je ne vous demande pas un service. Je vous transmets un ordre de votre employeur. Vous avez signé.
+
+— J'ai déjà rompu un serment pour moins que ça.
+
+Les autres se tournèrent vers lui. Aldric ne s'expliqua pas.
+
 Les deux hommes se regardèrent longtemps. Derrière Hamelin, ses soldats regardaient Brann. Brann regardait le fleuve en sifflotant.
 
-— Comme vous voudrez, dit enfin le sergent. Le baron a tout son temps.
+— Comme vous voudrez, dit enfin le sergent. Le contrat est rompu. Les vingt livres du printemps aussi. Le baron a tout son temps.
+
+Il fit trois pas, puis s'arrêta, sans se retourner.
+
+— Et pour la chapelle, demoiselle, la mémoire me revient.
 
 ---
 
@@ -315,7 +407,7 @@ Et elle ferma la porte.
 
 Le dégel vint d'un coup, en une nuit.
 
-Ils l'entendirent avant de le voir : un grondement continu, venu de l'est, comme si une armée entière marchait sur des tuiles. Au matin, la Lente avait quitté son lit. Elle avait pris les champs bas, les chemins, la moitié des vergers. Elle charriait des glaçons gros comme des charrettes, des charrettes, des arbres entiers avec leurs racines, une vache qui meuglait encore.
+Brann était de garde au fanal. Depuis la Fosse, ils n'avaient plus ni contrat ni gages, mais ils y montaient quand même, chacun son soir, parce que personne d'autre ne le faisait. Il l'entendit avant de le voir : un grondement continu, venu de l'est, comme si une armée entière marchait sur des tuiles. Au matin, la Lente avait quitté son lit. Elle avait pris les champs bas, les chemins, la moitié des vergers. Elle charriait des glaçons gros comme des charrettes, des charrettes, des arbres entiers avec leurs racines, une vache qui meuglait encore.
 
 Berthe, debout sur le seuil de l'auberge, regardait ça avec ses mains sous son tablier.
 
@@ -337,23 +429,33 @@ Grève-Basse avait perdu la moitié de ses pilotis. Les maisons qui restaient pe
 
 — Vous tombez bien, dit-il. Il me manque des bras.
 
+Il tendit une gaffe à Sélène sans la regarder, comme on la tend à quelqu'un de la maison.
+
 Ils passèrent une demi-journée à sortir des gens de l'eau, à pousser des barques, à retenir une passerelle pendant que des familles la traversaient avec leurs poules. Ils n'en retirèrent rien qu'une soupe de poisson et la reconnaissance d'un village entier, ce qui, dirait plus tard Ragnier, n'est pas rien quand le village en question sait mener une barque sur n'importe quelle eau.
 
 Sur la route des réfugiés, des charrettes, des gens assis sur leurs ballots, des enfants qui ne pleuraient plus. Ils parlaient du baron, qui faisait distribuer du pain à Merlange, et d'un prêtre « qui avait réveillé la Lente ». Une femme, qui avait perdu son mari et ses deux fils, dit qu'elle tirerait elle-même la corde.
 
 ---
 
-Merlange était un bourg de pierre grise sur une colline, avec un château au sommet, un prieuré sur la butte voisine, et entre les deux un marché qui pataugeait dans la boue. Il y avait une taverne qui s'appelait le Brochet, un crieur qui annonçait une prime de vingt livres pour le père Aubrin, mort ou vif, et sur la place, une potence neuve, en bois encore blond, qui attendait.
+Merlange était un bourg de pierre grise sur une colline, avec un château au sommet, un prieuré sur la butte voisine, et entre les deux un marché qui pataugeait dans la boue. Ils retrouvèrent le Brochet, où Hamelin les avait recrutés à l'automne. Sur la place, il y avait une potence neuve, en bois encore blond, qui attendait. Le crieur annonçait vingt livres pour le père Aubrin, mort ou vif, et dix pour une voleuse « aux doigts fins », recherchée pour une bourse prise dans la chapelle du château.
+
+Sélène remonta son capuchon.
+
+— Dix, dit-elle. Il me vexe.
 
 Le baron les reçut à souper.
 
-Ils ne l'avaient pas demandé. Un valet était venu les chercher au Brochet, très poli, et ils l'avaient suivi parce qu'on ne refuse pas une invitation dans une ville où le seigneur a une potence neuve. Le château sentait la cire et le chien mouillé. La grande salle était chauffée à blanc.
+Ils ne l'avaient jamais vu : c'était Hamelin qui avait signé pour lui. Un valet était venu les chercher au Brochet, très poli, et ils l'avaient suivi parce qu'on ne refuse pas une invitation dans une ville où le seigneur a une potence neuve. Le château sentait la cire et le chien mouillé. La grande salle était chauffée à blanc.
 
 Guérin de Merlange était un homme d'une cinquantaine d'années, maigre, rasé de près, avec des mains de clerc et une voix qu'il n'élevait jamais. À sa droite, une petite fille de huit ou neuf ans mangeait sa soupe avec une application de chanoine. Sa fille, Ermeline.
 
-— Vous avez ramené l'enfant de Vieille-Ronce. Mon sergent me l'a dit. Je vous en félicite. C'est une belle action.
+— Vous avez fait ce pour quoi je vous ai payés, dit-il. Le fanal brûle. Ensuite, vous avez rompu votre contrat pour une enfant de Vieille-Ronce, et mon sergent en est encore fâché. Je voudrais savoir si je peux encore compter sur vous.
 
-Il les laissa manger avant de parler. Puis il posa sa cuillère.
+Il les laissa manger sans attendre de réponse. Puis il posa sa cuillère et se tourna vers Aldric.
+
+— Un chevalier qui a refusé un ordre, au Val. Je me suis renseigné. C'est pour ça que je vous ai pris : je voulais savoir jusqu'où vous obéissez. Maintenant, je le sais.
+
+Aldric reposa son couteau et ne répondit pas. Ysolde le regarda du coin de l'œil et décida que ce n'était pas le moment.
 
 — Vous cherchez le prêtre. Moi aussi. Je vais vous dire pourquoi, et vous me direz si j'ai tort.
 
@@ -377,11 +479,11 @@ Ermeline leur fit un petit signe de la main depuis la table. Elle avait un souri
 
 Le prieuré de Sainte-Aude était hors de l'eau, sur sa butte, mais sa bibliothèque basse ne l'était pas. Quand ils arrivèrent, les sœurs faisaient la chaîne pour sortir les livres, des brassées de parchemins dégoulinants, qu'elles étendaient sur les bancs du cloître comme du linge.
 
-Mère Ide, la prieure, une petite femme sèche à lunettes, les reçut sans s'arrêter de travailler.
+Mère Ide, la prieure, une petite femme sèche à lunettes, les reçut sans s'arrêter de travailler. Elle regarda Ysolde par-dessus ses lunettes, un peu plus longtemps que les autres, et ne dit rien.
 
 — Un prêtre ? Ici ? Nous n'avons pas de prêtre. Nous avons des livres qui se noient. Si vous voulez parler, portez.
 
-Ils portèrent. Toute l'après-midi, ils descendirent dans l'eau glacée jusqu'à la taille pour sauver des chartes, des psautiers, des registres de dîmes et de baptêmes, et des choses plus anciennes, en latin, qu'Ysolde lisait en les tenant à bout de bras. C'est en en sauvant une qu'elle s'arrêta.
+Ils portèrent. Toute l'après-midi, ils descendirent dans l'eau glacée jusqu'à la taille pour sauver des chartes, des psautiers, des registres de dîmes et de baptêmes, et des choses plus anciennes, en latin, qu'Ysolde lisait en les tenant à bout de bras. Elle savait sur quelles étagères chercher, et on ne lui demanda pas comment. C'est en sauvant l'un de ces livres qu'elle s'arrêta.
 
 — La chronique du prieuré. *L'hiver du pont, la bourgmestre est montée à la Source, dans les Dents Grises, pour parler à la Dame.*
 
@@ -389,9 +491,15 @@ Ils portèrent. Toute l'après-midi, ils descendirent dans l'eau glacée jusqu'�
 
 — Ce n'est pas écrit laquelle.
 
-Quand il n'y eut plus rien à sauver, Mère Ide ôta ses lunettes, les essuya sur sa manche, et dit :
+Quand il n'y eut plus rien à sauver, Mère Ide ôta ses lunettes, les essuya sur sa manche, puis prit la main d'Ysolde et la retourna pour en regarder les doigts.
 
-— Vous avez refusé l'enfant au sergent Hamelin, cet hiver. Ça s'est su. Venez.
+— Tu as grandi. Tu as toujours les doigts pleins d'encre.
+
+Ysolde retira sa main, sans brusquerie.
+
+— Vous vous connaissez ? demanda Brann.
+
+— Elle a usé mes chandelles pendant quatre ans, dit Mère Ide. Et pas pour ses psaumes. Les livres, c'était pour mes sœurs : qu'elles vous voient porter. Moi, je l'ai reconnue au portail. Venez.
 
 ---
 
@@ -406,6 +514,8 @@ Ce n'était pas une question, et ce n'était pas un reproche. C'était une const
 Il leur raconta tout. Il parla longtemps, en s'excusant, en citant des psaumes qui ne servaient à rien, en revenant en arrière. Ils n'en retinrent que l'essentiel, et l'essentiel tenait en peu de mots.
 
 La Lente avait un marché avec Vieille-Ronce. Le pont tenait, la Lente restait dans son lit, et en échange, tous les trente hivers, elle prenait un enfant. Toujours de la même famille. Toujours le plus jeune. Elle l'appelait trois fois, un hiver après l'autre, et au troisième elle venait le chercher. Le fanal allumé chaque nuit, c'était la promesse renouvelée : nous n'avons pas oublié.
+
+— Vingt livres, dit Sélène. Il nous a payés vingt livres pour ça.
 
 — Le capitaine de la Garde savait. Le prêtre savait. Le baron sait, ses pères savaient. Les autres croient que le fleuve prend quelqu'un de temps en temps, comme tous les fleuves. Ils ont raison, d'une certaine façon.
 
@@ -513,6 +623,8 @@ Ils partirent le lendemain vers l'amont.
 
 Le Haut-Pays était une autre terre. La Lente y coulait entre des pentes de pins, puis entre des falaises, puis plus du tout : on remontait des gorges sèches où l'eau ne passait plus qu'au printemps, en grondant, et qui en cette saison sentaient la pierre chaude et le serpent. Au-dessus, les Dents Grises : des montagnes taillées comme des mâchoires, avec de la neige au fond des creux même en août.
 
+Brann marchait devant depuis le matin. Il trouvait les sentiers sans qu'on les lui montre, et il ne disait rien.
+
 À mi-chemin, à flanc de montagne, il y avait Pierrefeu.
 
 C'était une carrière, et le village de ceux qui la creusaient. Des cabanes de pierre sèche accrochées au versant, des treuils, des rampes, et partout une poussière grise qui se collait aux dents. On y taillait la pierre du pays depuis toujours, et on y trouvait, entre deux bancs de calcaire, des rognons de silex noir comme de la nuit.
@@ -521,7 +633,23 @@ C'était une carrière, et le village de ceux qui la creusaient. Des cabanes de 
 
 — Comme tous les cailloux qui chantent, répondit une voix au-dessus d'eux.
 
-La cheffe de carrière s'appelait Douce. Elle faisait une tête de plus que Brann, ce que Brann n'avait jamais vu chez une femme et presque jamais chez un homme, et elle avait une voix à faire tomber les pierres de la falaise. Elle les nourrit, les fit boire, leur montra ses meilleurs silex, en offrit un plein sac à Brann qui ne savait qu'en faire, et le soir, autour du feu, elle chanta avec ses carriers.
+Une femme se tenait en haut des rampes, au bord de la carrière, une masse sur l'épaule. Elle était plus grande que Brann, ce qui faisait peu de monde dans le pays, et elle avait une voix à faire tomber les pierres de la falaise. Elle regarda Brann d'en haut, longtemps. En dessous, les carriers s'arrêtèrent de frapper les uns après les autres.
+
+Elle s'appelait Douce. C'était la cheffe de carrière, et c'était sa mère.
+
+Elle descendit la rampe sans se presser. Elle ne le serra pas dans ses bras. Elle ôta la masse de son épaule et la lui mit dans les mains.
+
+— Le banc du bas, dit-elle. Celui de ton père. Personne ne l'a repris.
+
+Brann regarda la masse. Puis il descendit au banc du bas et se mit à frapper. Il frappa tout l'après-midi, à la mesure des autres, et personne ne lui adressa la parole.
+
+— C'est ta mère ? demanda Sélène, quand il remonta boire.
+
+— Oui.
+
+Il ne dit rien d'autre, et Sélène, qui avait retrouvé son père l'hiver d'avant, n'insista pas.
+
+Douce les nourrit, les fit boire, montra ses meilleurs silex à Ysolde et à Aldric. À Brann, elle ne parla que du travail : un banc qui se fendait mal, un treuil qui grinçait, le prix du bois. Elle ne parla pas de l'éboulement. Lui non plus. Le soir, autour du feu, elle chanta avec ses carriers.
 
 C'était une chanson de travail, lente, sur la mesure des masses qui frappent.
 
@@ -558,6 +686,20 @@ Ysolde relut la dernière page trois fois, puis la recopia au charbon sur l'enve
 
 ---
 
+Ils repartirent à l'aube. Douce était déjà debout au bord de la carrière, comme si elle n'avait pas dormi. Elle tendit à Brann un sac de toile, lourd, qui sonnait comme un sac de clous.
+
+— Des silex. Les meilleurs du banc du bas. Tu leur trouveras un usage.
+
+Il prit le sac. Elle lui resserra la courroie sur l'épaule, comme elle le faisait quand il était petit et qu'il partait à la carrière avec son père.
+
+— Tu repasseras me dire.
+
+— Oui.
+
+Elle retourna à ses carriers.
+
+---
+
 Il y avait deux chemins pour la Source. Les gorges, courtes et sèches, mais dont les parois tombaient par plaques sous la chaleur. Le col, long et froid, par les pentes des Dents Grises et le glacier. Ils prirent les gorges, et perdirent une demi-journée à cause d'un éboulement qui faillit emporter Aldric. Ils finirent par le glacier.
 
 Là-haut, il faisait froid même au soleil. Le glacier était sale, gris, plein de crevasses bleues qui descendaient plus loin que la lumière. Dans la glace, parfois, on voyait des choses : un sac, une main, une figure aux yeux ouverts, parfaitement conservée, qui regardait vers le haut. D'autres qui étaient montés parler à la Dame, et qui n'étaient pas redescendus.
@@ -576,7 +718,15 @@ Elle s'appelait Mabile. Elle les accueillit sans surprise, leur offrit du lait d
 
 ---
 
-Ils attendirent le crépuscule pour lire la pierre, parce que Mabile leur dit que les lettres n'apparaissaient bien que dans la lumière rasante. C'est au crépuscule qu'arrivèrent les lavandières.
+Ils attendirent le crépuscule pour lire la pierre, parce que Mabile leur dit que les lettres n'apparaissaient bien que dans la lumière rasante. Le froid tombait vite. Ysolde fit monter au creux de sa main sa petite flamme bleue, pour se réchauffer les doigts.
+
+Mabile s'approcha et la regarda, la tête penchée.
+
+— Ta flamme a la couleur de l'eau, dit-elle. Qui te l'a apprise ?
+
+Ysolde ouvrit la bouche, puis la referma. Elle n'avait pas de réponse.
+
+C'est au crépuscule qu'arrivèrent les lavandières.
 
 Elles étaient trois. Elles sortirent de nulle part, ou de l'eau, ou de derrière la pierre ; personne ne les vit arriver. Des femmes en blanc, pieds nus, avec des manches retroussées sur des bras maigres et blancs comme de la racine. Elles s'agenouillèrent au bord du bassin et se mirent à laver un linge. Elles le battaient sur la pierre, le trempaient, le battaient encore, en chantant à bouche fermée.
 
@@ -588,7 +738,7 @@ L'une d'elles leva la tête et regarda Brann.
 
 Brann regarda les autres. Mabile, derrière lui, ne disait rien, mais elle avait arrêté de balayer.
 
-Il se souvint, ou il crut se souvenir, d'une chanson de Douce, la veille, au coin du feu, une de celles qu'on chante aux enfants pour leur faire peur. *Si la lavandière te tend le drap, tords avec elle, tords comme elle va.* Il prit l'autre bout du linceul. La lavandière tordit vers la gauche. Brann tordit vers la gauche aussi, lentement, en la regardant dans les yeux. Le linge était froid comme de la neige et lourd comme du plomb, et l'eau qui en sortait était noire.
+Il connaissait l'air qu'elles chantaient. Ce n'était pas celui des carriers, au coin du feu de Pierrefeu : c'était celui que sa mère lui chantait quand il était petit, le soir, pour qu'il ne descende pas jouer au torrent. *Si la lavandière te tend le drap, tords avec elle, tords comme elle va.* Il prit l'autre bout du linceul. La lavandière tordit vers la gauche. Brann tordit vers la gauche aussi, lentement, en la regardant dans les yeux. Le linge était froid comme de la neige et lourd comme du plomb, et l'eau qui en sortait était noire.
 
 Quand il fut essoré, la lavandière sourit. Elle avait des dents de poisson.
 
@@ -710,7 +860,13 @@ Puis elle ajouta, en regardant par la fenêtre du parloir :
 
 Le souterrain était muré mal, en effet. Brann le démura bien. Ils remontèrent par la crypte de la chapelle castrale, entre les tombeaux des barons de Merlange, des hommes de pierre couchés, les mains jointes, l'épée sur la poitrine. Sur chacun, sous le nom, la même devise : *Je compte.*
 
-Le château, la nuit, était plein de gardes qui ne s'attendaient à rien. Ils passèrent les cuisines, où une servante les vit, les regarda, et retourna à ses chaudrons sans un mot. Ils évitèrent la grande salle. Sélène ouvrit trois serrures, et la troisième était celle des archives.
+Le château, la nuit, était plein de gardes qui ne s'attendaient à rien. Au sortir de la chapelle castrale, Sélène tourna à gauche sans hésiter.
+
+— Tu es déjà venue, dit Brann.
+
+— Une fois. Pour une bourse.
+
+Ils passèrent les cuisines, où une servante les vit, les regarda, et retourna à ses chaudrons sans un mot. Ils évitèrent la grande salle. Sélène ouvrit trois serrures, et la troisième était celle des archives.
 
 Les archives des barons étaient tenues comme un livre de comptes, parce que c'en était un. Des registres reliés, par siècles, rangés sur des étagères de chêne. Ysolde y trouva en moins d'une heure ce que les barons avaient toujours su.
 
@@ -724,7 +880,13 @@ Et dans un registre plus récent, à l'année de la saint Martin d'il y a trois 
 
 La même ligne, chaque année, à la même date, sur vingt ans.
 
-Aldric arracha la page. Il la plia et la mit contre sa poitrine, sous sa cotte, comme on range une lettre.
+Sous la dernière, une feuille pliée était glissée entre les pages. Ysolde la reconnut avant de l'ouvrir. C'était leur contrat. Le nom d'Aldric, d'une écriture appliquée. Le sien. Deux croix. Et en marge du registre, de la même encre brune que les reçus d'Odon, de la même main :
+
+*Pour le fanal de la Tour du Guet, et pour le silence, à quatre épées de passage, vingt livres. Vingt autres au printemps, s'il y a lieu.*
+
+— S'il y a lieu, répéta Sélène. Au moins, il tient bien ses comptes.
+
+Aldric arracha la page. Il la plia avec le contrat et mit le tout contre sa poitrine, sous sa cotte, comme on range une lettre.
 
 ---
 
@@ -746,7 +908,7 @@ Ses gardes attendaient derrière lui, dans l'ombre du couloir. Il leur fit signe
 
 Lise descendit encore une marche.
 
-Aldric ne tira pas l'épée. Il sortit de sa cotte la page des comptes, et de sa ceinture l'ordre signé trouvé sur Hamelin, et la copie du marché arrachée aux archives, et il les tint devant le baron.
+Aldric défit son baudrier. Il posa son épée sur la première marche, entre le baron et lui, la poignée tournée vers le baron. Puis il sortit de sa cotte la page des comptes et le contrat, de sa ceinture l'ordre signé trouvé sur Hamelin, et la copie du marché arrachée aux archives, et il les tint devant le baron.
 
 — Vos pères savaient que le fleuve avait triché. Aldegonde s'était promise elle-même. Elle s'est donnée, et la Lente a pris son fils à la place, et tout le monde a payé depuis pour une dette qui n'était pas due. Vous comptez, monseigneur. Comptez ça. Sept enfants en deux siècles, pour rien. Et il existe un moyen d'arrêter.
 
@@ -754,7 +916,7 @@ Aldric ne tira pas l'épée. Il sortit de sa cotte la page des comptes, et de sa
 
 — Lui rendre ce qu'elle a vraiment acheté.
 
-Le baron regarda les papiers, puis Aldric, puis sa fille qui se tenait derrière Sélène, pieds nus, les yeux rouges.
+Le baron regarda les papiers, puis l'épée à ses pieds, puis Aldric, puis sa fille qui se tenait derrière Sélène, pieds nus, les yeux rouges.
 
 Lise descendit encore une marche. L'eau lui arrivait à la taille.
 
@@ -876,7 +1038,13 @@ Lise reprit la main de sa grand-mère et repartit vers le pont.
 
 — Il me faut un silex. Un vrai. Noir.
 
-Brann lui tendit le sac de Douce, qu'il portait depuis un an et demi sans savoir pourquoi.
+Brann lui tendit le sac de silex de sa mère. Il l'avait porté depuis Pierrefeu sans l'ouvrir.
+
+— Pierrefeu ? dit Mathilde en soupesant une pierre.
+
+— Ma mère.
+
+Elle n'en demanda pas plus.
 
 Mathilde travailla deux heures. Elle reforgea la cage, changea la poignée, remplaça le verre par une plaque de corne. Puis elle retourna la lanterne pour la regarder par en dessous, et elle s'arrêta.
 
@@ -904,7 +1072,7 @@ Sur le pont, la neige avait été balayée par le vent. Le baron de Merlange s'y
 
 — Je ne sais pas si vous avez raison, dit-il à Aldric. Je suis venu compter.
 
-Ses hommes tenaient le pont contre les noyés qui escaladaient les piles. Les passeurs de Grève-Basse avaient jeté des planches sur la glace, de la rive jusqu'au pied du pont, pour que la troupe puisse passer là où elle était fendue. Ragnier menait les siens, une gaffe à la main, en jurant comme un charretier.
+Ses hommes tenaient le pont contre les noyés qui escaladaient les piles. Les passeurs de Grève-Basse avaient jeté des planches sur la glace, de la rive jusqu'au pied du pont, pour que la troupe puisse passer là où elle était fendue. Ragnier y était descendu le premier, avant ses hommes, une planche sur l'épaule. Quand le baron lui avait demandé ce qu'un passeur venait faire là, il avait répondu : « Je viens pour ma fille. » Il menait les siens, une gaffe à la main, en jurant comme un charretier.
 
 Et sous le pont, de chaque côté, sur la glace, des enfants étaient debout.
 
@@ -1050,6 +1218,8 @@ Personne ne lui répondit. Brann regardait par la fenêtre, vers l'est, de l'aut
 
 Au-dessus du Val, une colonne de fumée montait dans le ciel blanc. Puis une deuxième. Puis une troisième.
 
+Aldric vint à la fenêtre. Il regarda la fumée longtemps. Il connaissait cette direction : il l'avait prise dans l'autre sens, de nuit, six ans plus tôt. Il ne dit rien. Il monta à sa chambre et prépara son paquetage.
+
 Personne à Vieille-Ronce ne se souvenait d'avoir jamais vu brûler le Val.
 
 *Fin de l'Acte I.*
@@ -1067,12 +1237,13 @@ La paix de toute une région repose sur un marché avec le fleuve, conclu il y a
 - Depuis, **tous les trente hivers**, la Lente appelle le plus jeune de la lignée : trois appels, un par hiver, au troisième elle vient le chercher. En échange, plus de crues. La région s'enrichit (pont unique, péage, moulins).
 - **Ceux qui savaient** : les barons de Merlange (qui savaient même que la Lente avait triché, et se sont tus), le capitaine de la Garde du Guet (payé dix livres par an), le prêtre (qui tient le registre). Le fanal allumé = la dette reconnue.
 - **Avant le prologue**, le père Aubrin voit le nom de Lise sur le registre, souffle le fanal pour rompre le marché. Odon monte le rallumer, donc pour sacrifier Lise. Aubrin le pousse ; la brume en fait la Sentinelle.
-- **Au prologue**, les héros rallument le fanal : ils reconnaissent la dette sans le savoir. Lise répond « oui, j'arrive » dans son sommeil.
+- **Trois nuits après**, le baron fait recruter par Hamelin, au Brochet, quatre épées étrangères pour rallumer le fanal : les héros.
+- **Au prologue**, les héros rallument le fanal : ils reconnaissent la dette sans le savoir, pour le compte du baron. Lise répond « oui, j'arrive » dans son sommeil.
 
 ### Ce que chaque étape apporte
 | Étape | Lieu (carte) | Ce qu'on apprend | Choix clé |
 |---|---|---|---|
-| I — Premier hiver | Bas-Pays nord (A) | Lise est appelée ; le baron s'intéresse à elle ; bonnet « H », écharpe verte (Colin) | Livrer Lise à Hamelin ou non |
+| I — Premier hiver | Bas-Pays nord (A) | Lise est appelée ; le baron s'intéresse à elle ; bonnet « H », écharpe verte (Colin) | Livrer Lise à Hamelin ou rompre le contrat |
 | II — La crue | Bas-Pays inondé (A/A'), Merlange, prieuré | Le marché, la dîme, le registre (Josse, Aélis, Colin, Lise), la mort d'Odon ; Hersende et le bonnet | Sort d'Aubrin |
 | III — La Source | Haut-Pays (B) | Le texte exact : « moi qui te parle » ; la tombe sous le pommier ; « la Dame n'a pas de cloche » | Lavandières ; détruire ou non la preuve |
 | IV — Deuxième hiver | Bas-Pays sud (A) + château (C) | Les barons savaient ; Odon était payé | Convaincre, vaincre ou fuir le baron |
@@ -1090,6 +1261,16 @@ La paix de toute une région repose sur un marché avec le fleuve, conclu il y a
 - **Le baron** : vaincu (épargné ou tué : son fils devient un ennemi à l'Acte II) ou laissé neutre (absent en V).
 - **Lavandières** : tordre dans le mauvais sens = blessures lourdes et combat.
 - **Berthe** : si on ne lui montre pas la page des comptes, elle ne sait jamais qu'Odon était payé (épilogue différent).
+- **Les héros** : chaque fil personnel ne se joue que si le héros est dans le groupe. Sélène peut garder son capuchon (Ragnier vend la barque et ne vient pas en premier sur la glace) ; Douce peut ne pas pardonner.
+
+### Les héros
+Détail complet dans `docs/HEROS.md`.
+- **Origine commune** : une compagnie de passage, recrutée par Hamelin au Brochet pour le compte du baron. Contrat : rallumer le fanal, ramener des nouvelles d'Odon, garder le fanal jusqu'au printemps ; vingt livres à la signature, vingt au printemps ; et pas un mot. Ils font exactement ce que le baron voulait (renouveler la dette), l'apprennent par Aubrin, rompent le contrat à la Fosse pour garder Lise, et retrouvent leur contrat dans les archives, sous les reçus d'Odon, avec la même formule : *et pour le silence*. Des mercenaires qui ont servi un marché sans le savoir, et qui choisissent de le payer de leur poche.
+- **Aldric** : chevalier qui a refusé de brûler un village au Val, il y a six ans, et qui a rompu son serment. Le baron le savait et l'a engagé pour ça. Il pose son épée devant lui à la citerne.
+- **Ysolde** : ancienne novice de Sainte-Aude, élevée par Mère Ide, chassée pour avoir lu les chroniques interdites sur la Dame Grise. C'est là qu'elle a appris sa flamme bleue, que Mabile remarque.
+- **Brann** : fils de Douce, né à Pierrefeu, parti après la mort de son père sous un éboulement. Douce lui met une masse dans les mains, puis lui pardonne sans le dire.
+- **Sélène** : fille de Ragnier le passeur, partie de Grève-Basse à treize ans avec une barque volée. Il la reconnaît à ses mains, et vient sur la glace pour elle.
+- **Ce que ça prépare** : pour Aldric, le Val qui brûle est le pays qu'il a fui (Acte II : quelqu'un a fini le travail qu'il avait refusé). Pour Ysolde, sa flamme vient du même endroit que la cloche, d'une façon ou d'une autre, et fait hésiter les noyés (Acte III). Pour Brann, Pierrefeu et ce que les carriers trouvent au fond de la montagne (Actes II/III). Pour Sélène, c'est elle qui entend la cloche à la fin : elle a l'oreille des gens du fleuve (Acte II).
 
 ### Les fils pour la suite
 - **Acte II (Les Cendres du Val)** : la fumée à l'est. Le Val brûle. Le fanal surveillait aussi l'autre rive.
