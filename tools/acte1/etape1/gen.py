@@ -63,7 +63,7 @@ def V(cond, t): return {'cond': cond, 't': t}
 
 # ------------------------------------------------------------------ Lise : chemin, horaire, position
 LISE_PATH = ['6,2', '6,3', '7,3', '7,4', '7,5', '7,6', '7,7', '6,7', '6,6', '6,5']
-LISE_T = [1, 4, 7, 10, 13, 15, 17, 19, 21]   # glas à partir duquel elle quitte la case i
+LISE_T = [1, 4, 7, 10, 13, 16, 19, 21, 23]   # glas à partir duquel elle quitte la case i
 LOC = {
     '6,2': ('sur la glace, juste en aval des moulins', 'A-E17'),
     '6,3': ('au milieu du fleuve, à hauteur des marais', 'A-E24'),
@@ -796,9 +796,9 @@ tiles = {k: dict(v) for k, v in MAP['tiles'].items()}
 tiles['6,5']['label'] = 'La Fosse aux Dames'
 L = {
  'format': 1, 'id': 'etape1', 'title': 'Étape I — Le premier hiver', 'tutorial': False, 'season': 'hiver',
- 'glasBase': {'facile': 32, 'normal': 28, 'difficile': 24},
+ 'glasBase': {'facile': 34, 'normal': 30, 'difficile': 26},
  'boost': {'start': 2, 'max': 5, 'perRound': 1},
- 'rules': {'crossBlocked': HAS('barque')},
+ 'rules': {'crossBlocked': HAS('barque')}, 'terrainRules': terrainRules,
  'hexMap': MAP['hexMap'], 'tiles': tiles, 'zones': [],
  'places': places, 'cast': cast, 'items': items,
  'minorChance': 0.2, 'minors': minors,
@@ -865,5 +865,6 @@ L = {
     {'key': 'acte1.colinConnu', 'flag': 'colinConnu'},
  ],
 }
+exec(open(ROOT + 'tools/acte1/etape1/vie.py').read())  # de la vie sur chaque tuile
 json.dump(L, open(ROOT + 'levels/etape1.json', 'w'), ensure_ascii=False, indent=1)
 print('ok', len(json.dumps(L)))

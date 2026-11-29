@@ -14,6 +14,13 @@ Règles communes aux fichiers `levels/etape1.json` … `levels/etape5.json`. Sou
 - Illustrations disponibles : herbes, huile, eau, poupee, cle, pierre, lettre, lanterne, pain, silex, briquet, medaillon, anneau ; Acte I : bonnet, barque, crampons, harpon, graisse, cataplasme, ordre, registre, pageRongee, carnet, sacSilex, recu, ossements.
 - Texte imprimé (`effect`) court : 110 caractères au plus, sinon il déborde de la carte. Vérifier sur `cards.html`.
 
+## Densité et vie (exigence)
+- **Aucune tuile vide** : chaque tuile sans lieu a son nom, son accroche et sa description (`tiles[k].name/teaser/desc`), et la plupart portent une rencontre placée (ressource, abri, piège, petit bonus ou malus) ou un jeton **Rencontre** (paquet de la saison).
+- **Zones de menace** : les ennemis sont répartis sur plusieurs tuiles d'une même zone (bois des loups, marais des noyés…), pas sur une seule case ; des zones calmes (villages) pour souffler. Les chasseurs sont des **rôdeurs** (`prowl`) qui sortent de la brume quand on s'approche ; les gardiens attendent qu'on entre chez eux.
+- **Butin** : seulement certains monstres (chefs, bêtes), une carte précise.
+- Respecter les nombres de figurines de `docs/FIGURINES.md` en même temps sur la table.
+- Paquets de rencontres par saison : Hiver (H-01…, Étapes I, IV, V), Crue (C-…, Étape II), Été (E-…, Étape III).
+
 ## Carte
 - Copier `hexMap` et `tiles` (terrain, code, label) de `levels/maps/<étape>.map.json`, et la case de chaque lieu (`places[id].cell`). Ne pas modifier les codes.
 - Chaque lieu nommé de la carte devient un `place` (avec `teaser`, `desc`, activités). Les tuiles sans lieu restent des tuiles de terrain (rencontres mineures possibles via `minors`, `minorChance` 0,15 à 0,25).

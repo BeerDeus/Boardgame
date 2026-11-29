@@ -5,9 +5,9 @@
  "tutorial": false,
  "season": "hiver",
  "glasBase": {
-  "facile": 32,
-  "normal": 28,
-  "difficile": 24
+  "facile": 34,
+  "normal": 30,
+  "difficile": 26
  },
  "boost": {
   "start": 2,
@@ -20,6 +20,213 @@
    "item": "barque"
   }
  },
+ "terrainRules": [
+  {
+   "id": "glisse",
+   "label": "Glace glissante",
+   "terrain": "ice",
+   "when": "enter",
+   "cond": {
+    "type": "notHas",
+    "item": "crampons"
+   },
+   "effects": [
+    {
+     "type": "test",
+     "stat": "agilite",
+     "diff": "facile",
+     "mod": 0,
+     "label": "Garder l'équilibre sur la glace",
+     "success": [],
+     "fail": [
+      {
+       "type": "stopMove"
+      },
+      {
+       "type": "if",
+       "cond": {
+        "type": "notHas",
+        "item": "corde"
+       },
+       "then": [
+        {
+         "type": "damage",
+         "n": 1,
+         "who": "active",
+         "lethal": false
+        }
+       ],
+       "else": [
+        {
+         "type": "toast",
+         "text": "{héros} glisse, mais la corde le retient. Son déplacement s'arrête.",
+         "ms": 3000
+        }
+       ]
+      },
+      {
+       "type": "toast",
+       "text": "{héros} glisse et tombe lourdement sur la glace : <b>−1 PV</b>, son déplacement s'arrête.",
+       "ms": 3500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "froid",
+   "label": "Le froid de la Lente",
+   "terrain": "ice",
+   "when": "turnStart",
+   "cond": {
+    "type": "notHas",
+    "item": "cataplasme"
+   },
+   "effects": [
+    {
+     "type": "boost",
+     "n": -1,
+     "who": "active"
+    },
+    {
+     "type": "toast",
+     "text": "Le froid de la Lente mord {héros} jusqu'aux os : <b>−1 boost</b>.",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "chenal",
+   "label": "Ramer entre les glaces",
+   "terrain": "water",
+   "cells": "6,0;6,1;6,3;7,3;7,6;7,7",
+   "when": "enter",
+   "effects": [
+    {
+     "type": "test",
+     "stat": "agilite",
+     "diff": "normal",
+     "mod": 0,
+     "label": "Passer entre les glaces",
+     "success": [],
+     "fail": [
+      {
+       "type": "stopMove"
+      },
+      {
+       "type": "toast",
+       "text": "Un glaçon coince la barque : {héros} s'arrête là.",
+       "ms": 3000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tourbillon",
+   "label": "Le tourbillon de la Fosse",
+   "cells": "6,5",
+   "when": "enter",
+   "cond": {
+    "type": "notHas",
+    "item": "barque"
+   },
+   "effects": [
+    {
+     "type": "test",
+     "stat": "agilite",
+     "diff": "difficile",
+     "mod": 0,
+     "label": "Résister au tourbillon",
+     "success": [],
+     "fail": [
+      {
+       "type": "stopMove"
+      },
+      {
+       "type": "damage",
+       "n": 1,
+       "who": "active",
+       "lethal": false
+      },
+      {
+       "type": "toast",
+       "text": "L'eau noire vous prend aux jambes et tourne : <b>−1 PV</b>.",
+       "ms": 3000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tourbillon2",
+   "label": "Le tourbillon tire",
+   "cells": "6,5",
+   "when": "turnStart",
+   "cond": {
+    "type": "notHas",
+    "item": "barque"
+   },
+   "effects": [
+    {
+     "type": "damage",
+     "n": 1,
+     "who": "active",
+     "lethal": false
+    },
+    {
+     "type": "toast",
+     "text": "Le tourbillon tire {héros} vers le fond : <b>−1 PV</b>.",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "vase",
+   "label": "La vase des Joncs",
+   "terrain": "swamp",
+   "cells": "0,6;1,5;2,5;1,6;2,6;3,6",
+   "when": "enter",
+   "effects": [
+    {
+     "type": "random",
+     "chance": 40,
+     "then": [
+      {
+       "type": "toast",
+       "text": "La croûte de gel cède : {héros} s'enfonce dans la vase.",
+       "ms": 3000
+      },
+      {
+       "type": "test",
+       "stat": "force",
+       "diff": "facile",
+       "mod": 0,
+       "label": "S'arracher à la vase",
+       "success": [],
+       "fail": [
+        {
+         "type": "stopMove"
+        },
+        {
+         "type": "damage",
+         "n": 1,
+         "who": "active",
+         "lethal": false
+        },
+        {
+         "type": "toast",
+         "text": "La vase garde une botte et un peu de vous : <b>−1 PV</b>, déplacement arrêté.",
+         "ms": 3000
+        }
+       ]
+      }
+     ],
+     "else": []
+    }
+   ]
+  }
+ ],
  "hexMap": [
   "  ooooo",
   " oooooo",
@@ -33,11 +240,18 @@
  "tiles": {
   "2,0": {
    "terrain": "forest",
-   "code": "A-F01"
+   "code": "A-F01",
+   "name": "Les coupes du bûcheron",
+   "teaser": "Des troncs couchés, à moitié sous la neige.",
+   "desc": "Le bûcheron est parti avant les neiges. Ses fagots sont restés.",
+   "minor": "coupes"
   },
   "3,0": {
    "terrain": "forest",
-   "code": "A-F02"
+   "code": "A-F02",
+   "name": "Les Hêtres noirs",
+   "teaser": "Des troncs sombres, serrés, et pas un bruit.",
+   "desc": "La neige est piétinée en rond autour d'un hêtre. Des traces de pattes, larges comme une main. <i>Zone des loups.</i>"
   },
   "4,0": {
    "terrain": "plains",
@@ -51,11 +265,18 @@
   },
   "6,0": {
    "terrain": "ice",
-   "code": "A-E05"
+   "code": "A-E05",
+   "name": "La Lente sous Vieille-Ronce",
+   "teaser": "Le fleuve, blanc d'une rive à l'autre.",
+   "desc": "La glace craque sous le poids du silence. Au loin, vers le nord, la Tour du Guet et sa flamme jaune."
   },
   "1,1": {
    "terrain": "forest",
-   "code": "A-F06"
+   "code": "A-F06",
+   "name": "Le chêne creux",
+   "teaser": "Un chêne énorme, fendu par la foudre.",
+   "desc": "Le tronc est creux, assez pour qu'un homme s'y tienne debout. Quelque chose y a laissé une odeur.",
+   "encounter": true
   },
   "2,1": {
    "terrain": "forest",
@@ -64,19 +285,34 @@
   },
   "3,1": {
    "terrain": "forest",
-   "code": "A-F08"
+   "code": "A-F08",
+   "name": "Le sentier des charbonniers",
+   "teaser": "Une sente noire de suie entre les arbres.",
+   "desc": "Une hutte de charbonnier, la porte bloquée par la neige.",
+   "minor": "cabane"
   },
   "4,1": {
    "terrain": "plains",
-   "code": "A-P09"
+   "code": "A-P09",
+   "name": "Le bief gelé",
+   "teaser": "Un canal d'amenée, figé.",
+   "desc": "Le canal qui nourrit les moulins est pris jusqu'au fond. Un vieux pêche dans un trou rond.",
+   "minor": "pecheur"
   },
   "5,1": {
    "terrain": "plains",
-   "code": "A-P10"
+   "code": "A-P10",
+   "name": "Le chemin de halage",
+   "teaser": "Un chemin plat le long de la rive.",
+   "desc": "Les anneaux de fer où l'on attachait les cordes des chevaux de halage sont pris dans la glace.",
+   "encounter": true
   },
   "6,1": {
    "terrain": "ice",
-   "code": "A-E11"
+   "code": "A-E11",
+   "name": "La glace du moulin",
+   "teaser": "La glace, grise et bosselée, devant les roues.",
+   "desc": "Sous la glace, des ombres longues ondulent lentement. <i>Ne restez pas là.</i>"
   },
   "1,2": {
    "terrain": "forest",
@@ -85,7 +321,11 @@
   },
   "2,2": {
    "terrain": "forest",
-   "code": "A-F13"
+   "code": "A-F13",
+   "name": "Les ronciers",
+   "teaser": "Des ronces gelées, hautes comme un homme.",
+   "desc": "Les ronces cliquettent au vent. Des collets de braconnier, partout.",
+   "minor": "pieges"
   },
   "3,2": {
    "terrain": "rock",
@@ -94,15 +334,26 @@
   },
   "4,2": {
    "terrain": "plains",
-   "code": "A-P15"
+   "code": "A-P15",
+   "name": "La croix des Rogations",
+   "teaser": "Une croix de pierre au carrefour.",
+   "desc": "Une croix de pierre usée, où l'on bénissait les champs au printemps. Quelqu'un y a noué un ruban rouge, ce matin.",
+   "encounter": true
   },
   "5,2": {
    "terrain": "swamp",
-   "code": "A-M16"
+   "code": "A-M16",
+   "name": "Le fossé aux saules",
+   "teaser": "Des saules têtards au bord d'un fossé gelé.",
+   "desc": "La glace du fossé est noire et transparente comme une vitre.",
+   "minor": "visage"
   },
   "6,2": {
    "terrain": "ice",
-   "code": "A-E17"
+   "code": "A-E17",
+   "name": "Le grand miroir",
+   "teaser": "Une plaque de glace lisse comme un miroir.",
+   "desc": "Des traces de pieds nus partent d'ici sur la glace et descendent vers l'aval, sans un seul faux pas."
   },
   "0,3": {
    "terrain": "forest",
@@ -111,39 +362,71 @@
   },
   "1,3": {
    "terrain": "forest",
-   "code": "A-F19"
+   "code": "A-F19",
+   "name": "La coulée des loups",
+   "teaser": "Un passage étroit entre deux talus.",
+   "desc": "La neige est marquée de traces qui vont et viennent. Ils passent par ici tous les soirs. <i>Zone des loups.</i>"
   },
   "2,3": {
    "terrain": "plains",
-   "code": "A-P20"
+   "code": "A-P20",
+   "name": "Les meules",
+   "teaser": "Trois meules de foin sous la neige.",
+   "desc": "Le foin de la troisième meule est creusé en forme de corps.",
+   "minor": "meules"
   },
   "3,3": {
    "terrain": "plains",
-   "code": "A-P21"
+   "code": "A-P21",
+   "name": "Le pâtis gelé",
+   "teaser": "Un pré commun, blanc et plat.",
+   "desc": "Pas un arbre, pas un abri. Le vent vient de partout à la fois.",
+   "encounter": true
   },
   "4,3": {
    "terrain": "plains",
-   "code": "A-P22"
+   "code": "A-P22",
+   "name": "Les saules têtards",
+   "teaser": "Une rangée de saules taillés en moignons.",
+   "desc": "Les saules ont l'air d'hommes qui attendent. L'un d'eux a une lanterne accrochée, éteinte.",
+   "encounter": true
   },
   "5,3": {
    "terrain": "swamp",
-   "code": "A-M23"
+   "code": "A-M23",
+   "name": "Le bief des Noyés",
+   "teaser": "Un bras mort, gelé, où l'eau ne coule plus.",
+   "desc": "Sous la glace du bras mort, quelque chose est debout. <i>Zone des noyés.</i>"
   },
   "6,3": {
    "terrain": "ice",
-   "code": "A-E24"
+   "code": "A-E24",
+   "name": "Les glaces du milieu",
+   "teaser": "Le milieu du fleuve, où la glace est la plus mince.",
+   "desc": "On entend l'eau couler, dessous, très près."
   },
   "7,3": {
    "terrain": "ice",
-   "code": "A-E25"
+   "code": "A-E25",
+   "name": "Les crêtes de glace",
+   "teaser": "Des plaques soulevées, empilées comme des tuiles.",
+   "desc": "Les glaçons se sont chevauchés en crêtes coupantes. Il faut grimper.",
+   "encounter": true
   },
   "1,4": {
    "terrain": "forest",
-   "code": "A-F26"
+   "code": "A-F26",
+   "name": "La lisière",
+   "teaser": "La fin du bois, face aux marais.",
+   "desc": "Des yeux brillent entre les troncs, puis disparaissent. <i>Zone des loups.</i>"
   },
   "2,4": {
    "terrain": "plains",
-   "code": "A-P27"
+   "code": "A-P27",
+   "name": "Le chemin creux",
+   "teaser": "Un chemin encaissé entre deux haies.",
+   "desc": "Les haies ferment le ciel. On n'entend plus le vent, seulement ses propres pas.",
+   "encounter": true
   },
   "3,4": {
    "terrain": "village",
@@ -157,19 +440,32 @@
   },
   "5,4": {
    "terrain": "swamp",
-   "code": "A-M30"
+   "code": "A-M30",
+   "name": "Les roselières",
+   "teaser": "Des roseaux gelés jusqu'à la Lente.",
+   "desc": "Entre les roseaux, des nasses d'osier figées dans la glace.",
+   "minor": "nasse"
   },
   "6,4": {
    "terrain": "ice",
-   "code": "A-E31"
+   "code": "A-E31",
+   "name": "Le chenal de Grève-Basse",
+   "teaser": "La glace devant les pontons.",
+   "desc": "Les passeurs ont taillé un chenal dans la glace. Il regèle chaque nuit."
   },
   "7,4": {
    "terrain": "ice",
-   "code": "A-E32"
+   "code": "A-E32",
+   "name": "Le large",
+   "teaser": "Rien que de la glace, jusqu'à la brume.",
+   "desc": "De l'autre côté, le Val, invisible. La glace chante sous les pieds."
   },
   "1,5": {
    "terrain": "swamp",
-   "code": "A-M33"
+   "code": "A-M33",
+   "name": "La mare aux grenouilles",
+   "teaser": "Une mare noire au milieu des joncs.",
+   "desc": "La mare n'a pas gelé. Elle fume légèrement, comme une soupe. <i>Zone des noyés.</i>"
   },
   "2,5": {
    "terrain": "swamp",
@@ -178,7 +474,11 @@
   },
   "3,5": {
    "terrain": "plains",
-   "code": "A-P35"
+   "code": "A-P35",
+   "name": "Le séchoir",
+   "teaser": "Des perches et des filets raidis.",
+   "desc": "Le séchoir à filets des passeurs, au bout du village.",
+   "minor": "sechoir"
   },
   "4,5": {
    "terrain": "village",
@@ -187,7 +487,11 @@
   },
   "5,5": {
    "terrain": "swamp",
-   "code": "A-M37"
+   "code": "A-M37",
+   "name": "La rive aux Dames",
+   "teaser": "Une rive basse, face à la Fosse.",
+   "desc": "Une niche de pierre au bord de l'eau, pleine d'offrandes.",
+   "minor": "autelDame"
   },
   "6,5": {
    "terrain": "water",
@@ -196,7 +500,10 @@
   },
   "7,5": {
    "terrain": "ice",
-   "code": "A-E39"
+   "code": "A-E39",
+   "name": "Le remous",
+   "teaser": "Une glace fine et grise, qui bouge.",
+   "desc": "Ici, la glace monte et descend, très lentement, comme une poitrine qui respire."
   },
   "0,6": {
    "terrain": "swamp",
@@ -205,39 +512,71 @@
   },
   "1,6": {
    "terrain": "swamp",
-   "code": "A-M41"
+   "code": "A-M41",
+   "name": "La tourbe fendue",
+   "teaser": "Des blocs noirs dans la glace.",
+   "desc": "La tourbière a gelé en blocs qu'on peut arracher.",
+   "minor": "tourbe"
   },
   "2,6": {
    "terrain": "swamp",
-   "code": "A-M42"
+   "code": "A-M42",
+   "name": "Le marais noir",
+   "teaser": "Une eau noire sous une glace trop fine.",
+   "desc": "Des bulles montent sous la glace, une à une, comme si quelqu'un respirait au fond.",
+   "encounter": true
   },
   "3,6": {
    "terrain": "swamp",
-   "code": "A-M43"
+   "code": "A-M43",
+   "name": "Les joncs morts",
+   "teaser": "Des joncs gris, cassés par le gel.",
+   "desc": "Des formes debout dans les joncs, immobiles, le visage vers l'aval. <i>Zone des noyés.</i>"
   },
   "4,6": {
    "terrain": "plains",
-   "code": "A-P44"
+   "code": "A-P44",
+   "name": "La digue de terre",
+   "teaser": "Un talus de terre le long du marais.",
+   "desc": "La vieille digue, qui ne sert plus depuis deux cents ans. Personne ne sait pourquoi on l'a bâtie.",
+   "encounter": true
   },
   "5,6": {
    "terrain": "swamp",
-   "code": "A-M45"
+   "code": "A-M45",
+   "name": "Le bord de la Fosse",
+   "teaser": "Une vase gelée qui descend vers le tourbillon.",
+   "desc": "La glace s'arrête net. Au-delà, l'eau noire tourne sans bruit. <i>Zone des noyés.</i>"
   },
   "6,6": {
    "terrain": "ice",
-   "code": "A-E46"
+   "code": "A-E46",
+   "name": "L'anneau de glace",
+   "teaser": "La glace en dentelle autour de la Fosse.",
+   "desc": "La glace fait le tour de la Fosse en dentelle fine. Elle ne vous portera pas longtemps."
   },
   "7,6": {
    "terrain": "ice",
-   "code": "A-E47"
+   "code": "A-E47",
+   "name": "Les glaces du bas",
+   "teaser": "La glace, en aval de la Fosse.",
+   "desc": "Des ombres longues passent sous vos pieds."
   },
   "1,7": {
    "terrain": "plains",
-   "code": "A-P48"
+   "code": "A-P48",
+   "name": "Le gibet",
+   "teaser": "Un gibet vide au bord de la route.",
+   "desc": "Un gibet, une corde qui se balance. La corde a été coupée récemment.",
+   "encounter": true
   },
   "2,7": {
    "terrain": "plains",
-   "code": "A-P49"
+   "code": "A-P49",
+   "name": "Le relais brûlé",
+   "teaser": "Les murs noircis d'un relais.",
+   "desc": "Le relais de poste a brûlé l'été dernier. Dans l'âtre, des braises encore tièdes.",
+   "minor": "feuCamp"
   },
   "3,7": {
    "terrain": "plains",
@@ -246,19 +585,33 @@
   },
   "4,7": {
    "terrain": "plains",
-   "code": "A-P51"
+   "code": "A-P51",
+   "name": "L'ornière",
+   "teaser": "Le chemin de Merlange, défoncé.",
+   "desc": "Une charrette de colporteur est prise dans les ornières.",
+   "minor": "charrette"
   },
   "5,7": {
    "terrain": "swamp",
-   "code": "A-M52"
+   "code": "A-M52",
+   "name": "Les joncs du bas",
+   "teaser": "Des joncs, et des corbeaux.",
+   "desc": "Des corbeaux sur une forme sous la neige.",
+   "minor": "corbeaux"
   },
   "6,7": {
    "terrain": "ice",
-   "code": "A-E53"
+   "code": "A-E53",
+   "name": "La glace de Merlange",
+   "teaser": "Le fleuve, qui descend vers Merlange.",
+   "desc": "Au loin, vers le sud, on devine les fumées du bourg."
   },
   "7,7": {
    "terrain": "ice",
-   "code": "A-E54"
+   "code": "A-E54",
+   "name": "Le coude",
+   "teaser": "Le fleuve tourne, vers l'aval.",
+   "desc": "La glace s'arrête dans une brume blanche. Plus loin, on ne voit rien."
   }
  },
  "zones": [],
@@ -2794,7 +3147,7 @@
         },
         {
          "type": "glas",
-         "n": 15
+         "n": 16
         },
         {
          "type": "partySize",
@@ -2812,25 +3165,7 @@
         },
         {
          "type": "glas",
-         "n": 17
-        }
-       ]
-      },
-      {
-       "type": "all",
-       "conds": [
-        {
-         "type": "walkerAt",
-         "cast": "lise",
-         "cell": "7,7"
-        },
-        {
-         "type": "glas",
-         "n": 17
-        },
-        {
-         "type": "partySize",
-         "n": 2
+         "n": 18
         }
        ]
       },
@@ -2845,6 +3180,10 @@
         {
          "type": "glas",
          "n": 19
+        },
+        {
+         "type": "partySize",
+         "n": 2
         }
        ]
       },
@@ -2854,15 +3193,11 @@
         {
          "type": "walkerAt",
          "cast": "lise",
-         "cell": "6,7"
+         "cell": "7,7"
         },
         {
          "type": "glas",
-         "n": 19
-        },
-        {
-         "type": "partySize",
-         "n": 2
+         "n": 21
         }
        ]
       },
@@ -2877,6 +3212,10 @@
         {
          "type": "glas",
          "n": 21
+        },
+        {
+         "type": "partySize",
+         "n": 2
         }
        ]
       },
@@ -2886,15 +3225,11 @@
         {
          "type": "walkerAt",
          "cast": "lise",
-         "cell": "6,6"
+         "cell": "6,7"
         },
         {
          "type": "glas",
-         "n": 21
-        },
-        {
-         "type": "partySize",
-         "n": 2
+         "n": 23
         }
        ]
       },
@@ -2909,6 +3244,24 @@
         {
          "type": "glas",
          "n": 23
+        },
+        {
+         "type": "partySize",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "all",
+       "conds": [
+        {
+         "type": "walkerAt",
+         "cast": "lise",
+         "cell": "6,6"
+        },
+        {
+         "type": "glas",
+         "n": 25
         }
        ]
       }
@@ -3095,20 +3448,21 @@
    "base": "#6a1616",
    "team": "enemy",
    "desc": "Plus grand, plus maigre que les loups de Gaspard, gris comme la neige sale. Il ne hurle pas.",
-   "def": 5
+   "def": 5,
+   "prowl": 1
   },
   {
    "id": "loup1",
-   "name": "Loup d'hiver",
+   "name": "Grand loup",
    "kind": "fox",
    "place": "clairiere",
-   "hp": 3,
+   "hp": 4,
    "atk": 50,
    "figurine": "Loup",
    "color": "#8a1c1c",
    "base": "#6a1616",
    "team": "enemy",
-   "desc": "Les loups d'hiver de la clairière. Ils ont escorté l'enfant jusqu'à la glace sans la toucher. Vous, ils vous toucheront.",
+   "desc": "Le chef de meute, gris presque blanc, une oreille déchirée. Les autres attendent qu'il bouge.",
    "def": 5
   },
   {
@@ -3250,6 +3604,161 @@
    "team": "enemy",
    "desc": "Un visage de bois et une armure entretenue. Il se bat comme il parle : sec, sans un geste de trop. Il ne se battra pas jusqu'à la mort pour un ordre. Jusqu'au sang, oui.",
    "def": 15
+  },
+  {
+   "id": "loupA",
+   "name": "Loup",
+   "kind": "fox",
+   "figurine": "Loup",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "place": "berge",
+   "cell": "2,0",
+   "hp": 3,
+   "atk": 50,
+   "def": 5,
+   "desc": "Un loup d'hiver, maigre et gris, qui chasse en silence. Ils vous suivent depuis le bois.",
+   "prowl": 1
+  },
+  {
+   "id": "loupB",
+   "name": "Loup",
+   "kind": "fox",
+   "figurine": "Loup",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "place": "berge",
+   "cell": "1,3",
+   "hp": 3,
+   "atk": 50,
+   "def": 5,
+   "desc": "Un loup d'hiver, maigre et gris, qui chasse en silence. Ils vous suivent depuis le bois.",
+   "prowl": 1,
+   "minParty": 2
+  },
+  {
+   "id": "loupC",
+   "name": "Loup",
+   "kind": "fox",
+   "figurine": "Loup",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "place": "berge",
+   "cell": "1,4",
+   "hp": 3,
+   "atk": 50,
+   "def": 5,
+   "desc": "Un loup d'hiver, maigre et gris, qui chasse en silence. Ils vous suivent depuis le bois.",
+   "prowl": 1,
+   "minParty": 3
+  },
+  {
+   "id": "noyeA",
+   "name": "Noyé",
+   "kind": "drowned",
+   "figurine": "Mort-vivant",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "place": "berge",
+   "cell": "1,5",
+   "hp": 3,
+   "atk": 45,
+   "def": 5,
+   "desc": "Un noyé de la Lente, la peau verdie, de l'eau plein la bouche. Il vous prend par les chevilles.",
+   "prowl": 1,
+   "undead": true
+  },
+  {
+   "id": "noyeB",
+   "name": "Noyé",
+   "kind": "drowned",
+   "figurine": "Mort-vivant",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "place": "berge",
+   "cell": "3,6",
+   "hp": 3,
+   "atk": 45,
+   "def": 5,
+   "desc": "Un noyé de la Lente, la peau verdie, de l'eau plein la bouche. Il vous prend par les chevilles.",
+   "prowl": 1,
+   "undead": true
+  },
+  {
+   "id": "noyeC",
+   "name": "Noyé",
+   "kind": "drowned",
+   "figurine": "Mort-vivant",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "place": "berge",
+   "cell": "5,6",
+   "hp": 3,
+   "atk": 50,
+   "def": 5,
+   "desc": "Un noyé de la Lente, la peau verdie, de l'eau plein la bouche. Il vous prend par les chevilles.",
+   "prowl": 1,
+   "minParty": 2,
+   "undead": true
+  },
+  {
+   "id": "noyeD",
+   "name": "Noyé",
+   "kind": "drowned",
+   "figurine": "Mort-vivant",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "place": "berge",
+   "cell": "5,3",
+   "hp": 3,
+   "atk": 45,
+   "def": 5,
+   "desc": "Un noyé de la Lente, la peau verdie, de l'eau plein la bouche. Il vous prend par les chevilles.",
+   "prowl": 1,
+   "minParty": 3,
+   "undead": true
+  },
+  {
+   "id": "anguille1",
+   "name": "Anguille de glace",
+   "kind": "wolf",
+   "figurine": "Petite bête",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "place": "berge",
+   "cell": "6,1",
+   "hp": 2,
+   "atk": 45,
+   "def": 10,
+   "desc": "Une anguille de la Lente, longue comme un homme, qui frappe à travers les trous de la glace.",
+   "prowl": 1,
+   "guard": 1
+  },
+  {
+   "id": "anguille2",
+   "name": "Anguille de glace",
+   "kind": "wolf",
+   "figurine": "Petite bête",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "place": "berge",
+   "cell": "7,6",
+   "hp": 2,
+   "atk": 45,
+   "def": 10,
+   "desc": "Une anguille de la Lente, longue comme un homme, qui frappe à travers les trous de la glace.",
+   "prowl": 1,
+   "minParty": 2,
+   "guard": 1
   }
  ],
  "items": {
@@ -3356,9 +3865,111 @@
    "art": "ordre",
    "desc": "Un ordre scellé aux armes de Merlange, trouvé au bivouac de la patrouille.",
    "effect": "« Ramener l'enfant au château. Vivante. Sans témoins. » Montré au sergent Hamelin, il rend le refus plus facile."
+  },
+  "fagot": {
+   "name": "Fagot de bois sec",
+   "icon": "glow",
+   "code": "R-01",
+   "type": "conso",
+   "art": "fagot",
+   "desc": "Pour un feu.",
+   "effect": "Utiliser : un feu. Héros de la case : +2 PV, guéris du poison.",
+   "useEffects": [
+    {
+     "type": "heal",
+     "n": 2,
+     "who": "here"
+    },
+    {
+     "type": "status",
+     "status": "cure",
+     "who": "here"
+    },
+    {
+     "type": "toast",
+     "text": "Le feu prend, petit et têtu. Vous tendez les mains : <b>+2 PV</b>.",
+     "ms": 3500
+    }
+   ]
+  },
+  "poisson": {
+   "name": "Poisson séché",
+   "icon": "herb",
+   "code": "R-02",
+   "type": "conso",
+   "art": "poisson",
+   "desc": "Ça se garde.",
+   "effect": "Utiliser : +2 PV au héros actif.",
+   "useCond": {
+    "type": "wounded"
+   },
+   "useNeed": "le héros actif n'a pas faim.",
+   "useEffects": [
+    {
+     "type": "heal",
+     "n": 2,
+     "who": "active"
+    },
+    {
+     "type": "toast",
+     "text": "Ça sent la saumure et la fumée. Ça tient au corps : <b>+2 PV</b>.",
+     "ms": 3000
+    }
+   ]
+  },
+  "corde": {
+   "name": "Corde de passeur",
+   "icon": "shield",
+   "code": "R-03",
+   "type": "equip",
+   "art": "corde",
+   "desc": "Encordés, on tombe moins fort.",
+   "effect": "Tant que le groupe la possède : une chute sur la glace ne coûte plus de PV."
+  },
+  "eaudevie": {
+   "name": "Flasque d'eau-de-vie",
+   "icon": "flask",
+   "code": "R-04",
+   "type": "conso",
+   "art": "flasque",
+   "desc": "Pour le courage.",
+   "effect": "Utiliser : +1 boost à chaque héros de la case.",
+   "useEffects": [
+    {
+     "type": "boost",
+     "n": 1,
+     "who": "here"
+    },
+    {
+     "type": "toast",
+     "text": "Une gorgée chacun. Ça brûle jusqu'aux genoux : <b>+1 boost</b>.",
+     "ms": 3000
+    }
+   ]
+  },
+  "croc": {
+   "name": "Croc du grand loup",
+   "icon": "attack",
+   "code": "O-18",
+   "type": "conso",
+   "art": "croc",
+   "desc": "Pris au chef de meute.",
+   "effect": "Utiliser : +2 boosts au héros actif. Les loups le sentent sur vous.",
+   "useEffects": [
+    {
+     "type": "boost",
+     "n": 2,
+     "who": "active"
+    },
+    {
+     "type": "toast",
+     "text": "Vous serrez le croc dans le poing. <b>+2 boosts</b>.",
+     "ms": 3000
+    }
+   ]
   }
  },
- "minorChance": 0.2,
+ "minorChance": 0,
  "minors": [
   {
    "id": "pecheur",
@@ -3806,6 +4417,445 @@
       {
        "type": "toast",
        "text": "Vous soufflez sur les braises jusqu'à ce qu'elles reprennent. <b>+2 PV</b>."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coupes",
+   "name": "Coupes de bois",
+   "icon": "glow",
+   "desc": "Des bûches empilées sous la neige, et des fagots que personne n'est venu chercher.",
+   "activities": [
+    {
+     "id": "coupesF",
+     "icon": "glow",
+     "label": "Prendre un fagot",
+     "desc": "Un fagot de bois sec (carte R-01).",
+     "once": true,
+     "effects": [
+      {
+       "type": "give",
+       "item": "fagot",
+       "n": 1
+      },
+      {
+       "type": "toast",
+       "text": "Un fagot sous le bras. <i>Un feu, ça se mérite, l'hiver.</i>",
+       "ms": 3000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cabane",
+   "name": "Cabane de charbonnier",
+   "icon": "camp",
+   "desc": "Une hutte de mottes et de branches, la porte bloquée par la neige. Dedans, il fait presque doux.",
+   "activities": [
+    {
+     "id": "cabaneR",
+     "icon": "camp",
+     "label": "S'abriter un moment",
+     "desc": "Héros présents : +1 PV, guéris du poison.",
+     "once": true,
+     "effects": [
+      {
+       "type": "heal",
+       "n": 1,
+       "who": "here"
+      },
+      {
+       "type": "status",
+       "status": "cure",
+       "who": "here"
+      },
+      {
+       "type": "toast",
+       "text": "Vous soufflez dans vos doigts jusqu'à les sentir de nouveau. <b>+1 PV</b>.",
+       "ms": 3000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pieges",
+   "name": "Ronces et collets",
+   "icon": "lock",
+   "desc": "Des ronces gelées, et entre elles des collets de braconnier, dont un a pris un renard il y a longtemps.",
+   "activities": [
+    {
+     "id": "piegesF",
+     "icon": "lock",
+     "label": "Fouiller les collets",
+     "desc": "Agilité : du fil de laiton et un lièvre ; raté, la mâchoire d'un piège à loup.",
+     "once": true,
+     "effects": [
+      {
+       "type": "test",
+       "stat": "agilite",
+       "diff": "normal",
+       "mod": 0,
+       "label": "Fouiller les collets",
+       "success": [
+        {
+         "type": "give",
+         "item": "poisson",
+         "n": 1
+        },
+        {
+         "type": "toast",
+         "text": "Un lièvre gelé, raide comme un bâton. Ça se mange : <b>carte R-02</b>.",
+         "ms": 3500
+        }
+       ],
+       "fail": [
+        {
+         "type": "damage",
+         "n": 1,
+         "who": "active",
+         "lethal": false
+        },
+        {
+         "type": "status",
+         "status": "stun",
+         "who": "active"
+        },
+        {
+         "type": "toast",
+         "text": "Un piège à loup se referme sur votre botte : <b>−1 PV</b>, et vous êtes <b>étourdi</b> de douleur.",
+         "ms": 4000
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meules",
+   "name": "Meules de foin",
+   "icon": "herb",
+   "desc": "Trois meules sous un chapeau de neige. Quelqu'un y a dormi : le foin est creusé en forme de corps.",
+   "activities": [
+    {
+     "id": "meulesD",
+     "icon": "eye",
+     "label": "Regarder qui a dormi là",
+     "desc": "Intelligence : indices.",
+     "once": true,
+     "effects": [
+      {
+       "type": "test",
+       "stat": "intelligence",
+       "diff": "facile",
+       "mod": 0,
+       "label": "Lire la trace",
+       "success": [
+        {
+         "type": "boost",
+         "n": 1,
+         "who": "active"
+        },
+        {
+         "type": "toast",
+         "text": "Une petite forme, des pieds nus, et des cailloux de rivière rangés en ligne. Elle s'est arrêtée ici, puis elle est repartie. <b>+1 boost</b> : vous êtes sur la bonne piste.",
+         "ms": 5000
+        }
+       ],
+       "fail": [
+        {
+         "type": "toast",
+         "text": "Un renard, ou un chien. Ou rien.",
+         "ms": 2500
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "meulesF",
+     "icon": "glow",
+     "label": "Prendre du foin sec",
+     "desc": "Un fagot de bois sec (carte R-01).",
+     "once": true,
+     "effects": [
+      {
+       "type": "give",
+       "item": "fagot",
+       "n": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nasse",
+   "name": "Nasses prises dans la glace",
+   "icon": "eye",
+   "desc": "Des nasses d'osier figées dans la glace du bord, avec des poissons dedans, gelés en plein mouvement.",
+   "activities": [
+    {
+     "id": "nasseF",
+     "icon": "attack",
+     "label": "Casser la glace",
+     "desc": "Force : du poisson (R-02) ; raté, l'eau glacée.",
+     "once": true,
+     "effects": [
+      {
+       "type": "test",
+       "stat": "force",
+       "diff": "normal",
+       "mod": 0,
+       "label": "Casser la glace",
+       "success": [
+        {
+         "type": "give",
+         "item": "poisson",
+         "n": 2
+        },
+        {
+         "type": "toast",
+         "text": "Deux poissons, durs comme des pierres. <b>2 cartes R-02</b>.",
+         "ms": 3000
+        }
+       ],
+       "fail": [
+        {
+         "type": "damage",
+         "n": 1,
+         "who": "active",
+         "lethal": false
+        },
+        {
+         "type": "toast",
+         "text": "La glace cède d'un coup et votre bras plonge jusqu'à l'épaule : <b>−1 PV</b>.",
+         "ms": 3500
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sechoir",
+   "name": "Séchoir à filets",
+   "icon": "shield",
+   "desc": "Des perches, des filets raidis, une corde goudronnée enroulée sur un piquet.",
+   "activities": [
+    {
+     "id": "sechoirC",
+     "icon": "shield",
+     "label": "Prendre la corde",
+     "desc": "Une corde de passeur (carte R-03).",
+     "once": true,
+     "effects": [
+      {
+       "type": "give",
+       "item": "corde",
+       "n": 1
+      },
+      {
+       "type": "toast",
+       "text": "Une bonne corde, qui sent le goudron. <i>Encordés, on tombe moins fort.</i>",
+       "ms": 3500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "autelDame",
+   "name": "Niche de la Dame Grise",
+   "icon": "cross",
+   "desc": "Une niche de pierre au bord de l'eau, avec une statuette sans visage. Des rubans, des pièces, une petite cuillère.",
+   "activities": [
+    {
+     "id": "autelO",
+     "icon": "cross",
+     "label": "Laisser une offrande",
+     "desc": "Défaussez un objet consommable : +2 boosts à chaque héros présent.",
+     "once": true,
+     "effects": [
+      {
+       "type": "choose",
+       "title": "Une offrande",
+       "text": "Les gens d'ici laissent quelque chose à la Dame. Que laissez-vous ?",
+       "options": [
+        {
+         "label": "Un poisson séché",
+         "cond": {
+          "type": "has",
+          "item": "poisson"
+         },
+         "need": "un poisson séché",
+         "effects": [
+          {
+           "type": "take",
+           "item": "poisson"
+          },
+          {
+           "type": "boost",
+           "n": 2,
+           "who": "here"
+          },
+          {
+           "type": "toast",
+           "text": "Le vent tombe d'un coup. <b>+2 boosts</b>.",
+           "ms": 3000
+          }
+         ]
+        },
+        {
+         "label": "La flasque d'eau-de-vie",
+         "cond": {
+          "type": "has",
+          "item": "eaudevie"
+         },
+         "need": "une flasque",
+         "effects": [
+          {
+           "type": "take",
+           "item": "eaudevie"
+          },
+          {
+           "type": "boost",
+           "n": 2,
+           "who": "here"
+          },
+          {
+           "type": "toast",
+           "text": "L'eau-de-vie coule dans la neige et ne gèle pas. <b>+2 boosts</b>.",
+           "ms": 3000
+          }
+         ]
+        },
+        {
+         "label": "Des herbes de soin",
+         "cond": {
+          "type": "has",
+          "item": "herbes"
+         },
+         "need": "des herbes",
+         "effects": [
+          {
+           "type": "take",
+           "item": "herbes"
+          },
+          {
+           "type": "boost",
+           "n": 2,
+           "who": "here"
+          },
+          {
+           "type": "toast",
+           "text": "Les herbes tombent dans l'eau et la Lente les prend. <b>+2 boosts</b>.",
+           "ms": 3000
+          }
+         ]
+        },
+        {
+         "label": "Rien. Elle a déjà assez pris.",
+         "effects": [
+          {
+           "type": "toast",
+           "text": "Vous passez. Quelque chose, sous la glace, vous regarde passer.",
+           "ms": 3000
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tourbe",
+   "name": "Tourbe fendue",
+   "icon": "glow",
+   "desc": "La tourbière a gelé en blocs noirs qu'on peut arracher à la pioche. Ça brûle longtemps.",
+   "activities": [
+    {
+     "id": "tourbeF",
+     "icon": "attack",
+     "label": "Arracher un bloc",
+     "desc": "Force : un fagot (R-01) ; raté, rien que des ampoules.",
+     "once": true,
+     "effects": [
+      {
+       "type": "test",
+       "stat": "force",
+       "diff": "facile",
+       "mod": 0,
+       "label": "Arracher la tourbe",
+       "success": [
+        {
+         "type": "give",
+         "item": "fagot",
+         "n": 1
+        }
+       ],
+       "fail": [
+        {
+         "type": "toast",
+         "text": "La tourbe ne lâche rien. Vos mains, si.",
+         "ms": 2500
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corbeaux",
+   "name": "Les corbeaux",
+   "icon": "skull",
+   "desc": "Des corbeaux sur une forme sous la neige. Ils ne s'envolent pas quand vous approchez.",
+   "activities": [
+    {
+     "id": "corbeauxF",
+     "icon": "skull",
+     "label": "Chasser les corbeaux et fouiller",
+     "desc": "Volonté : la flasque du mort (R-04) ; raté, ils vous en veulent.",
+     "once": true,
+     "effects": [
+      {
+       "type": "test",
+       "stat": "volonte",
+       "diff": "normal",
+       "mod": 0,
+       "label": "Chasser les corbeaux",
+       "success": [
+        {
+         "type": "give",
+         "item": "eaudevie",
+         "n": 1
+        },
+        {
+         "type": "toast",
+         "text": "Un colporteur, gelé assis, une flasque encore dans la main. Il n'en aura plus besoin. <b>Carte R-04</b>.",
+         "ms": 4000
+        }
+       ],
+       "fail": [
+        {
+         "type": "damage",
+         "n": 1,
+         "who": "active",
+         "lethal": false
+        },
+        {
+         "type": "toast",
+         "text": "Les corbeaux vous tombent dessus en criant : <b>−1 PV</b>. Vous reculez.",
+         "ms": 3000
+        }
+       ]
       }
      ]
     }
@@ -10239,6 +11289,16 @@
      }
     ],
     "else": []
+   },
+   {
+    "type": "give",
+    "item": "croc",
+    "n": 1
+   },
+   {
+    "type": "toast",
+    "text": "Le grand loup tombe. Vous lui arrachez un croc. <i>Les autres loups ne l'oublieront pas.</i>",
+    "ms": 4000
    }
   ],
   "loup2": [
@@ -10333,6 +11393,30 @@
     ],
     "else": []
    }
+  ],
+  "noyeC": [
+   {
+    "type": "give",
+    "item": "eaudevie",
+    "n": 1
+   },
+   {
+    "type": "toast",
+    "text": "Le noyé avait une flasque à la ceinture, encore bouchée. <b>Carte R-04</b>.",
+    "ms": 3500
+   }
+  ],
+  "anguille1": [
+   {
+    "type": "give",
+    "item": "poisson",
+    "n": 1
+   },
+   {
+    "type": "toast",
+    "text": "L'anguille, ça se mange. <b>Carte R-02</b>.",
+    "ms": 3000
+   }
   ]
  },
  "remember": [
@@ -10352,5 +11436,797 @@
    "key": "acte1.colinConnu",
    "flag": "colinConnu"
   }
- ]
+ ],
+ "encounters": {
+  "id": "hiver",
+  "name": "Rencontres d'hiver",
+  "cards": [
+   {
+    "id": "cri",
+    "code": "H-01",
+    "title": "Le cri sous la glace",
+    "text": "Un cri d'enfant, sous vos pieds. Volonté : réussite +1 boost ; échec −1 boost.",
+    "art": "visageGlace",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "volonte",
+      "diff": "normal",
+      "mod": 0,
+      "label": "Ne pas écouter",
+      "success": [
+       {
+        "type": "boost",
+        "n": 1,
+        "who": "active"
+       },
+       {
+        "type": "toast",
+        "text": "Vous continuez. Le cri se tait.",
+        "ms": 2500
+       }
+      ],
+      "fail": [
+       {
+        "type": "boost",
+        "n": -1,
+        "who": "active"
+       },
+       {
+        "type": "toast",
+        "text": "Vous vous êtes mis à genoux pour écouter. Il n'y avait rien. <b>−1 boost</b>.",
+        "ms": 3500
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "colporteur",
+    "code": "H-02",
+    "title": "Le colporteur gelé",
+    "text": "Assis contre un arbre, les yeux ouverts, la bourse à la ceinture.",
+    "art": "voyageur",
+    "effects": [
+     {
+      "type": "choose",
+      "title": "Le colporteur gelé",
+      "text": "Il est mort de froid cette nuit. Il a encore sa bourse et sa flasque.",
+      "options": [
+       {
+        "label": "Prendre la flasque",
+        "effects": [
+         {
+          "type": "give",
+          "item": "eaudevie",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "label": "Lui fermer les yeux et le couvrir",
+        "effects": [
+         {
+          "type": "boost",
+          "n": 1,
+          "who": "here"
+         },
+         {
+          "type": "toast",
+          "text": "Vous lui fermez les yeux. Ça ne coûte rien et ça fait du bien. <b>+1 boost</b>.",
+          "ms": 3500
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tempete",
+    "code": "H-03",
+    "title": "Tempête de neige",
+    "text": "La neige tombe à l'horizontale. Sans abri, on y laisse des forces.",
+    "art": "tempete",
+    "effects": [
+     {
+      "type": "choose",
+      "title": "Tempête de neige",
+      "text": "Le vent vous arrache le souffle.",
+      "options": [
+       {
+        "label": "Allumer un feu (défaussez un fagot)",
+        "effects": [
+         {
+          "type": "take",
+          "item": "fagot"
+         },
+         {
+          "type": "heal",
+          "n": 1,
+          "who": "here"
+         },
+         {
+          "type": "toast",
+          "text": "Vous vous serrez autour du feu jusqu'à ce que ça passe. <b>+1 PV</b>.",
+          "ms": 3500
+         }
+        ],
+        "cond": {
+         "type": "has",
+         "item": "fagot"
+        },
+        "need": "un fagot"
+       },
+       {
+        "label": "Serrer les dents",
+        "effects": [
+         {
+          "type": "boost",
+          "n": -1,
+          "who": "here"
+         },
+         {
+          "type": "damage",
+          "n": 1,
+          "who": "here",
+          "lethal": false
+         },
+         {
+          "type": "toast",
+          "text": "Le froid entre partout : <b>−1 boost et −1 PV</b> pour les héros présents.",
+          "ms": 3500
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "traces",
+    "code": "H-04",
+    "title": "Des traces fraîches",
+    "text": "Des traces dans la neige, toutes neuves. Intelligence : savoir où elles mènent.",
+    "art": "traces",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "intelligence",
+      "diff": "normal",
+      "mod": 0,
+      "label": "Lire les traces",
+      "success": [
+       {
+        "type": "revealNearestPlace"
+       }
+      ],
+      "fail": [
+       {
+        "type": "boost",
+        "n": -1,
+        "who": "active"
+       },
+       {
+        "type": "toast",
+        "text": "Vous tournez en rond dans la neige : <b>−1 boost</b>.",
+        "ms": 3000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cloche",
+    "code": "H-05",
+    "title": "La cloche",
+    "text": "Très bas, sous la glace, une cloche sonne une fois. Tout le monde s'arrête.",
+    "art": "visageGlace",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "volonte",
+      "diff": "facile",
+      "mod": 0,
+      "label": "Garder la tête froide",
+      "success": [
+       {
+        "type": "toast",
+        "text": "Vous repartez.",
+        "ms": 2000
+       }
+      ],
+      "fail": [
+       {
+        "type": "boost",
+        "n": -1,
+        "who": "here"
+       },
+       {
+        "type": "toast",
+        "text": "Le son vous reste dans les dents : <b>−1 boost</b> pour les héros présents.",
+        "ms": 3500
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "gamin",
+    "code": "H-06",
+    "title": "Un gamin de Grève-Basse",
+    "text": "Un gosse emmitouflé, une gaffe à la main : « Vous cherchez la petite ? Je sais où c'est plus court. »",
+    "art": "voyageur",
+    "effects": [
+     {
+      "type": "revealNearestPlace"
+     },
+     {
+      "type": "boost",
+      "n": 1,
+      "who": "active"
+     },
+     {
+      "type": "toast",
+      "text": "Il vous montre un raccourci, puis repart en courant. <b>+1 boost</b>.",
+      "ms": 3000
+     }
+    ]
+   },
+   {
+    "id": "glacePourrie",
+    "code": "H-07",
+    "title": "Glace pourrie",
+    "text": "Le sol craque sous vos pieds. Agilité : sauter à temps.",
+    "art": "glaceFendue",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "agilite",
+      "diff": "normal",
+      "mod": 0,
+      "label": "Sauter",
+      "success": [
+       {
+        "type": "toast",
+        "text": "Vous sautez juste à temps.",
+        "ms": 2000
+       }
+      ],
+      "fail": [
+       {
+        "type": "damage",
+        "n": 1,
+        "who": "active",
+        "lethal": false
+       },
+       {
+        "type": "stopMove"
+       },
+       {
+        "type": "toast",
+        "text": "Vous passez au travers jusqu'à la taille : <b>−1 PV</b>, et vous vous arrêtez là.",
+        "ms": 3500
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "feu",
+    "code": "H-08",
+    "title": "Un feu abandonné",
+    "text": "Des braises sous la cendre, encore tièdes. Quelqu'un est parti en hâte.",
+    "art": "feu",
+    "effects": [
+     {
+      "type": "heal",
+      "n": 1,
+      "who": "here"
+     },
+     {
+      "type": "toast",
+      "text": "Vous vous réchauffez les mains : <b>+1 PV</b> pour les héros présents.",
+      "ms": 3000
+     }
+    ]
+   },
+   {
+    "id": "corbeaux",
+    "code": "H-09",
+    "title": "Les corbeaux",
+    "text": "Des corbeaux sur une branche basse, qui vous regardent passer en penchant la tête.",
+    "art": "corbeau",
+    "effects": [
+     {
+      "type": "choose",
+      "title": "Les corbeaux",
+      "text": "Ils ne bougent pas. Ils attendent.",
+      "options": [
+       {
+        "label": "Les chasser (Force)",
+        "effects": [
+         {
+          "type": "test",
+          "stat": "force",
+          "diff": "normal",
+          "mod": 0,
+          "label": "Chasser les corbeaux",
+          "success": [
+           {
+            "type": "boost",
+            "n": 1,
+            "who": "active"
+           },
+           {
+            "type": "toast",
+            "text": "Ils s'envolent en criant. Bon débarras. <b>+1 boost</b>.",
+            "ms": 3000
+           }
+          ],
+          "fail": [
+           {
+            "type": "damage",
+            "n": 1,
+            "who": "active",
+            "lethal": false
+           },
+           {
+            "type": "toast",
+            "text": "Ils vous tombent dessus : <b>−1 PV</b>.",
+            "ms": 3000
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Passer sans les regarder",
+        "effects": [
+         {
+          "type": "toast",
+          "text": "Ils vous suivent un moment, de branche en branche.",
+          "ms": 2500
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "visage",
+    "code": "H-10",
+    "title": "Le visage dans la glace",
+    "text": "Sous la glace, un visage d'enfant, les yeux ouverts. Volonté difficile.",
+    "art": "visageGlace",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "volonte",
+      "diff": "difficile",
+      "mod": 0,
+      "label": "Soutenir son regard",
+      "success": [
+       {
+        "type": "boost",
+        "n": 2,
+        "who": "active"
+       },
+       {
+        "type": "toast",
+        "text": "Vous ne détournez pas les yeux. Il descend, lentement, et disparaît. <b>+2 boosts</b>.",
+        "ms": 4000
+       }
+      ],
+      "fail": [
+       {
+        "type": "boost",
+        "n": -1,
+        "who": "active"
+       },
+       {
+        "type": "status",
+        "status": "stun",
+        "who": "active"
+       },
+       {
+        "type": "toast",
+        "text": "Sa main se pose contre la vôtre, de l'autre côté. <b>−1 boost</b>, et vous êtes <b>étourdi</b>.",
+        "ms": 4000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "patrouille",
+    "code": "H-11",
+    "title": "La patrouille",
+    "text": "Trois cavaliers aux couleurs de Merlange passent au trot sans s'arrêter. Le dernier se retourne.",
+    "art": "voyageur",
+    "effects": [
+     {
+      "type": "toast",
+      "text": "« On vous a à l'œil », dit le dernier cavalier. Il ne dit pas qui, « on ».",
+      "ms": 3500
+     }
+    ]
+   },
+   {
+    "id": "bourrasque",
+    "code": "H-12",
+    "title": "Bourrasque",
+    "text": "Le vent se lève d'un coup et vous jette de la neige plein les yeux.",
+    "art": "tempete",
+    "effects": [
+     {
+      "type": "if",
+      "cond": {
+       "type": "has",
+       "item": "fagot"
+      },
+      "then": [
+       {
+        "type": "toast",
+        "text": "Vous vous abritez derrière votre fagot, ridicule mais efficace.",
+        "ms": 3000
+       }
+      ],
+      "else": [
+       {
+        "type": "boost",
+        "n": -1,
+        "who": "active"
+       },
+       {
+        "type": "toast",
+        "text": "Vous perdez le fil : <b>−1 boost</b>.",
+        "ms": 2500
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "poisson",
+    "code": "H-13",
+    "title": "Le poisson pris dans la glace",
+    "text": "Un gros brochet pris dans la glace, la gueule ouverte. Force : le dégager.",
+    "art": "glaceFendue",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "force",
+      "diff": "normal",
+      "mod": 0,
+      "label": "Dégager le brochet",
+      "success": [
+       {
+        "type": "give",
+        "item": "poisson",
+        "n": 1
+       },
+       {
+        "type": "toast",
+        "text": "Un brochet gelé. Ça fera un repas. <b>Carte R-02</b>.",
+        "ms": 3000
+       }
+      ],
+      "fail": [
+       {
+        "type": "toast",
+        "text": "La glace ne lâche rien.",
+        "ms": 2000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "niche",
+    "code": "H-14",
+    "title": "Une offrande",
+    "text": "Un ruban rouge noué à une branche au-dessus de l'eau, et une pièce posée sur la glace.",
+    "art": "autelNiche",
+    "effects": [
+     {
+      "type": "choose",
+      "title": "Une offrande",
+      "text": "Quelqu'un a laissé une pièce pour la Dame.",
+      "options": [
+       {
+        "label": "Prendre la pièce",
+        "effects": [
+         {
+          "type": "boost",
+          "n": 1,
+          "who": "active"
+         },
+         {
+          "type": "random",
+          "chance": 50,
+          "then": [
+           {
+            "type": "damage",
+            "n": 1,
+            "who": "active",
+            "lethal": false
+           },
+           {
+            "type": "toast",
+            "text": "La glace se fend sous votre main : <b>−1 PV</b>. La Dame tient ses comptes.",
+            "ms": 3500
+           }
+          ],
+          "else": [
+           {
+            "type": "toast",
+            "text": "Rien ne se passe. Pour cette fois.",
+            "ms": 2500
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Laisser la pièce",
+        "effects": [
+         {
+          "type": "toast",
+          "text": "Vous la laissez. Ce n'est pas à vous.",
+          "ms": 2000
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "marchand",
+    "code": "H-15",
+    "title": "Le marchand de cordes",
+    "text": "Un vieux marchand tire sa luge sur la glace. Il vend des cordes, des clous, du suif.",
+    "art": "voyageur",
+    "effects": [
+     {
+      "type": "choose",
+      "title": "Le marchand de cordes",
+      "text": "« Une corde, ça sauve un homme sur la glace. Je vous la donne contre un peu de compagnie. » Intelligence ou Volonté : le faire parler.",
+      "options": [
+       {
+        "label": "Faire la conversation (Volonté)",
+        "effects": [
+         {
+          "type": "test",
+          "stat": "volonte",
+          "diff": "normal",
+          "mod": 0,
+          "label": "Faire la conversation",
+          "success": [
+           {
+            "type": "give",
+            "item": "corde",
+            "n": 1
+           },
+           {
+            "type": "toast",
+            "text": "Il vous raconte toute sa vie, et vous donne la corde. <b>Carte R-03</b>.",
+            "ms": 3500
+           }
+          ],
+          "fail": [
+           {
+            "type": "toast",
+            "text": "Il vous trouve ennuyeux et repart.",
+            "ms": 2500
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Le laisser passer",
+        "effects": []
+       }
+      ]
+     }
+    ],
+    "cond": {
+     "type": "notHas",
+     "item": "corde"
+    }
+   },
+   {
+    "id": "chanson",
+    "code": "H-16",
+    "title": "La chanson",
+    "text": "De très loin, une voix de femme chante : « Al-de-gon-de, Al-de-gon-de, le pont tient bon… »",
+    "art": "visageGlace",
+    "effects": [
+     {
+      "type": "boost",
+      "n": 1,
+      "who": "here"
+     },
+     {
+      "type": "toast",
+      "text": "La chanson se tait. Vous ne savez pas pourquoi, mais ça vous donne du courage : <b>+1 boost</b>.",
+      "ms": 3500
+     }
+    ]
+   },
+   {
+    "id": "givre",
+    "code": "H-17",
+    "title": "Givre sur les armes",
+    "text": "Le givre a pris sur les lames et les cordes des arcs. Il faut les dégeler.",
+    "art": "tempete",
+    "effects": [
+     {
+      "type": "if",
+      "cond": {
+       "type": "has",
+       "item": "fagot"
+      },
+      "then": [
+       {
+        "type": "take",
+        "item": "fagot"
+       },
+       {
+        "type": "toast",
+        "text": "Vous brûlez un fagot pour dégeler les armes.",
+        "ms": 3000
+       }
+      ],
+      "else": [
+       {
+        "type": "statBonus",
+        "stat": "combat",
+        "n": -5,
+        "who": "here",
+        "duration": "level"
+       },
+       {
+        "type": "toast",
+        "text": "Les doigts gourds, les lames collées : <b>−5 Combat</b> pour les héros présents (jusqu'à la fin de l'étape).",
+        "ms": 4000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "loupSeul",
+    "code": "H-18",
+    "title": "Le loup seul",
+    "text": "Un loup très maigre vous regarde depuis la lisière. Il ne fuit pas, il n'approche pas.",
+    "art": "traces",
+    "effects": [
+     {
+      "type": "choose",
+      "title": "Le loup seul",
+      "text": "Il a faim. Il est seul.",
+      "options": [
+       {
+        "label": "Lui jeter un poisson séché",
+        "effects": [
+         {
+          "type": "take",
+          "item": "poisson"
+         },
+         {
+          "type": "boost",
+          "n": 1,
+          "who": "here"
+         },
+         {
+          "type": "toast",
+          "text": "Il prend le poisson et disparaît. Vous vous sentez moins seuls, bizarrement. <b>+1 boost</b>.",
+          "ms": 3500
+         }
+        ],
+        "cond": {
+         "type": "has",
+         "item": "poisson"
+        },
+        "need": "un poisson séché"
+       },
+       {
+        "label": "Le faire fuir (Force)",
+        "effects": [
+         {
+          "type": "test",
+          "stat": "force",
+          "diff": "facile",
+          "mod": 0,
+          "label": "Faire fuir le loup",
+          "success": [],
+          "fail": [
+           {
+            "type": "damage",
+            "n": 1,
+            "who": "active",
+            "lethal": false
+           },
+           {
+            "type": "toast",
+            "text": "Il vous mord avant de fuir : <b>−1 PV</b>.",
+            "ms": 3000
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "calme",
+    "code": "H-19",
+    "title": "Le calme blanc",
+    "text": "Le vent tombe. La neige aussi. Pendant un moment, tout est parfaitement silencieux.",
+    "art": "tempete",
+    "effects": [
+     {
+      "type": "boost",
+      "n": 1,
+      "who": "active"
+     },
+     {
+      "type": "heal",
+      "n": 1,
+      "who": "active"
+     },
+     {
+      "type": "toast",
+      "text": "Vous reprenez votre souffle : <b>+1 boost, +1 PV</b>.",
+      "ms": 3000
+     }
+    ]
+   },
+   {
+    "id": "piege",
+    "code": "H-20",
+    "title": "Le piège à loup",
+    "text": "La neige cache quelque chose de métallique. Agilité.",
+    "art": "glaceFendue",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "agilite",
+      "diff": "normal",
+      "mod": 0,
+      "label": "Éviter le piège",
+      "success": [
+       {
+        "type": "toast",
+        "text": "Vous l'avez vu à temps.",
+        "ms": 2000
+       }
+      ],
+      "fail": [
+       {
+        "type": "damage",
+        "n": 1,
+        "who": "active",
+        "lethal": false
+       },
+       {
+        "type": "stopMove"
+       },
+       {
+        "type": "toast",
+        "text": "Les mâchoires se referment sur votre botte : <b>−1 PV</b>, et vous restez pris là.",
+        "ms": 3500
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
 }

@@ -68,7 +68,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
       used: { move: false, action: false, attack: false }, revealed: [], figs: {}, boost: {}, flags: {}, inv: {}, quests: {}, seen: {}, done: [],
       counters: {}, unlocked: [], mounted: false, tod: 'dusk', ended: false, ko: [], memoryOut: {}, stats: { kills: 0, dice: 0, ko: 0, boosts: 0, t0: Date.now() }, hstats: {} };
   } else st = (await STEPS.find(s => s.id === S.step).load()).STORY;
-  S.walk ||= {}; S.flips ||= {}; S.wounds ||= {}; // PNJ qui marchent · tuiles retournées · Blessures
+  S.walk ||= {}; S.flips ||= {}; S.wounds ||= {}; S.encDone ||= {}; S.encUsed ||= []; // PNJ qui marchent · tuiles retournées · Blessures
   // fiches de héros = base du scénario + progression de campagne (niveaux, avantages)
   st = { ...st, heroes: st.heroes.map(h => applyProgress(h, campaign.heroes?.[h.id])) };
 
@@ -121,7 +121,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     S.revealed = [map.start, ...grid.neighbors(map.start).filter(k => !locked(k))];
     for (const id of S.party) { S.figs[id] = { tile: map.start, hp: def(id).hp, alive: true }; S.boost[id] = Math.min(boostMaxOf(id), st.boost.start + (def(id).boostStart || 0)); }
     for (const [k, n] of Object.entries(campaign.stash || {})) if (n > 0) S.inv[k] = n; // objets conservés de la campagne
-    for (const c of st.cast) if (!c.spawnOn && inParty(c) && !isWalker(c.id) && map.placeKey[c.place] === map.start) S.figs[c.id] = { tile: map.start, hp: scaledHp(c), alive: true };
+    for (const c of st.cast) if (!c.spawnOn && inParty(c) && !isWalker(c.id) && (c.cell ? keyOf(c.cell) : map.placeKey[c.place]) === map.start) S.figs[c.id] = { tile: map.start, hp: scaledHp(c), alive: true };
     for (const c of st.cast) if (!c.spawnOn && inParty(c) && isWalker(c.id)) { S.figs[c.id] = { tile: WPATH[c.id][0], hp: scaledHp(c), alive: true }; S.walk[c.id] = { i: 0, shown: false }; }
     // Blessures de l'étape précédente (campagne ; pas en test depuis l'éditeur)
     if (!draft) for (const id of S.party) for (const w of woundsOf(campaign, id)) addWound(id, w.stat, w.n ?? -10, false);
@@ -138,7 +138,9 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
   // ------------------------------------------------------------------ plateau
   // Point d'intérêt : toute case dont le site a des activités porte un jeton (toutes les interactions de lieu passent par lui).
   // Il n'apparaît qu'une fois la case visitée, et disparaît quand plus rien n'y est proposé (fait, contourné…).
-  const poiDefOf = t => { const sd = siteOf(t.key); if (!sd?.activities?.length) return null; return t.poi || { icon: sd.poi?.icon || sd.activities[0].icon || 'place', label: sd.name }; };
+  const ENC_POI = { icon: 'rune', label: 'Rencontre' };
+  const isEnc = k => !!tileOf(k)?.encounter && !!st.encounters?.cards?.length && !siteOf(k);
+  const poiDefOf = t => { if (isEnc(t.key)) return ENC_POI; const sd = siteOf(t.key); if (!sd?.activities?.length) return null; return t.poi || { icon: sd.poi?.icon || sd.activities[0].icon || 'place', label: sd.name }; };
   // nouvelle partie : plateau vide, les premières tuiles tomberont du ciel après l'introduction
   for (const t of map.tiles.values()) { t.poiDef = poiDefOf(t); engine.addTile({ ...t, label: TERRAINS[t.terrain].label, revealed: resumed && revealed.has(t.key), explored: resumed && explored.has(t.key), poi: t.poiDef, poiHidden: true }); }
   engine.resetCamera(true);
@@ -193,16 +195,16 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
       return { ...a, disabled };
     }).filter(Boolean);
   }
-  const poiWanted = k => !!tileOf(k)?.poiDef && explored.has(k) && placeActivities(k).length > 0;
+  const poiWanted = k => isEnc(k) ? revealed.has(k) && !S.encDone[k] : !!tileOf(k)?.poiDef && explored.has(k) && placeActivities(k).length > 0;
   /** Affiche / retire les jetons d'intérêt selon l'état ; consignes pour la table (poser / retirer le jeton) */
   function syncPois({ silent = false } = {}) {
-    for (const k of explored) {
+    for (const k of revealed) {
       const t = tileOf(k); if (!t?.poiDef) continue;
       const want = poiWanted(k), shown = R.poiShown.has(k);
       if (want === shown) continue;
       engine.setPoi?.(k, want);
       if (want) { R.poiShown.add(k); if (!silent) R.setupTokens.push(k); }
-      else { R.poiShown.delete(k); if (!silent) ui.toast(`Plus rien à faire à <b>${siteOf(k)?.name || t.name}</b> : retirez son jeton d'intérêt (${t.code}).`, 5000); }
+      else { R.poiShown.delete(k); if (!silent) ui.toast(isEnc(k) ? `Rencontre faite : retirez le jeton Rencontre de ${t.code}.` : `Plus rien à faire à <b>${siteOf(k)?.name || t.name}</b> : retirez son jeton d'intérêt (${t.code}).`, 5000); }
     }
   }
   function refreshActions() {
@@ -500,6 +502,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     await tip('dark');
     await ui.turnBanner({ title: 'Les Ténèbres', subtitle: 'Les ennemis agissent · la cloche sonne', color: '#8a1c1c', dark: true });
     await walkPhase(); if (S.ended) return; // les PNJ qui marchent avancent avant les monstres
+    await prowlPhase(); // les rôdeurs cachés près des héros sortent de la brume
     S.decks ||= {};
     const kinds = [...new Set(enemies().map(e => def(e.id).kind))];
     const plays = kinds.map(kind => { const group = enemies().filter(e => def(e.id).kind === kind); const d0 = def(group[0].id); return { kind, group, d0, card: drawMonster(S.decks, kind) }; }).sort((a, b) => a.card.init - b.card.init);
@@ -551,19 +554,50 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     const t = tileOf(key), pl = t.place, site = siteOf(key);
     engine.setExplored?.(key, true);
     if (poiWanted(key)) { engine.setPoi?.(key, true); R.poiShown.add(key); R.setupTokens.push(key); }
-    if (pl) for (const c of st.cast) if (c.place === pl && !c.spawnOn && !S.figs[c.id] && inParty(c)) await spawn(c.id);
-    if (site?.desc) ui.toast(`<b>${site.name}</b> — ${site.desc}${R.poiShown.has(key) ? '<br><small>Touchez le point d\'intérêt pour interagir.</small>' : ''}`, 4500);
+    for (const c of st.cast) if (!c.spawnOn && !S.figs[c.id] && inParty(c) && (c.cell ? keyOf(c.cell) === key : pl && c.place === pl)) await spawn(c.id);
+    if (site?.desc && !site.minor) ui.toast(`<b>${site.name}</b> — ${site.desc}${R.poiShown.has(key) ? '<br><small>Touchez le point d\'intérêt pour interagir.</small>' : ''}`, 4500);
+    else if (t.desc || site?.desc) ui.toast(`<b>${t.name}</b>${t.desc ? ` — ${t.desc}` : ''}${site?.minor ? `<br>${site.name} : ${site.desc || ''}` : ''}`, 4500);
+    if (isEnc(key) && !S.encDone[key]) await drawEncounter(key);
     if (pl && st.onReveal?.[pl]) await st.onReveal[pl](g);
     save(); return true;
   }
-  const teaserOf = k => { const t = tileOf(k), pd = t.place && placeDef(t.place); return pd?.teaser || TERRAINS[t.terrain].teaser || ''; };
+  const teaserOf = k => { const t = tileOf(k), pd = t.place && placeDef(t.place); return pd?.teaser || t.teaser || TERRAINS[t.terrain].teaser || ''; };
+  /** Tuile marquée « Rencontre » : l'appli tire une carte du paquet de la saison (la même carte physique est piochée) */
+  async function drawEncounter(key) {
+    const deck = st.encounters, cards = deck.cards.filter(c => !S.encUsed.includes(c.id));
+    const ok = cards.filter(c => !c.condF || c.condF(g)), pool = ok.length ? ok : cards.length ? cards : deck.cards;
+    const card = pool[Math.floor(Math.random() * pool.length)];
+    S.encDone[key] = true; S.encUsed.push(card.id); save();
+    const item = { name: card.title, type: 'rencontre', typeLabel: deck.name || 'Rencontre', effect: card.text, code: card.code, art: card.art, icon: card.icon || 'rune' };
+    await ui.cardPrompt({ item, mode: 'take', title: deck.name || 'Rencontre', text: `Piochez la carte <b>${card.code}</b> du paquet « ${deck.name || 'Rencontres'} » et lisez-la à voix haute.`, label: 'Lu' });
+    await card.run(g);
+    if (card.keep) { ui.toast(`Gardez la carte <b>${card.code}</b> devant vous.`, 3000); } else ui.toast(`Défaussez la carte <b>${card.code}</b>.`, 2600);
+    refreshHUD();
+  }
   async function spawn(id) {
     const c = def(id), key = map.placeKey[c.place]; if (S.figs[id] || !inParty(c)) return;
     if (isWalker(id)) { S.figs[id] = { tile: WPATH[id][0], hp: scaledHp(c), alive: true }; S.walk[id] = { i: 0, shown: false }; await syncWalkers(); return; }
-    S.figs[id] = { tile: key, hp: scaledHp(c), alive: true };
-    if (!revealed.has(key)) await reveal(key, { focus: false });
+    const k0 = c.cell ? keyOf(c.cell) : key;
+    S.figs[id] = { tile: k0, hp: scaledHp(c), alive: true };
+    if (!revealed.has(k0)) await reveal(k0, { focus: false });
     R.setupFigs.push(id);
-    await engine.addFigure(figData(id), key, { spawn: true });
+    await engine.addFigure(figData(id), k0, { spawn: true });
+  }
+  /** Rôdeurs (cast.prowl = N cases) : un monstre encore caché sur une tuile révélée sort de la brume
+   *  au tour des Ténèbres si un héros est à N cases ou moins ; il agit aussitôt. */
+  async function prowlPhase() {
+    const out = [];
+    for (const c of st.cast) {
+      if (!c.prowl || c.spawnOn || S.figs[c.id] || !inParty(c)) continue;
+      const k = c.cell ? keyOf(c.cell) : map.placeKey[c.place]; if (!k || !revealed.has(k) || explored.has(k)) continue;
+      const n = c.prowl === true ? 1 : +c.prowl || 1;
+      const near = bfs(grid, k, x => revealed.has(x) && !blockedAt(x), n).dist;
+      if (heroes().some(h => near.has(S.figs[h.id].tile))) out.push(c.id);
+    }
+    if (!out.length) return;
+    for (const id of out) await spawn(id);
+    ui.toast(`<b>Quelque chose sort de la brume !</b> ${out.map(dispName).join(', ')}`, 3600);
+    await flushSetup();
   }
   /** Consignes de mise en place pour la table physique, regroupées par moment */
   async function flushSetup() {
@@ -583,7 +617,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     }
     if (tokens.length || figs.length) {
       const items = [
-        ...tokens.map(k => { const t = tileOf(k), pd = siteOf(k); return { icon: pd.poi?.icon || pd.icon || 'place', title: `Jeton d'intérêt : ${pd.name}`, sub: `Posez-le sur ${t.code}`, code: t.code }; }),
+        ...tokens.map(k => { const t = tileOf(k), pd = siteOf(k); if (!pd) return { icon: ENC_POI.icon, title: `Jeton Rencontre${st.encounters?.name ? ` (${st.encounters.name})` : ''}`, sub: `Posez-le sur ${t.code} : on y piochera une carte`, code: t.code }; return { icon: pd.poi?.icon || pd.icon || 'place', title: `Jeton d'intérêt : ${pd.name}`, sub: `Posez-le sur ${t.code}`, code: t.code }; }),
         ...figs.map(id => { const d = def(id); return { portrait: { kind: d.kind, color: d.color }, title: figTitle(id), sub: `${d.team === 'npc' ? 'PNJ' : d.team === 'boss' ? 'Boss' : d.team === 'enemy' ? `Monstre · ${S.figs[id]?.hp} PV` : d.role || ''} — sur ${tileOf(S.figs[id].tile).code}`, code: d.team === 'enemy' ? `n°${figNo[id] || 1}` : '' }; }),
       ];
       engine.focusFigure(figs[0] || '', { soft: true }); if (!figs.length && tokens[0]) engine.focusTile(tokens[0]);
@@ -792,8 +826,9 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
       const p = best.cut ? (o ? pathTo(o.k) : [ef.tile]) : pathTo(S.figs[best.id].tile);
       let n = best.cut ? p.length - 1 : Math.min(steps, best.d - range);
       // garde (cast.guard = N) : ne s'éloigne pas à plus de N cases de son lieu
-      if (ed.guard != null && map.placeKey[ed.place]) {
-        const home = bfs(grid, map.placeKey[ed.place], () => true, 12).dist;
+      const homeK = ed.cell ? keyOf(ed.cell) : map.placeKey[ed.place];
+      if (ed.guard != null && homeK) {
+        const home = bfs(grid, homeK, () => true, 12).dist;
         while (n > 0 && (home.get(p[n]) ?? 99) > ed.guard) n--;
       }
       if (n > 0) { await engine.moveFigure(eid, p.slice(0, n + 1), { follow: false }); ef.tile = p[n]; best.d = best.cut ? distTo(ef.tile, S.figs[best.id].tile, 4 + steps + range) ?? 99 : best.d - n; }
@@ -1089,7 +1124,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     R.busy = false; ui.setBusy(false); engine.endCinematic?.(); ui.vignette(false); save();
     if (S.figs[active()]?.alive) select(active()); refreshHUD();
   }, 1000);
-  window.__game = { S, R, dialogue, g, map, moveOf, exploreTile, explored, revealed, act, talk, attack, reveal, teleport, interactPlace, endTurn, def, active, moveHero, pathFor, keyOf, crOf, tileOf, blockedAt, heroPass, knockOut, walkPhase, syncWalkers, computeReach, darkPhase };
+  window.__game = { S, R, dialogue, g, map, moveOf, exploreTile, explored, revealed, act, talk, attack, reveal, teleport, interactPlace, endTurn, def, active, moveHero, pathFor, keyOf, crOf, tileOf, blockedAt, heroPass, knockOut, walkPhase, syncWalkers, computeReach, darkPhase, prowlPhase, drawEncounter };
 
   // ------------------------------------------------------------------ démarrage
   refreshHUD();

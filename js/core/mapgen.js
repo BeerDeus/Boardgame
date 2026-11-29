@@ -5,6 +5,13 @@ import { TERRAINS } from './terrains.js';
 import { rng, hashStr } from './tween.js';
 import { bfs } from './grid.js';
 
+/** Texte propre à une tuile sans lieu (nom, accroche, description), rencontre imposée, tuile « Rencontre » */
+function tileExtras(t = {}) {
+  const o = {};
+  if (t.name) o.name = t.name; if (t.teaser) o.teaser = t.teaser; if (t.desc) o.desc = t.desc;
+  if (t.minor) o.fixedMinor = t.minor; if (t.encounter) o.encounter = true;
+  return o;
+}
 export function buildMap(grid, story, seed = 1) {
   const R = rng(seed * 7919 + 13);
   const xs = grid.cells.map(c => c.x), zs = grid.cells.map(c => c.z);
@@ -40,7 +47,7 @@ export function buildMap(grid, story, seed = 1) {
   for (const c of grid.cells) {
     if (tiles.has(c.key)) continue;
     const fixed = c.col != null && story.tiles?.[`${c.col},${c.row}`]?.terrain; // terrain choisi dans l'éditeur
-    if (fixed && TERRAINS[fixed]) { const Rk = rng(hashStr(c.key) + seed), names = TERRAINS[fixed].names; tiles.set(c.key, { key: c.key, terrain: fixed, name: names[Math.floor(Rk() * names.length)], place: null, poi: null }); continue; }
+    if (fixed && TERRAINS[fixed]) { const Rk = rng(hashStr(c.key) + seed), names = TERRAINS[fixed].names; tiles.set(c.key, { key: c.key, terrain: fixed, name: names[Math.floor(Rk() * names.length)], place: null, poi: null, ...tileExtras(story.tiles[`${c.col},${c.row}`]) }); continue; }
     const [u, v] = uv(c), n = Math.sin(u * 9 + ph[0]) * Math.cos(v * 7 + ph[1]) * 0.18;
     let best = null, bs = 0.12;
     for (const r of regions) { const s = 1 - Math.hypot(u - r.at[0], v - r.at[1]) / r.r + n; if (s > bs) { bs = s; best = r.terrain; } }
@@ -67,8 +74,11 @@ export function buildMap(grid, story, seed = 1) {
   // rencontres mineures sur les cases de terrain (toujours au moins sur les voisines du départ)
   if (story.minors?.length) {
     const near0 = new Set(grid.neighbors(start)), usedM = new Set();
+    const fixedMode = [...tiles.values()].some(t => t.fixedMinor); // rencontres placées à la main : pas de tirage au sort
     for (const c of grid.cells) {
-      const t = tiles.get(c.key); if (t.place || t.void) continue;
+      const t = tiles.get(c.key); if (t.place || t.void || t.encounter) continue;
+      if (t.fixedMinor) { const m = story.minors.find(x => x.id === t.fixedMinor); if (m) { t.minor = m.id; t.poi = { icon: m.icon, label: m.name }; } continue; }
+      if (fixedMode) continue;
       const Rm = rng(hashStr('m' + c.key) + seed);
       if (!near0.has(c.key) && Rm() > (story.minorChance ?? 0.3)) continue;
       let fit = story.minors.filter(m => (!m.terrains || m.terrains.includes(t.terrain)) && !usedM.has(m.id));

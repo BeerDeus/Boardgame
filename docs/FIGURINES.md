@@ -1,6 +1,6 @@
 # Figurines — catalogue de la boîte
 
-Principe : **une figurine par héros**, et des **figurines génériques** pour tout le reste, réutilisées d'un acte à l'autre (le prêtre de l'Acte I et celui de l'Acte III sont la même figurine). Budget : **42 figurines**, dont **5 grandes figurines** pour les boss et ennemis majeurs. Les nombres tiennent compte des personnages présents **en même temps** sur la table dans une même étape.
+Principe : **une figurine par héros**, et des **figurines génériques** pour tout le reste, réutilisées d'un acte à l'autre (le prêtre de l'Acte I et celui de l'Acte III sont la même figurine). Budget : **55 figurines**, dont **5 grandes figurines** pour les boss et ennemis majeurs. Les nombres tiennent compte des personnages présents **en même temps** sur la table dans une même étape.
 
 Dans l'appli, chaque personnage a un `kind` (modèle 3D) qui correspond à une figurine de la boîte. La consigne de mise en place dit les deux : « Placez la figurine **Prêtre** (père Aubrin) sur A-U65 ».
 
@@ -34,14 +34,14 @@ Dans l'appli, chaque personnage a un `kind` (modèle 3D) qui correspond à une f
 |---|---|---|---|
 | Spectre | 3 | ghost / washer | le Gardien (Josse), Aldegonde, les trois lavandières |
 
-## Ennemis (15)
+## Ennemis (28)
 | Figurine | Nb | `kind` | Acte I (et Prologue) |
 |---|---|---|---|
-| Loup | 3 | fox | loups de Gaspard, loups d'hiver |
-| Petite bête | 2 | wolf | rats du moulin, anguilles |
-| Mort-vivant | 4 | drowned / skeleton | noyés, morts du cimetière |
-| Mort-vivant guerrier | 2 | skelwarrior / skelrogue | gardes du Guet, rôdeurs des brumes |
-| Soldat | 4 | soldier | soldats du baron |
+| Loup | 6 | fox | loups de Gaspard, loups d'hiver |
+| Petite bête | 4 | wolf | rats du moulin, anguilles de glace |
+| Mort-vivant | 8 | drowned / skeleton | noyés, morts du cimetière |
+| Mort-vivant guerrier | 4 | skelwarrior / skelrogue | gardes du Guet, rôdeurs des brumes |
+| Soldat | 6 | soldier | soldats du baron |
 
 ## Grandes figurines : boss et ennemis majeurs (5)
 Plus grandes que les autres (socle double), pour qu'on sente le danger sur la table.
@@ -60,4 +60,4 @@ Aucune limite de nombre : cartes d'objets (O-xx) et cartes Blessure (B-01…B-05
 - **Dîmes** (les enfants noyés debout sur la glace, Étape V) : jetons ronds illustrés, ils ne combattent pas.
 - Points d'intérêt, Blessures (cartes), objets (cartes).
 
-**Total : 4 héros + 15 civils + 3 spectres + 15 ennemis + 5 grandes figurines = 42.**
+**Total : 4 héros + 15 civils + 3 spectres + 28 ennemis + 5 grandes figurines = 55.** Les ennemis courants sont plus nombreux pour permettre des zones de menace (plusieurs monstres répartis sur plusieurs tuiles).

@@ -251,6 +251,7 @@ export function fromData(d) {
     cast: d.cast || [],
     items: mapObj(d.items, it => ({ ...it, use: it.useEffects?.length ? g => runEffects(it.useEffects, g) : undefined })),
     minors: (d.minors || []).map(m => ({ ...m, activities: (m.activities || []).map(activity) })), minorChance: d.minorChance ?? 0,
+    encounters: d.encounters?.cards?.length ? { ...d.encounters, cards: d.encounters.cards.map(c => ({ ...c, condF: cond(c.cond), run: g => runEffects(c.effects, g) })) } : null,
     quests: d.quests || {}, intro: d.intro || [], victoryText: d.victoryText, defeatText: d.defeatText,
     dialogues: mapObj(d.dialogues, dialogue),
     talk: mapObj(d.talk, rules => g => { for (const r of rules) if (evalCond(r.cond, g)) return r.dialogue || null; return null; }),

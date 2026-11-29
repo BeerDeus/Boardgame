@@ -49,6 +49,22 @@
       const sheet = document.createElement('div'); sheet.className = 'sheet'; out.append(sheet);
       for (const [id, it] of items) { seen.add(it.code || it.name); const svg = itemCardSVG(it); sheet.append(card(svg, `${it.code || '?'} · ${it.name}`, `${it.code || id}.svg`)); }
     }
+    // paquets de rencontres (un par saison, partagés par les étapes : dédoublonnés par code)
+    const decks = new Map();
+    for (const url of await campaignLevels()) {
+      let d; try { d = await (await fetch(url)).json(); } catch { continue; }
+      const e = d.encounters; if (!e?.cards?.length) continue;
+      const dk = decks.get(e.id || e.name) || { name: e.name || 'Rencontres', cards: new Map() }; decks.set(e.id || e.name, dk);
+      for (const c of e.cards) if (!dk.cards.has(c.code || c.id)) dk.cards.set(c.code || c.id, c);
+    }
+    for (const dk of decks.values()) {
+      out.insertAdjacentHTML('beforeend', `<h2>Paquet « ${dk.name} » (${dk.cards.size} cartes)</h2>`);
+      const sheet = document.createElement('div'); sheet.className = 'sheet'; out.append(sheet);
+      for (const c of [...dk.cards.values()].sort((a, b) => String(a.code).localeCompare(String(b.code)))) {
+        const it = { name: c.title, type: 'rencontre', typeLabel: dk.name, effect: c.text, code: c.code, art: c.art, icon: c.icon || 'rune' };
+        sheet.append(card(itemCardSVG(it), `${c.code} · ${c.title}`, `${c.code}.svg`));
+      }
+    }
     // cartes Blessure (règle « Blessures » des niveaux : un héros qui tombe en prend une)
     out.insertAdjacentHTML('beforeend', '<h2>Blessures</h2>');
     const wounds = document.createElement('div'); wounds.className = 'sheet'; out.append(wounds);

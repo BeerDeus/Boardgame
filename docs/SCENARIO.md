@@ -120,3 +120,13 @@ Toutes se règlent dans l'éditeur et sont vérifiées par `tools/validate-level
 - Conditions : `onTerrain { terrain }` (héros actif sur ce terrain), `tileBlocked { cell }`, `walkerAt { cast, cell }`, `walkerLeft { cast, n }` (il reste au plus n cases), `hasWound { stat? }` (héros actif blessé, de cette stat si précisée), `inParty { hero }` (le héros fait partie du groupe).
 - Modèles : soldat, noble, prêtre, vieille femme, noyé, silure géant (boss), lavandière spectrale, fantôme — et leurs paquets de monstres (noyés, soldats, silure, lavandières) dans `js/core/monsters.js`.
 - Campagne : `wounds[héros] = [{ stat, n: -10, left: 1 }]` (`js/core/campaign.js`). Au début d'une étape, les Blessures en cours s'appliquent et sont rappelées ; à la fin (victoire ou défaite), elles s'usent et celles reçues partent pour l'étape suivante. En test depuis l'éditeur, rien n'est lu ni enregistré.
+
+## Vie des tuiles, rôdeurs et rencontres (Acte I)
+- **Texte propre à une tuile sans lieu** : `tiles["c,r"].name`, `.teaser` (vu de loin, dans la consigne de pose), `.desc` (en y entrant).
+- **Rencontre mineure placée** : `tiles["c,r"].minor = "<id d'une rencontre de minors>"`. Dès qu'une tuile a une rencontre placée, plus aucune n'est tirée au sort. Une même rencontre peut servir sur plusieurs tuiles.
+- **Tuile « Rencontre »** : `tiles["c,r"].encounter: true`. Un jeton Rencontre y est posé dès que la tuile est révélée ; en y entrant la première fois, l'appli tire une carte du paquet `encounters` et dit laquelle piocher (code), puis applique ses effets.
+- **Paquet de rencontres** : `encounters = { id: "hiver", name: "Rencontres d'hiver", cards: [{ id, code: "H-01", title, text, art, cond?, effects, keep? }] }`. Un paquet par saison, recopié à l'identique dans chaque niveau de cette saison (mêmes codes) ; la planche `cards.html` l'imprime une seule fois.
+- **Monstre posé sur une case** : `cast.cell = "c,r"` (le champ `place` reste obligatoire, il sert de rattachement). Il apparaît quand un héros entre sur cette case.
+- **Rôdeur** : `cast.prowl = N` (1 par défaut). Au tour des Ténèbres, un monstre encore caché sur une tuile révélée sort de la brume si un héros est à N cases ou moins (« Placez Loup 2 sur A-F02 »), puis agit aussitôt.
+- **Butin** : effets `onDefeat` du monstre (ex. donner une carte).
+- **Ressources** (cartes R-xx, partagées par toute la campagne) : fagot de bois sec R-01, poisson séché R-02, corde de passeur R-03, flasque d'eau-de-vie R-04.

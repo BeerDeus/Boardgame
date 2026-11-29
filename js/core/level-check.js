@@ -41,6 +41,7 @@ export function walk(L, visit) {
   }
   for (const [k, rules] of Object.entries(L.talk || {})) for (const r of rules) cnd(r.cond, `Parler à ${k}`);
   for (const key of ['afterTalk', 'onReveal', 'onEnter', 'glasEvents', 'onDefeat']) for (const [k, list] of Object.entries(L[key] || {})) eff(list, `${key} › ${k}`);
+  for (const c of L.encounters?.cards || []) { const w = `Carte de rencontre « ${c.title || c.id} »`; cnd(c.cond, w); eff(c.effects, w); }
   for (const r of L.terrainRules || []) { const w = `Règle de terrain « ${r.label || r.id || '?'} »`; cnd(r.cond, w); eff(r.effects, w); }
   for (const c of L.cast || []) if (c.walk) { const w = `Marche de « ${c.name || c.id} »`; cnd(c.walk.cond, w); eff(c.walk.onStep, `${w} › à chaque pas`); eff(c.walk.onArrive, `${w} › à l'arrivée`); }
   cnd(L.rules?.crossBlocked, 'Règles › traverser les cases infranchissables');
@@ -75,6 +76,8 @@ export function checkLevel(L) {
     if (!KINDS[c.kind]) E(`modèle inconnu « ${c.kind} »`, w);
     if (!TEAMS[c.team]) E(`camp inconnu « ${c.team} »`, w);
     if (!places.has(c.place)) E(`lieu « ${c.place || '?'} » inconnu`, w);
+    if (c.cell != null && !cells.has(String(c.cell))) E(`case « ${c.cell} » inexistante`, w);
+    if (c.prowl && !['enemy', 'boss'].includes(c.team)) W('« rôde » ne sert qu\'aux ennemis', w);
     if (['enemy', 'boss'].includes(c.team) && !(c.hp > 0)) E('ennemi sans PV', w);
     if (c.figurine != null && typeof c.figurine !== 'string') E('figurine : texte attendu (ex. « Prêtre »)', w);
     if (c.team === 'npc' && !L.talk?.[c.id]?.length && !L.idleLine?.[c.id]) W('PNJ sans dialogue ni réplique', w);
@@ -82,6 +85,13 @@ export function checkLevel(L) {
   for (const [id, q] of Object.entries(L.quests || {})) if (q.target && !places.has(q.target)) E(`cible « ${q.target} » inconnue`, `Quête « ${q.title || id} »`);
   for (const z of L.zones || []) if (z.beyond && !places.has(z.beyond)) E(`lieu « ${z.beyond} » inconnu`, `Zone ${z.id}`);
   const codes = new Map(), blocked = new Set();
+  { const encIds = new Set(), codes = new Set();
+    for (const c of L.encounters?.cards || []) { if (!c.id || encIds.has(c.id)) E(`identifiant de carte de rencontre manquant ou en double (${c.id})`); encIds.add(c.id); if (!c.code) W(`carte de rencontre « ${c.title || c.id} » sans code`); else if (codes.has(c.code)) E(`code de rencontre en double (${c.code})`); codes.add(c.code); }
+    for (const [k, t] of Object.entries(L.tiles || {})) {
+      if (t.minor && !(L.minors || []).some(m => m.id === t.minor)) E(`rencontre mineure « ${t.minor} » inconnue`, `Case ${k}`);
+      if (t.encounter && !encIds.size) E('tuile « Rencontre » mais le niveau n\'a pas de paquet de rencontres', `Case ${k}`);
+      if (t.encounter && t.minor) W('tuile à la fois « Rencontre » et rencontre mineure : la rencontre mineure l\'emporte', `Case ${k}`);
+    } }
   for (const [k, t] of Object.entries(L.tiles || {})) { if (!cells.has(k)) continue; if (t.terrain && !TERRAINS[t.terrain]) E(`terrain inconnu « ${t.terrain} »`, `Case ${k}`); if (t.zone && !zones.has(t.zone)) E(`zone « ${t.zone} » non déclarée`, `Case ${k}`);
     if (t.code != null && t.code !== '') { if (typeof t.code !== 'string') E('code de tuile : texte attendu', `Case ${k}`); else if (codes.has(t.code)) E(`code « ${t.code} » déjà utilisé par la case ${codes.get(t.code)}`, `Case ${k}`); else codes.set(t.code, k); }
     if (t.blocked) blocked.add(k); }

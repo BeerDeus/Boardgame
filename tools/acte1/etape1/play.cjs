@@ -90,13 +90,35 @@ const state = () => E(() => { const g = window.__game; return { round: g.S.round
   check('Lise cachée au départ', !s.shown && s.lise === '6,2');
   const first = want[0], second = want[1];
   if (MODE === 'defaite') {
-    await run(() => { const g = window.__game; g.S.glas = 21; return g.act(async () => { for (let i = 0; i < 9; i++) await g.walkPhase(); }); });
+    await run(() => { const g = window.__game; g.S.glas = 23; return g.act(async () => { for (let i = 0; i < 9; i++) await g.walkPhase(); }); });
     s = await state();
     check('Lise au bord, noyés sortis', s.lise === '6,5' && s.flags.includes('liseAuBord') && s.flags.includes('noyesFosse') && await E(() => !!window.__game.S.figs.noyeF1?.alive), JSON.stringify(s));
     for (let i = 0; i < 8 && !(await E(() => window.__game.S.ended)); i++) await run(() => window.__game.act(() => window.__game.endTurn()));
     s = await state();
-    check('Dernière chance puis défaite au glas suivant', s.flags.includes('derniereChance') && await E(() => window.__game.S.ended) && s.glas <= 24, JSON.stringify({ glas: s.glas, round: s.round }));
+    check('Dernière chance puis défaite au glas suivant', s.flags.includes('derniereChance') && await E(() => window.__game.S.ended) && s.glas <= 26, JSON.stringify({ glas: s.glas, round: s.round }));
     console.log('narrations', JSON.stringify(await E(() => window.__narr.slice(-3))));
+    check('aucune erreur console', !errs.length, errs.join(' | '));
+    await browser.close(); return;
+  }
+  if (MODE === 'vie') {
+    // textes de tuiles, jeton Rencontre, pioche, rôdeurs qui sortent de la brume
+    console.log('départ', JSON.stringify(await E(() => ({ round: window.__game.S.round, glas: window.__game.S.glas, loupA: window.__game.S.figs.loupA && window.__game.crOf(window.__game.S.figs.loupA.tile), figs: Object.keys(window.__game.S.figs) }))));
+    const tile = await E(() => { const g = window.__game, t = g.map.tiles.get(g.keyOf('4,1')); return { name: t.name, desc: t.desc, minor: t.minor }; });
+    check('tuile 4,1 : nom, description, rencontre placée', tile.name === 'Le bief gelé' && !!tile.desc && tile.minor === 'pecheur', JSON.stringify(tile));
+    await run(() => { const g = window.__game; return g.act(async () => { const a = g.active(); await g.moveHero(a, g.pathFor(g.S.figs[a].tile, g.keyOf('4,1'))); }); });
+    await E(ids => { window.__game.S.encUsed = ids; }, LEVEL.encounters.cards.map(c => c.id).filter(id => id !== 'feu')); // carte imposée : « Un feu abandonné »
+    const tok = await E(() => window.__game.R.poiShown.has(window.__game.keyOf('4,2')));
+    check('jeton Rencontre posé sur 4,2 dès la révélation', tok);
+    await run(() => { const g = window.__game; return g.act(async () => { const a = g.active(); await g.moveHero(a, g.pathFor(g.S.figs[a].tile, g.keyOf('4,2'))); }); });
+    const enc = await E(() => ({ done: window.__game.S.encDone, used: window.__game.S.encUsed, seen: window.__seen.filter(x => /Rencontres d'hiver/.test(x)).length }));
+    check('carte de rencontre piochée', enc.used.at(-1) === 'feu' && Object.keys(enc.done).length === 1 && enc.seen > 0, JSON.stringify(enc));
+    // rôdeur : un héros à côté d'une tuile de loup révélée mais pas explorée
+    await run(() => { const g = window.__game; return g.act(async () => { await g.reveal(g.keyOf('2,0')); const a = g.active(); g.S.figs[a].tile = g.keyOf('3,0'); }); });
+    console.log('avant', JSON.stringify(await E(() => ({ round: window.__game.S.round, loupA: window.__game.S.figs.loupA && window.__game.crOf(window.__game.S.figs.loupA.tile), hero: window.__game.crOf(window.__game.S.figs[window.__game.active()].tile) }))));
+    const before = await E(() => !!window.__game.S.figs.loupA);
+    await run(() => { const g = window.__game; return g.act(async () => { await g.prowlPhase(); }); });
+    const after = await E(() => { const f = window.__game.S.figs.loupA; return f && { alive: f.alive, tile: window.__game.crOf(f.tile) }; });
+    check('rôdeur : le loup sort de la brume', !before && after?.alive, JSON.stringify(after));
     check('aucune erreur console', !errs.length, errs.join(' | '));
     await browser.close(); return;
   }
