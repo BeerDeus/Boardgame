@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 292" font-family="Georgia, serif">
+<rect width="100%" height="100%" fill="#1d1a16"/>
+<text x="12" y="22" fill="#e8dcc2" font-size="16">Planche C — Château de Merlange (12 tuiles)</text>
+<polygon points="88.3,89.4 58.9,106.4 29.4,89.4 29.4,55.4 58.9,38.4 88.3,55.4" fill="#4a4440" stroke="#1d1a16" stroke-width="2"/>
+<text x="58.9" y="69.4" text-anchor="middle" font-size="9" fill="#f3ead6">C-X01</text>
+<text x="58.9" y="79.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Les archives</text>
+<polygon points="147.2,89.4 117.8,106.4 88.3,89.4 88.3,55.4 117.8,38.4 147.2,55.4" fill="#4a4440" stroke="#1d1a16" stroke-width="2"/>
+<text x="117.8" y="69.4" text-anchor="middle" font-size="9" fill="#f3ead6">C-X02</text>
+<text x="117.8" y="79.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">La grande</text>
+<text x="117.8" y="88.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">salle</text>
+<polygon points="206.1,89.4 176.7,106.4 147.2,89.4 147.2,55.4 176.7,38.4 206.1,55.4" fill="#9b9488" stroke="#1d1a16" stroke-width="2"/>
+<text x="176.7" y="69.4" text-anchor="middle" font-size="9" fill="#1d1a16">C-U03</text>
+<text x="176.7" y="79.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">La poterne</text>
+<polygon points="117.8,140.4 88.3,157.4 58.9,140.4 58.9,106.4 88.3,89.4 117.8,106.4" fill="#4a4440" stroke="#1d1a16" stroke-width="2"/>
+<text x="88.3" y="120.4" text-anchor="middle" font-size="9" fill="#f3ead6">C-X04</text>
+<text x="88.3" y="130.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Tour des</text>
+<text x="88.3" y="139.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">dames</text>
+<polygon points="176.7,140.4 147.2,157.4 117.8,140.4 117.8,106.4 147.2,89.4 176.7,106.4" fill="#4a4440" stroke="#1d1a16" stroke-width="2"/>
+<text x="147.2" y="120.4" text-anchor="middle" font-size="9" fill="#f3ead6">C-X05</text>
+<text x="147.2" y="130.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Chapelle</text>
+<text x="147.2" y="139.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">castrale</text>
+<polygon points="235.6,140.4 206.1,157.4 176.7,140.4 176.7,106.4 206.1,89.4 235.6,106.4" fill="#4a4440" stroke="#1d1a16" stroke-width="2"/>
+<text x="206.1" y="120.4" text-anchor="middle" font-size="9" fill="#f3ead6">C-X06</text>
+<text x="206.1" y="130.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Les cuisines</text>
+<polygon points="294.4,140.4 265.0,157.4 235.6,140.4 235.6,106.4 265.0,89.4 294.4,106.4" fill="#b8a98c" stroke="#1d1a16" stroke-width="2"/>
+<text x="265.0" y="120.4" text-anchor="middle" font-size="9" fill="#1d1a16">C-V07</text>
+<text x="265.0" y="130.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">La cour</text>
+<polygon points="88.3,191.4 58.9,208.4 29.4,191.4 29.4,157.4 58.9,140.4 88.3,157.4" fill="#4a4440" stroke="#1d1a16" stroke-width="2"/>
+<text x="58.9" y="171.4" text-anchor="middle" font-size="9" fill="#f3ead6">C-X08</text>
+<text x="58.9" y="181.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Chambre</text>
+<text x="58.9" y="190.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">d’Ermeline</text>
+<polygon points="147.2,191.4 117.8,208.4 88.3,191.4 88.3,157.4 117.8,140.4 147.2,157.4" fill="#4a4440" stroke="#1d1a16" stroke-width="2"/>
+<text x="117.8" y="171.4" text-anchor="middle" font-size="9" fill="#f3ead6">C-X09</text>
+<text x="117.8" y="181.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Escalier des</text>
+<text x="117.8" y="190.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">servantes</text>
+<polygon points="206.1,191.4 176.7,208.4 147.2,191.4 147.2,157.4 176.7,140.4 206.1,157.4" fill="#4a4440" stroke="#1d1a16" stroke-width="2"/>
+<text x="176.7" y="171.4" text-anchor="middle" font-size="9" fill="#f3ead6">C-X10</text>
+<text x="176.7" y="181.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Crypte du</text>
+<text x="176.7" y="190.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">château</text>
+<polygon points="117.8,242.4 88.3,259.4 58.9,242.4 58.9,208.4 88.3,191.4 117.8,208.4" fill="#2f4a5c" stroke="#1d1a16" stroke-width="2"/>
+<text x="88.3" y="222.4" text-anchor="middle" font-size="9" fill="#f3ead6">C-E11</text>
+<text x="88.3" y="232.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">La citerne</text>
+<polygon points="176.7,242.4 147.2,259.4 117.8,242.4 117.8,208.4 147.2,191.4 176.7,208.4" fill="#4a4440" stroke="#1d1a16" stroke-width="2"/>
+<text x="147.2" y="222.4" text-anchor="middle" font-size="9" fill="#f3ead6">C-X12</text>
+<text x="147.2" y="232.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Le</text>
+<text x="147.2" y="241.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">souterrain</text>
+</svg>

@@ -1,0 +1,511 @@
+{
+ "id": "etape2",
+ "title": "Étape II — La crue",
+ "season": "printemps",
+ "hexMap": [
+  " oooooo",
+  "oooooooo",
+  " ooooooo",
+  " ooooooo",
+  "oooooooo",
+  " ooooooo",
+  " oooooo",
+  "ooooooo",
+  " oooooo",
+  "  ooooo"
+ ],
+ "tiles": {
+  "1,0": {
+   "terrain": "forest",
+   "code": "A-F12",
+   "label": "Clairière aux loups"
+  },
+  "2,0": {
+   "terrain": "forest",
+   "code": "A-F13"
+  },
+  "3,0": {
+   "terrain": "rock",
+   "code": "A-R14",
+   "label": "Calvaire des Noyés"
+  },
+  "4,0": {
+   "terrain": "plains",
+   "code": "A-P15"
+  },
+  "5,0": {
+   "terrain": "swamp",
+   "code": "A-M16"
+  },
+  "6,0": {
+   "terrain": "water",
+   "code": "A-E17"
+  },
+  "0,1": {
+   "terrain": "forest",
+   "code": "A-F18",
+   "label": "Cabane du rebouteux"
+  },
+  "1,1": {
+   "terrain": "forest",
+   "code": "A-F19"
+  },
+  "2,1": {
+   "terrain": "plains",
+   "code": "A-P20"
+  },
+  "3,1": {
+   "terrain": "plains",
+   "code": "A-P21"
+  },
+  "4,1": {
+   "terrain": "plains",
+   "code": "A-P22"
+  },
+  "5,1": {
+   "terrain": "swamp",
+   "code": "A-M23"
+  },
+  "6,1": {
+   "terrain": "water",
+   "code": "A-E24"
+  },
+  "7,1": {
+   "terrain": "water",
+   "code": "A-E25"
+  },
+  "1,2": {
+   "terrain": "forest",
+   "code": "A-F26"
+  },
+  "2,2": {
+   "terrain": "plains",
+   "code": "A-P27"
+  },
+  "3,2": {
+   "terrain": "village",
+   "code": "A-V28",
+   "label": "Grève-Basse"
+  },
+  "4,2": {
+   "terrain": "village",
+   "code": "A-V29",
+   "label": "Les pontons"
+  },
+  "5,2": {
+   "terrain": "swamp",
+   "code": "A-M30"
+  },
+  "6,2": {
+   "terrain": "water",
+   "code": "A-E31"
+  },
+  "7,2": {
+   "terrain": "water",
+   "code": "A-E32"
+  },
+  "1,3": {
+   "terrain": "swamp",
+   "code": "A-M33"
+  },
+  "2,3": {
+   "terrain": "swamp",
+   "code": "A-M34",
+   "label": "Marais des Joncs"
+  },
+  "3,3": {
+   "terrain": "plains",
+   "code": "A-P35"
+  },
+  "4,3": {
+   "terrain": "village",
+   "code": "A-V36",
+   "label": "Maison de Ragnier"
+  },
+  "5,3": {
+   "terrain": "swamp",
+   "code": "A-M37"
+  },
+  "6,3": {
+   "terrain": "water",
+   "code": "A-E38",
+   "label": "La Fosse aux Dames"
+  },
+  "7,3": {
+   "terrain": "water",
+   "code": "A-E39"
+  },
+  "0,4": {
+   "terrain": "swamp",
+   "code": "A-M40",
+   "label": "La tourbière"
+  },
+  "1,4": {
+   "terrain": "swamp",
+   "code": "A-M41"
+  },
+  "2,4": {
+   "terrain": "swamp",
+   "code": "A-M42"
+  },
+  "3,4": {
+   "terrain": "swamp",
+   "code": "A-M43"
+  },
+  "4,4": {
+   "terrain": "plains",
+   "code": "A-P44"
+  },
+  "5,4": {
+   "terrain": "swamp",
+   "code": "A-M45"
+  },
+  "6,4": {
+   "terrain": "water",
+   "code": "A-E46"
+  },
+  "7,4": {
+   "terrain": "water",
+   "code": "A-E47"
+  },
+  "1,5": {
+   "terrain": "plains",
+   "code": "A-P48"
+  },
+  "2,5": {
+   "terrain": "plains",
+   "code": "A-P49"
+  },
+  "3,5": {
+   "terrain": "plains",
+   "code": "A-P50",
+   "label": "Route des réfugiés"
+  },
+  "4,5": {
+   "terrain": "plains",
+   "code": "A-P51"
+  },
+  "5,5": {
+   "terrain": "swamp",
+   "code": "A-M52"
+  },
+  "6,5": {
+   "terrain": "water",
+   "code": "A-E53"
+  },
+  "7,5": {
+   "terrain": "water",
+   "code": "A-E54"
+  },
+  "1,6": {
+   "terrain": "plains",
+   "code": "A-P55",
+   "label": "Camp des réfugiés"
+  },
+  "2,6": {
+   "terrain": "village",
+   "code": "A-V56",
+   "label": "Taverne du Brochet"
+  },
+  "3,6": {
+   "terrain": "village",
+   "code": "A-V57",
+   "label": "Marché de Merlange"
+  },
+  "4,6": {
+   "terrain": "plains",
+   "code": "A-P58"
+  },
+  "5,6": {
+   "terrain": "plains",
+   "code": "A-P59"
+  },
+  "6,6": {
+   "terrain": "water",
+   "code": "A-E60"
+  },
+  "0,7": {
+   "terrain": "rock",
+   "code": "A-R61",
+   "label": "Château de Merlange"
+  },
+  "1,7": {
+   "terrain": "rock",
+   "code": "A-R62"
+  },
+  "2,7": {
+   "terrain": "village",
+   "code": "A-V63",
+   "label": "Place du pilori"
+  },
+  "3,7": {
+   "terrain": "village",
+   "code": "A-V64",
+   "label": "Porte du bourg"
+  },
+  "4,7": {
+   "terrain": "ruins",
+   "code": "A-U65",
+   "label": "Prieuré de Sainte-Aude"
+  },
+  "5,7": {
+   "terrain": "plains",
+   "code": "A-P66"
+  },
+  "6,7": {
+   "terrain": "water",
+   "code": "A-E67"
+  },
+  "1,8": {
+   "terrain": "rock",
+   "code": "A-R68"
+  },
+  "2,8": {
+   "terrain": "rock",
+   "code": "A-R69"
+  },
+  "3,8": {
+   "terrain": "plains",
+   "code": "A-P70"
+  },
+  "4,8": {
+   "terrain": "ruins",
+   "code": "A-U71",
+   "label": "Bibliothèque basse"
+  },
+  "5,8": {
+   "terrain": "swamp",
+   "code": "A-M72",
+   "label": "Cimetière de Merlange"
+  },
+  "6,8": {
+   "terrain": "water",
+   "code": "A-E73"
+  },
+  "2,9": {
+   "terrain": "rock",
+   "code": "A-R74"
+  },
+  "3,9": {
+   "terrain": "plains",
+   "code": "A-P75"
+  },
+  "4,9": {
+   "terrain": "plains",
+   "code": "A-P76"
+  },
+  "5,9": {
+   "terrain": "swamp",
+   "code": "A-M77",
+   "label": "Bac de Merlange"
+  },
+  "6,9": {
+   "terrain": "water",
+   "code": "A-E78"
+  }
+ },
+ "places": {
+  "clairiere": {
+   "cell": [
+    1,
+    0
+   ],
+   "name": "Clairière aux loups",
+   "terrain": "forest",
+   "code": "A-F12",
+   "role": "Tanière des loups d'hiver."
+  },
+  "calvaire": {
+   "cell": [
+    3,
+    0
+   ],
+   "name": "Calvaire des Noyés",
+   "terrain": "rock",
+   "code": "A-R14",
+   "role": "Croix aux vêtements des repêchés ; bonnet brodé H."
+  },
+  "rebouteux": {
+   "cell": [
+    0,
+    1
+   ],
+   "name": "Cabane du rebouteux",
+   "terrain": "forest",
+   "code": "A-F18",
+   "role": "Soins, cataplasme contre le froid."
+  },
+  "greve": {
+   "cell": [
+    3,
+    2
+   ],
+   "name": "Grève-Basse",
+   "terrain": "village",
+   "code": "A-V28",
+   "role": "Village de passeurs sur pilotis."
+  },
+  "pontons": {
+   "cell": [
+    4,
+    2
+   ],
+   "name": "Les pontons",
+   "terrain": "village",
+   "code": "A-V29",
+   "role": "Barques ; départ par l'eau."
+  },
+  "joncs": {
+   "cell": [
+    2,
+    3
+   ],
+   "name": "Marais des Joncs",
+   "terrain": "swamp",
+   "code": "A-M34",
+   "role": "Noyés debout dans l'eau ; enlisement."
+  },
+  "ragnier": {
+   "cell": [
+    4,
+    3
+   ],
+   "name": "Maison de Ragnier",
+   "terrain": "village",
+   "code": "A-V36",
+   "role": "Le chef des passeurs (père de Sélène)."
+  },
+  "fosse": {
+   "cell": [
+    6,
+    3
+   ],
+   "name": "La Fosse aux Dames",
+   "terrain": "water",
+   "code": "A-E38",
+   "role": "Tourbillon qui ne gèle jamais. Fin du chemin de Lise. Vieux Silure."
+  },
+  "tourbiere": {
+   "cell": [
+    0,
+    4
+   ],
+   "name": "La tourbière",
+   "terrain": "swamp",
+   "code": "A-M40",
+   "role": "Cache de la patrouille du baron."
+  },
+  "route": {
+   "cell": [
+    3,
+    5
+   ],
+   "name": "Route des réfugiés",
+   "terrain": "plains",
+   "code": "A-P50",
+   "role": "Charrettes, réfugiés de la crue."
+  },
+  "campRefugies": {
+   "cell": [
+    1,
+    6
+   ],
+   "name": "Camp des réfugiés",
+   "terrain": "plains",
+   "code": "A-P55",
+   "role": "Toiles, feux de tourbe."
+  },
+  "brochet": {
+   "cell": [
+    2,
+    6
+   ],
+   "name": "Taverne du Brochet",
+   "terrain": "village",
+   "code": "A-V56",
+   "role": "Taverne de Merlange ; Hamelin y recrute."
+  },
+  "marche": {
+   "cell": [
+    3,
+    6
+   ],
+   "name": "Marché de Merlange",
+   "terrain": "village",
+   "code": "A-V57",
+   "role": "Crieur, affiches du baron."
+  },
+  "chateau": {
+   "cell": [
+    0,
+    7
+   ],
+   "name": "Château de Merlange",
+   "terrain": "rock",
+   "code": "A-R61",
+   "role": "Le baron. Entrée vers la planche C."
+  },
+  "pilori": {
+   "cell": [
+    2,
+    7
+   ],
+   "name": "Place du pilori",
+   "terrain": "village",
+   "code": "A-V63",
+   "role": "La potence neuve."
+  },
+  "porteBourg": {
+   "cell": [
+    3,
+    7
+   ],
+   "name": "Porte du bourg",
+   "terrain": "village",
+   "code": "A-V64",
+   "role": "Entrée de Merlange."
+  },
+  "prieure": {
+   "cell": [
+    4,
+    7
+   ],
+   "name": "Prieuré de Sainte-Aude",
+   "terrain": "ruins",
+   "code": "A-U65",
+   "role": "Mère Ide ; Aubrin caché dans la crypte."
+  },
+  "bibliotheque": {
+   "cell": [
+    4,
+    8
+   ],
+   "name": "Bibliothèque basse",
+   "terrain": "ruins",
+   "code": "A-U71",
+   "role": "Inondée au printemps ; chroniques."
+  },
+  "cimetiere": {
+   "cell": [
+    5,
+    8
+   ],
+   "name": "Cimetière de Merlange",
+   "terrain": "swamp",
+   "code": "A-M72",
+   "role": "Vidé par la crue : morts en suaire."
+  },
+  "bac": {
+   "cell": [
+    5,
+    9
+   ],
+   "name": "Bac de Merlange",
+   "terrain": "swamp",
+   "code": "A-M77",
+   "role": "Passage du fleuve, gardé."
+  }
+ },
+ "count": 67,
+ "disconnected": []
+}

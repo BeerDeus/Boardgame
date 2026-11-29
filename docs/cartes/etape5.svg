@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 496" font-family="Georgia, serif">
+<rect width="100%" height="100%" fill="#1d1a16"/>
+<text x="12" y="22" fill="#e8dcc2" font-size="16">Étape V — Le troisième hiver (44 tuiles)</text>
+<polygon points="265.0,89.4 235.6,106.4 206.1,89.4 206.1,55.4 235.6,38.4 265.0,55.4" fill="#dfe3e8" stroke="#1d1a16" stroke-width="2"/>
+<text x="235.6" y="76.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-N01</text>
+<polygon points="323.9,89.4 294.4,106.4 265.0,89.4 265.0,55.4 294.4,38.4 323.9,55.4" fill="#b9d3e0" stroke="#1d1a16" stroke-width="2"/>
+<text x="294.4" y="69.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-G02</text>
+<text x="294.4" y="79.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">La Lente</text>
+<text x="294.4" y="88.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">gelée</text>
+<text x="294.4" y="97.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">(amont)</text>
+<polygon points="441.7,89.4 412.2,106.4 382.8,89.4 382.8,55.4 412.2,38.4 441.7,55.4" fill="#5c6b3d" stroke="#1d1a16" stroke-width="2"/>
+<text x="412.2" y="76.4" text-anchor="middle" font-size="9" fill="#f3ead6">P-F03</text>
+<polygon points="235.6,140.4 206.1,157.4 176.7,140.4 176.7,106.4 206.1,89.4 235.6,106.4" fill="#dfe3e8" stroke="#1d1a16" stroke-width="2"/>
+<text x="206.1" y="127.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-N04</text>
+<polygon points="294.4,140.4 265.0,157.4 235.6,140.4 235.6,106.4 265.0,89.4 294.4,106.4" fill="#dfe3e8" stroke="#1d1a16" stroke-width="2"/>
+<text x="265.0" y="127.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-N05</text>
+<polygon points="353.3,140.4 323.9,157.4 294.4,140.4 294.4,106.4 323.9,89.4 353.3,106.4" fill="#b9d3e0" stroke="#1d1a16" stroke-width="2"/>
+<text x="323.9" y="127.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-G06</text>
+<polygon points="471.1,140.4 441.7,157.4 412.2,140.4 412.2,106.4 441.7,89.4 471.1,106.4" fill="#5c6b3d" stroke="#1d1a16" stroke-width="2"/>
+<text x="441.7" y="127.4" text-anchor="middle" font-size="9" fill="#f3ead6">P-F07</text>
+<polygon points="530.0,140.4 500.6,157.4 471.1,140.4 471.1,106.4 500.6,89.4 530.0,106.4" fill="#5c6b3d" stroke="#1d1a16" stroke-width="2"/>
+<text x="500.6" y="127.4" text-anchor="middle" font-size="9" fill="#f3ead6">P-F08</text>
+<polygon points="265.0,191.4 235.6,208.4 206.1,191.4 206.1,157.4 235.6,140.4 265.0,157.4" fill="#5c6b3d" stroke="#1d1a16" stroke-width="2"/>
+<text x="235.6" y="171.4" text-anchor="middle" font-size="9" fill="#f3ead6">F-01</text>
+<text x="235.6" y="181.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Tanière des</text>
+<text x="235.6" y="190.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">loups</text>
+<polygon points="323.9,191.4 294.4,208.4 265.0,191.4 265.0,157.4 294.4,140.4 323.9,157.4" fill="#dfe3e8" stroke="#1d1a16" stroke-width="2"/>
+<text x="294.4" y="178.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-N09</text>
+<polygon points="382.8,191.4 353.3,208.4 323.9,191.4 323.9,157.4 353.3,140.4 382.8,157.4" fill="#b9d3e0" stroke="#1d1a16" stroke-width="2"/>
+<text x="353.3" y="178.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-G10</text>
+<polygon points="441.7,191.4 412.2,208.4 382.8,191.4 382.8,157.4 412.2,140.4 441.7,157.4" fill="#5c6b3d" stroke="#1d1a16" stroke-width="2"/>
+<text x="412.2" y="178.4" text-anchor="middle" font-size="9" fill="#f3ead6">P-F11</text>
+<polygon points="500.6,191.4 471.1,208.4 441.7,191.4 441.7,157.4 471.1,140.4 500.6,157.4" fill="#5c6b3d" stroke="#1d1a16" stroke-width="2"/>
+<text x="471.1" y="178.4" text-anchor="middle" font-size="9" fill="#f3ead6">P-F12</text>
+<polygon points="235.6,242.4 206.1,259.4 176.7,242.4 176.7,208.4 206.1,191.4 235.6,208.4" fill="#5c6b3d" stroke="#1d1a16" stroke-width="2"/>
+<text x="206.1" y="222.4" text-anchor="middle" font-size="9" fill="#f3ead6">F-02</text>
+<text x="206.1" y="232.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Verger de la</text>
+<text x="206.1" y="241.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Combe</text>
+<polygon points="294.4,242.4 265.0,259.4 235.6,242.4 235.6,208.4 265.0,191.4 294.4,208.4" fill="#5c6b3d" stroke="#1d1a16" stroke-width="2"/>
+<text x="265.0" y="222.4" text-anchor="middle" font-size="9" fill="#f3ead6">F-03</text>
+<text x="265.0" y="232.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Camp du</text>
+<text x="265.0" y="241.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">chasseur</text>
+<polygon points="353.3,242.4 323.9,259.4 294.4,242.4 294.4,208.4 323.9,191.4 353.3,208.4" fill="#dfe3e8" stroke="#1d1a16" stroke-width="2"/>
+<text x="323.9" y="229.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-N13</text>
+<polygon points="412.2,242.4 382.8,259.4 353.3,242.4 353.3,208.4 382.8,191.4 412.2,208.4" fill="#b9d3e0" stroke="#1d1a16" stroke-width="2"/>
+<text x="382.8" y="229.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-G14</text>
+<polygon points="471.1,242.4 441.7,259.4 412.2,242.4 412.2,208.4 441.7,191.4 471.1,208.4" fill="#5c6b3d" stroke="#1d1a16" stroke-width="2"/>
+<text x="441.7" y="229.4" text-anchor="middle" font-size="9" fill="#f3ead6">P-F15</text>
+<polygon points="530.0,242.4 500.6,259.4 471.1,242.4 471.1,208.4 500.6,191.4 530.0,208.4" fill="#9b9488" stroke="#1d1a16" stroke-width="2"/>
+<text x="500.6" y="222.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-U16</text>
+<text x="500.6" y="232.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">Rive est</text>
+<polygon points="147.2,293.4 117.8,310.4 88.3,293.4 88.3,259.4 117.8,242.4 147.2,259.4" fill="#b8a98c" stroke="#1d1a16" stroke-width="2"/>
+<text x="117.8" y="273.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-V17</text>
+<text x="117.8" y="283.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">Maison</text>
+<text x="117.8" y="292.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">d’Hersende</text>
+<polygon points="206.1,293.4 176.7,310.4 147.2,293.4 147.2,259.4 176.7,242.4 206.1,259.4" fill="#b8a98c" stroke="#1d1a16" stroke-width="2"/>
+<text x="176.7" y="273.4" text-anchor="middle" font-size="9" fill="#1d1a16">V-01</text>
+<text x="176.7" y="283.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">Forge de</text>
+<text x="176.7" y="292.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">Mathilde</text>
+<polygon points="265.0,293.4 235.6,310.4 206.1,293.4 206.1,259.4 235.6,242.4 265.0,259.4" fill="#b8a98c" stroke="#1d1a16" stroke-width="2"/>
+<text x="235.6" y="273.4" text-anchor="middle" font-size="9" fill="#1d1a16">V-02</text>
+<text x="235.6" y="283.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">Hameau de</text>
+<text x="235.6" y="292.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">Vieille-Ronce</text>
+<polygon points="323.9,293.4 294.4,310.4 265.0,293.4 265.0,259.4 294.4,242.4 323.9,259.4" fill="#8d9a5a" stroke="#1d1a16" stroke-width="2"/>
+<text x="294.4" y="280.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-01</text>
+<polygon points="382.8,293.4 353.3,310.4 323.9,293.4 323.9,259.4 353.3,242.4 382.8,259.4" fill="#5f5a3a" stroke="#1d1a16" stroke-width="2"/>
+<text x="353.3" y="273.4" text-anchor="middle" font-size="9" fill="#f3ead6">M-01</text>
+<text x="353.3" y="283.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Gué des</text>
+<text x="353.3" y="292.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Noyés</text>
+<polygon points="441.7,293.4 412.2,310.4 382.8,293.4 382.8,259.4 412.2,242.4 441.7,259.4" fill="#b8a98c" stroke="#1d1a16" stroke-width="2"/>
+<text x="412.2" y="273.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-02</text>
+<text x="412.2" y="283.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">Pont de</text>
+<text x="412.2" y="292.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">Brume</text>
+<polygon points="500.6,293.4 471.1,310.4 441.7,293.4 441.7,259.4 471.1,242.4 500.6,259.4" fill="#9b9488" stroke="#1d1a16" stroke-width="2"/>
+<text x="471.1" y="273.4" text-anchor="middle" font-size="9" fill="#1d1a16">U-01</text>
+<text x="471.1" y="283.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">Ruines du</text>
+<text x="471.1" y="292.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">Péage</text>
+<polygon points="559.5,293.4 530.0,310.4 500.6,293.4 500.6,259.4 530.0,242.4 559.5,259.4" fill="#9b9488" stroke="#1d1a16" stroke-width="2"/>
+<text x="530.0" y="273.4" text-anchor="middle" font-size="9" fill="#1d1a16">U-02</text>
+<text x="530.0" y="283.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">Tour du Guet</text>
+<polygon points="235.6,344.4 206.1,361.4 176.7,344.4 176.7,310.4 206.1,293.4 235.6,310.4" fill="#3b302a" stroke="#1d1a16" stroke-width="2"/>
+<text x="206.1" y="324.4" text-anchor="middle" font-size="9" fill="#f3ead6">P-03</text>
+<text x="206.1" y="334.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Moulin brûlé</text>
+<polygon points="294.4,344.4 265.0,361.4 235.6,344.4 235.6,310.4 265.0,293.4 294.4,310.4" fill="#8d9a5a" stroke="#1d1a16" stroke-width="2"/>
+<text x="265.0" y="331.4" text-anchor="middle" font-size="9" fill="#1d1a16">M-02</text>
+<polygon points="353.3,344.4 323.9,361.4 294.4,344.4 294.4,310.4 323.9,293.4 353.3,310.4" fill="#dfe3e8" stroke="#1d1a16" stroke-width="2"/>
+<text x="323.9" y="331.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-N18</text>
+<polygon points="412.2,344.4 382.8,361.4 353.3,344.4 353.3,310.4 382.8,293.4 412.2,310.4" fill="#b9d3e0" stroke="#1d1a16" stroke-width="2"/>
+<text x="382.8" y="331.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-G19</text>
+<polygon points="471.1,344.4 441.7,361.4 412.2,344.4 412.2,310.4 441.7,293.4 471.1,310.4" fill="#b9d3e0" stroke="#1d1a16" stroke-width="2"/>
+<text x="441.7" y="331.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-G20</text>
+<polygon points="530.0,344.4 500.6,361.4 471.1,344.4 471.1,310.4 500.6,293.4 530.0,310.4" fill="#5c6b3d" stroke="#1d1a16" stroke-width="2"/>
+<text x="500.6" y="331.4" text-anchor="middle" font-size="9" fill="#f3ead6">P-F21</text>
+<polygon points="588.9,344.4 559.5,361.4 530.0,344.4 530.0,310.4 559.5,293.4 588.9,310.4" fill="#5c6b3d" stroke="#1d1a16" stroke-width="2"/>
+<text x="559.5" y="331.4" text-anchor="middle" font-size="9" fill="#f3ead6">P-F22</text>
+<polygon points="206.1,395.4 176.7,412.4 147.2,395.4 147.2,361.4 176.7,344.4 206.1,361.4" fill="#9b9488" stroke="#1d1a16" stroke-width="2"/>
+<text x="176.7" y="375.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-U23</text>
+<text x="176.7" y="385.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">Cimetière</text>
+<polygon points="265.0,395.4 235.6,412.4 206.1,395.4 206.1,361.4 235.6,344.4 265.0,361.4" fill="#9b9488" stroke="#1d1a16" stroke-width="2"/>
+<text x="235.6" y="375.4" text-anchor="middle" font-size="9" fill="#1d1a16">U-03</text>
+<text x="235.6" y="385.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">Chapelle de</text>
+<text x="235.6" y="394.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">la Brume</text>
+<polygon points="323.9,395.4 294.4,412.4 265.0,395.4 265.0,361.4 294.4,344.4 323.9,361.4" fill="#6d6a67" stroke="#1d1a16" stroke-width="2"/>
+<text x="294.4" y="375.4" text-anchor="middle" font-size="9" fill="#f3ead6">R-01</text>
+<text x="294.4" y="385.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">Cache du</text>
+<text x="294.4" y="394.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#f3ead6">contrebandier</text>
+<polygon points="382.8,395.4 353.3,412.4 323.9,395.4 323.9,361.4 353.3,344.4 382.8,361.4" fill="#b9d3e0" stroke="#1d1a16" stroke-width="2"/>
+<text x="353.3" y="382.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-G24</text>
+<polygon points="441.7,395.4 412.2,412.4 382.8,395.4 382.8,361.4 412.2,344.4 441.7,361.4" fill="#b9d3e0" stroke="#1d1a16" stroke-width="2"/>
+<text x="412.2" y="375.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-G25</text>
+<text x="412.2" y="385.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">Le grand</text>
+<text x="412.2" y="394.4" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d1a16">bras</text>
+<polygon points="500.6,395.4 471.1,412.4 441.7,395.4 441.7,361.4 471.1,344.4 500.6,361.4" fill="#5c6b3d" stroke="#1d1a16" stroke-width="2"/>
+<text x="471.1" y="382.4" text-anchor="middle" font-size="9" fill="#f3ead6">P-F26</text>
+<polygon points="294.4,446.4 265.0,463.4 235.6,446.4 235.6,412.4 265.0,395.4 294.4,412.4" fill="#dfe3e8" stroke="#1d1a16" stroke-width="2"/>
+<text x="265.0" y="433.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-N27</text>
+<polygon points="353.3,446.4 323.9,463.4 294.4,446.4 294.4,412.4 323.9,395.4 353.3,412.4" fill="#dfe3e8" stroke="#1d1a16" stroke-width="2"/>
+<text x="323.9" y="433.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-N28</text>
+<polygon points="412.2,446.4 382.8,463.4 353.3,446.4 353.3,412.4 382.8,395.4 412.2,412.4" fill="#b9d3e0" stroke="#1d1a16" stroke-width="2"/>
+<text x="382.8" y="433.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-G29</text>
+<polygon points="471.1,446.4 441.7,463.4 412.2,446.4 412.2,412.4 441.7,395.4 471.1,412.4" fill="#b9d3e0" stroke="#1d1a16" stroke-width="2"/>
+<text x="441.7" y="433.4" text-anchor="middle" font-size="9" fill="#1d1a16">P-G30</text>
+</svg>

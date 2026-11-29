@@ -495,6 +495,88 @@
        "n": 1
       }
      ]
+    },
+    {
+     "id": "sacristie",
+     "icon": "eye",
+     "label": "Fouiller la sacristie",
+     "desc": "Où est passé le prêtre ?",
+     "once": true,
+     "effects": [
+      {
+       "type": "narrate",
+       "title": "La sacristie",
+       "image": "assets/bg/painting3.jpg",
+       "text": "La porte n'est pas fermée. Le lit du prêtre est fait, sa soutane de fête pliée dessus. Sur le lutrin, la place du <b>registre de la paroisse</b> est vide : on voit encore le rectangle plus clair que le gros livre a laissé dans la poussière. Le <b>père Aubrin</b> est parti en hâte, et il a emporté ses comptes avec lui."
+      },
+      {
+       "type": "set",
+       "flag": "sacristieVue",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": "autel",
+     "icon": "rune",
+     "label": "Examiner l'autel",
+     "desc": "Intelligence : cette pierre est plus vieille que la chapelle.",
+     "once": true,
+     "effects": [
+      {
+       "type": "if",
+       "cond": {
+        "type": "heroIs",
+        "hero": "ysolde"
+       },
+       "then": [
+        {
+         "type": "narrate",
+         "title": "L'autel",
+         "image": "assets/bg/painting3.jpg",
+         "text": "Ysolde gratte la chaux du bout de l'ongle. Dessous, une gravure bien plus ancienne que la chapelle : une femme dont les cheveux coulent comme de l'eau, et un fleuve à ses pieds. Quelqu'un a martelé son visage, il y a longtemps. En bas, trois mots usés : <b>DAME · GRISE · LENTE</b>."
+        },
+        {
+         "type": "remember",
+         "key": "prologue.autelVu",
+         "value": "true"
+        },
+        {
+         "type": "boost",
+         "n": 1,
+         "who": "active"
+        }
+       ],
+       "else": [
+        {
+         "type": "test",
+         "stat": "intelligence",
+         "diff": "normal",
+         "mod": 0,
+         "label": "Lire l'autel",
+         "success": [
+          {
+           "type": "narrate",
+           "title": "L'autel",
+           "image": "assets/bg/painting3.jpg",
+           "text": "Sous la chaux, une gravure plus vieille que la chapelle : une femme dont les cheveux coulent comme de l'eau, un fleuve à ses pieds, le visage martelé. Trois mots usés : <b>DAME · GRISE · LENTE</b>."
+          },
+          {
+           "type": "remember",
+           "key": "prologue.autelVu",
+           "value": "true"
+          }
+         ],
+         "fail": [
+          {
+           "type": "toast",
+           "text": "De la chaux, des fissures, de vieux dessins. Vous n'y comprenez rien."
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -799,6 +881,16 @@
    "place": "verger",
    "idle": "sit",
    "role": "Fillette du hameau"
+  },
+  {
+   "id": "hersende",
+   "name": "Hersende",
+   "kind": "npc",
+   "color": "#8a8f99",
+   "base": "#d4a84a",
+   "team": "npc",
+   "place": "hameau",
+   "role": "Grand-mère de Lise"
   },
   {
    "id": "rat1",
@@ -1366,7 +1458,12 @@
   {
    "title": "Prologue — Le Pont de Brume",
    "image": "assets/bg/painting1.jpg",
-   "text": "Il y a trois nuits, le fanal de la Tour du Guet s'est éteint. Le capitaine de la Garde est monté le rallumer ; on ne l'a jamais revu. Depuis, la brume du fleuve gagne un champ à chaque coup de cloche, et l'on murmure que les morts marchent dans les marais.<br><br>Vous arrivez à <b>Vieille-Ronce</b>, le dernier hameau avant le pont. Si personne ne rend sa lumière au fanal avant le dernier glas, la brume engloutira tout."
+   "text": "Il y a trois nuits, le fanal de la Tour du Guet s'est éteint. Le capitaine de la Garde est monté le rallumer ; on ne l'a jamais revu. Depuis, la brume du fleuve gagne un champ à chaque coup de cloche, et l'on murmure que les morts marchent dans les marais.<br><br>À Merlange, le <b>baron Guérin</b> a fait chercher des épées à louer. Pas ses soldats : des étrangers, qui ne connaissent personne ici. Son sergent, Hamelin, vous a lu le contrat à la taverne du Brochet : <i>rallumer le fanal, ramener des nouvelles du capitaine Odon, puis garder le fanal jusqu'au printemps. Vingt livres à la signature, vingt au printemps. Et pas un mot de cette affaire à quiconque.</i><br><br>Vous avez signé. Chacun avait ses raisons, et personne n'a demandé celles des autres."
+  },
+  {
+   "title": "Vieille-Ronce",
+   "image": "assets/bg/painting1.jpg",
+   "text": "Vous arrivez à <b>Vieille-Ronce</b>, le dernier hameau avant le pont. La cloche sonne sans que personne ne la sonne. Si personne ne rend sa lumière au fanal avant le dernier glas, la brume engloutira tout."
   },
   {
    "title": "Comment jouer",
@@ -1374,7 +1471,7 @@
    "text": "L'application est votre maître du jeu : elle vous dit quoi poser sur la table, fait parler les personnages et joue les monstres. Vous déplacez vos figurines et lancez vos dés. À son tour, chaque héros peut se déplacer, faire une action et attaquer. Seules les tuiles voisines sont visibles, et leur contenu n'apparaît qu'en y entrant."
   },
   {
-   "title": "Vieille-Ronce",
+   "title": "Prendre des notes",
    "image": "assets/bg/painting2.jpg",
    "text": "Berthe, l'aubergiste, sait tout ce qui se passe dans son village : elle sera de bon conseil. Mais personne ne tiendra le compte de vos découvertes à votre place.<br><br><b>Vous devriez en prendre note.</b> Un nom, un objet, une promesse : ce qui semble un détail aujourd'hui pourrait vous sauver demain."
   }
@@ -1382,7 +1479,7 @@
  "victoryText": {
   "title": "Le fanal brûle",
   "image": "assets/bg/painting4.jpg",
-  "text": "La flamme jaillit, et la brume recule jusqu'au fleuve en sifflant. Le Gardien du pont lève sa lanterne en signe de salut. Le prologue est terminé — retenez ce que vous avez appris ici, la suite de la campagne s'en souviendra."
+  "text": "La flamme jaillit, et la brume recule jusqu'au fleuve en sifflant. Le Gardien du pont lève sa lanterne éteinte en signe de salut. Le contrat du baron est rempli ; reste à garder le fanal jusqu'au printemps.<br><br>Cette nuit-là, pour la première fois depuis trois nuits, personne à Vieille-Ronce n'entend la cloche. Sauf la petite Lise, qui se retourne dans son lit et dit, sans se réveiller : <i>« Oui. J'arrive. »</i><br><br><small>Le prologue est terminé. Retenez ce que vous avez appris ici : la suite de la campagne s'en souviendra.</small>"
  },
  "defeatText": {
   "title": "La brume",
@@ -1461,6 +1558,11 @@
       {
        "t": "Qui d'autre pourrait nous aider ?",
        "next": "aide"
+      },
+      {
+       "t": "Le baron de Merlange nous envoie.",
+       "next": "baron",
+       "once": true
       },
       {
        "t": "Qu'est-ce qui vous fait si peur, Berthe ?",
@@ -1697,7 +1799,7 @@
     },
     "aide": {
      "s": "berthe",
-     "t": "Pour allumer quoi que ce soit, voyez <b>Mathilde</b>, à la forge juste à l'<b>ouest</b> : bourrue, mais il ne sort pas une étincelle de ce hameau qui ne vienne de chez elle. Pour la Tour… <b>Gaspard</b>, le chasseur, campe au <b>nord-est</b>, à l'orée du bois. Il en sait plus long sur cette tour qu'il ne veut bien le dire. Et la petite Lise pleure au verger depuis ce matin… elle dit qu'elle a vu une dame dans la brume.",
+     "t": "Pour allumer quoi que ce soit, voyez <b>Mathilde</b>, à la forge juste à l'<b>ouest</b> : bourrue, mais il ne sort pas une étincelle de ce hameau qui ne vienne de chez elle. Pour la Tour… <b>Gaspard</b>, le chasseur, campe au <b>nord-est</b>, à l'orée du bois. Il en sait plus long sur cette tour qu'il ne veut bien le dire. Et la petite Lise, la petite-fille d'Hersende, pleure au verger depuis ce matin… elle dit qu'elle a vu une dame dans la brume.",
      "next": null,
      "effects": [
       {
@@ -2031,6 +2133,11 @@
        "text": "Retournez voir <b>Gaspard</b> avec la réponse de Berthe."
       }
      ]
+    },
+    "baron": {
+     "s": "berthe",
+     "t": "Le baron ? Il y a mis le temps. Trois nuits. …Oh, il a toujours payé la Garde, ça oui. Il paie, et il reste chez lui. Bon. Puisque vous êtes là, autant que vous serviez à quelque chose.",
+     "next": "menu"
     }
    }
   },
@@ -2055,7 +2162,7 @@
         "type": "heroIs",
         "hero": "brann"
        },
-       "t": "Tiens. Enfin un gaillard avec des bras. Toi, je t'écoute."
+       "t": "Tiens. Enfin un gaillard avec des bras. …Et tu parles comme ceux de Pierrefeu, toi. Ma grand-mère en venait. Je t'écoute."
       },
       {
        "cond": {
@@ -2724,7 +2831,7 @@
     },
     "merci": {
      "s": "lise",
-     "t": "Tenez, c'est mon porte-bonheur : un <b>caillou noir</b> qui fait des étincelles quand on le cogne. Grand-mère dit qu'il chasse la brume !",
+     "t": "Tenez, c'est mon porte-bonheur : un <b>caillou noir</b> qui fait des étincelles quand on le cogne. Grand-mère Hersende dit qu'il chasse la brume !",
      "next": null,
      "effects": [
       {
@@ -2864,6 +2971,11 @@
       {
        "t": "Vous étiez de la Garde du Guet, non ?",
        "next": "garde",
+       "once": true
+      },
+      {
+       "t": "C'est le baron de Merlange qui nous paie.",
+       "next": "baron",
        "once": true
       },
       {
@@ -3394,6 +3506,11 @@
        "n": -1
       }
      ]
+    },
+    "baron": {
+     "s": "gaspard",
+     "t": "Évidemment. Il paie toujours quelqu'un pour monter là-haut. Il ne monte jamais lui-même. …Faites attention à ce qu'il vous demandera ensuite. Le baron ne paie jamais pour une seule chose.",
+     "next": "menu"
     }
    }
   },
@@ -3456,7 +3573,7 @@
    "nodes": {
     "a": {
      "s": "gardien",
-     "t": "Halte. Le pont se souvient de chaque pas. Nul ne traverse sans connaître celle qui l'a bâti.",
+     "t": "Halte. Le pont se souvient de chaque pas, et la Lente aussi. Nul ne traverse sans connaître celle qui l'a bâti.",
      "next": "q",
      "variants": [
       {
@@ -3898,6 +4015,79 @@
      ]
     }
    }
+  },
+  "hersende": {
+   "scene": "Sur le seuil de la dernière maison, une vieille femme sèche, les cheveux blancs tirés en arrière, vous regarde arriver sans bouger.",
+   "start": "a",
+   "nodes": {
+    "a": {
+     "s": "hersende",
+     "t": "Vous êtes ceux du baron. Ça se voit à vos bottes : elles sont neuves.",
+     "next": "menu",
+     "variants": [
+      {
+       "cond": {
+        "type": "flag",
+        "flag": "hersendeVue"
+       },
+       "t": "Encore vous."
+      }
+     ],
+     "effects": [
+      {
+       "type": "set",
+       "flag": "hersendeVue",
+       "value": true
+      }
+     ]
+    },
+    "menu": {
+     "s": "hersende",
+     "t": "Quoi ?",
+     "next": null,
+     "choices": [
+      {
+       "t": "Qui êtes-vous ?",
+       "next": "qui",
+       "once": true
+      },
+      {
+       "t": "Vous n'aimez pas le baron ?",
+       "next": "baron",
+       "once": true
+      },
+      {
+       "t": "Que savez-vous du fanal ?",
+       "next": "fanal",
+       "once": true
+      },
+      {
+       "t": "Bonne journée.",
+       "next": "fin"
+      }
+     ]
+    },
+    "qui": {
+     "s": "hersende",
+     "t": "La grand-mère de Lise. Hersende. Ça vous suffit. Si vous la croisez au verger, ramenez-la avant la nuit.",
+     "next": "menu"
+    },
+    "baron": {
+     "s": "hersende",
+     "t": "Je ne l'aime ni ne le déteste. Je sais compter, c'est tout. Lui aussi.",
+     "next": "menu"
+    },
+    "fanal": {
+     "s": "hersende",
+     "t": "Qu'il faut l'allumer. Tout le monde sait ça. …Allumez-le, allez. On verra bien ce que ça coûte.",
+     "next": "menu"
+    },
+    "fin": {
+     "s": "hersende",
+     "t": "Laissez la petite tranquille.",
+     "next": null
+    }
+   }
   }
  },
  "talk": {
@@ -3954,6 +4144,11 @@
    },
    {
     "dialogue": "gardien"
+   }
+  ],
+  "hersende": [
+   {
+    "dialogue": "hersende"
    }
   ]
  },

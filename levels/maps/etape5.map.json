@@ -1,0 +1,384 @@
+{
+ "id": "etape5",
+ "title": "Étape V — Le troisième hiver",
+ "season": "grandgel",
+ "hexMap": [
+  "   oo o",
+  "  ooo oo",
+  "   ooooo",
+  "  oooooo",
+  " oooooooo",
+  "  ooooooo",
+  "  oooooo",
+  "   oooo"
+ ],
+ "tiles": {
+  "3,0": {
+   "terrain": "snow",
+   "code": "P-N01"
+  },
+  "4,0": {
+   "terrain": "ice",
+   "code": "P-G02",
+   "label": "La Lente gelée (amont)"
+  },
+  "6,0": {
+   "terrain": "forest",
+   "code": "P-F03"
+  },
+  "2,1": {
+   "terrain": "snow",
+   "code": "P-N04"
+  },
+  "3,1": {
+   "terrain": "snow",
+   "code": "P-N05"
+  },
+  "4,1": {
+   "terrain": "ice",
+   "code": "P-G06"
+  },
+  "6,1": {
+   "terrain": "forest",
+   "code": "P-F07"
+  },
+  "7,1": {
+   "terrain": "forest",
+   "code": "P-F08"
+  },
+  "3,2": {
+   "terrain": "forest",
+   "code": "F-01",
+   "label": "Tanière des loups"
+  },
+  "4,2": {
+   "terrain": "snow",
+   "code": "P-N09"
+  },
+  "5,2": {
+   "terrain": "ice",
+   "code": "P-G10"
+  },
+  "6,2": {
+   "terrain": "forest",
+   "code": "P-F11"
+  },
+  "7,2": {
+   "terrain": "forest",
+   "code": "P-F12"
+  },
+  "2,3": {
+   "terrain": "forest",
+   "code": "F-02",
+   "label": "Verger de la Combe"
+  },
+  "3,3": {
+   "terrain": "forest",
+   "code": "F-03",
+   "label": "Camp du chasseur"
+  },
+  "4,3": {
+   "terrain": "snow",
+   "code": "P-N13"
+  },
+  "5,3": {
+   "terrain": "ice",
+   "code": "P-G14"
+  },
+  "6,3": {
+   "terrain": "forest",
+   "code": "P-F15"
+  },
+  "7,3": {
+   "terrain": "ruins",
+   "code": "P-U16",
+   "label": "Rive est"
+  },
+  "1,4": {
+   "terrain": "village",
+   "code": "P-V17",
+   "label": "Maison d'Hersende"
+  },
+  "2,4": {
+   "terrain": "village",
+   "code": "V-01",
+   "label": "Forge de Mathilde"
+  },
+  "3,4": {
+   "terrain": "village",
+   "code": "V-02",
+   "label": "Hameau de Vieille-Ronce"
+  },
+  "4,4": {
+   "terrain": "plains",
+   "code": "P-01"
+  },
+  "5,4": {
+   "terrain": "swamp",
+   "code": "M-01",
+   "label": "Gué des Noyés"
+  },
+  "6,4": {
+   "terrain": "village",
+   "code": "P-02",
+   "label": "Pont de Brume"
+  },
+  "7,4": {
+   "terrain": "ruins",
+   "code": "U-01",
+   "label": "Ruines du Péage"
+  },
+  "8,4": {
+   "terrain": "ruins",
+   "code": "U-02",
+   "label": "Tour du Guet"
+  },
+  "2,5": {
+   "terrain": "burned",
+   "code": "P-03",
+   "label": "Moulin brûlé"
+  },
+  "3,5": {
+   "terrain": "plains",
+   "code": "M-02"
+  },
+  "4,5": {
+   "terrain": "snow",
+   "code": "P-N18"
+  },
+  "5,5": {
+   "terrain": "ice",
+   "code": "P-G19"
+  },
+  "6,5": {
+   "terrain": "ice",
+   "code": "P-G20"
+  },
+  "7,5": {
+   "terrain": "forest",
+   "code": "P-F21"
+  },
+  "8,5": {
+   "terrain": "forest",
+   "code": "P-F22"
+  },
+  "2,6": {
+   "terrain": "ruins",
+   "code": "P-U23",
+   "label": "Cimetière"
+  },
+  "3,6": {
+   "terrain": "ruins",
+   "code": "U-03",
+   "label": "Chapelle de la Brume"
+  },
+  "4,6": {
+   "terrain": "rock",
+   "code": "R-01",
+   "label": "Cache du contrebandier"
+  },
+  "5,6": {
+   "terrain": "ice",
+   "code": "P-G24"
+  },
+  "6,6": {
+   "terrain": "ice",
+   "code": "P-G25",
+   "label": "Le grand bras"
+  },
+  "7,6": {
+   "terrain": "forest",
+   "code": "P-F26"
+  },
+  "3,7": {
+   "terrain": "snow",
+   "code": "P-N27"
+  },
+  "4,7": {
+   "terrain": "snow",
+   "code": "P-N28"
+  },
+  "5,7": {
+   "terrain": "ice",
+   "code": "P-G29"
+  },
+  "6,7": {
+   "terrain": "ice",
+   "code": "P-G30"
+  }
+ },
+ "places": {
+  "lenteNord": {
+   "cell": [
+    4,
+    0
+   ],
+   "name": "La Lente gelée (amont)",
+   "terrain": "ice",
+   "code": "P-G02",
+   "role": "Glace épaisse ; noyés."
+  },
+  "taniere": {
+   "cell": [
+    3,
+    2
+   ],
+   "name": "Tanière des loups",
+   "terrain": "forest",
+   "code": "F-01",
+   "role": "Vide (prologue)."
+  },
+  "verger": {
+   "cell": [
+    2,
+    3
+   ],
+   "name": "Verger de la Combe",
+   "terrain": "forest",
+   "code": "F-02",
+   "role": "Le pommier : tombe d'Aldegonde (prologue)."
+  },
+  "camp": {
+   "cell": [
+    3,
+    3
+   ],
+   "name": "Camp du chasseur",
+   "terrain": "forest",
+   "code": "F-03",
+   "role": "Cabane d'Aubrin à l'Étape V (prologue)."
+  },
+  "riveEst": {
+   "cell": [
+    7,
+    3
+   ],
+   "name": "Rive est",
+   "terrain": "ruins",
+   "code": "P-U16",
+   "role": "Bois de l'autre rive."
+  },
+  "maisonHersende": {
+   "cell": [
+    1,
+    4
+   ],
+   "name": "Maison d'Hersende",
+   "terrain": "village",
+   "code": "P-V17",
+   "role": "Départ de Lise et d'Hersende (Étape V)."
+  },
+  "forge": {
+   "cell": [
+    2,
+    4
+   ],
+   "name": "Forge de Mathilde",
+   "terrain": "village",
+   "code": "V-01",
+   "role": "Lanterne du Gardien (prologue)."
+  },
+  "hameau": {
+   "cell": [
+    3,
+    4
+   ],
+   "name": "Hameau de Vieille-Ronce",
+   "terrain": "village",
+   "code": "V-02",
+   "role": "Auberge de Berthe (prologue)."
+  },
+  "gue": {
+   "cell": [
+    5,
+    4
+   ],
+   "name": "Gué des Noyés",
+   "terrain": "swamp",
+   "code": "M-01",
+   "role": "Gelé (prologue)."
+  },
+  "pont": {
+   "cell": [
+    6,
+    4
+   ],
+   "name": "Pont de Brume",
+   "terrain": "village",
+   "code": "P-02",
+   "role": "Le Gardien, Aldegonde, la Dame Grise (prologue)."
+  },
+  "ruines": {
+   "cell": [
+    7,
+    4
+   ],
+   "name": "Ruines du Péage",
+   "terrain": "ruins",
+   "code": "U-01",
+   "role": "Prologue."
+  },
+  "tour": {
+   "cell": [
+    8,
+    4
+   ],
+   "name": "Tour du Guet",
+   "terrain": "ruins",
+   "code": "U-02",
+   "role": "Le fanal ; la Garde de Gaspard (prologue)."
+  },
+  "moulin": {
+   "cell": [
+    2,
+    5
+   ],
+   "name": "Moulin brûlé",
+   "terrain": "burned",
+   "code": "P-03",
+   "role": "Prologue : moulin ; brûlé à l'Étape V."
+  },
+  "cimetiere": {
+   "cell": [
+    2,
+    6
+   ],
+   "name": "Cimetière",
+   "terrain": "ruins",
+   "code": "P-U23",
+   "role": "Tombe d'Odon."
+  },
+  "chapelle": {
+   "cell": [
+    3,
+    6
+   ],
+   "name": "Chapelle de la Brume",
+   "terrain": "ruins",
+   "code": "U-03",
+   "role": "Prologue ; cloche neuve à l'épilogue."
+  },
+  "cache": {
+   "cell": [
+    4,
+    6
+   ],
+   "name": "Cache du contrebandier",
+   "terrain": "rock",
+   "code": "R-01",
+   "role": "Prologue."
+  },
+  "grandBras": {
+   "cell": [
+    6,
+    6
+   ],
+   "name": "Le grand bras",
+   "terrain": "ice",
+   "code": "P-G25",
+   "role": "Les dîmes debout sur la glace."
+  }
+ },
+ "count": 44,
+ "disconnected": []
+}

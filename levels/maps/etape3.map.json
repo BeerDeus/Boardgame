@@ -1,0 +1,423 @@
+{
+ "id": "etape3",
+ "title": "Étape III — La Source",
+ "season": "ete",
+ "hexMap": [
+  "  ooo",
+  " ooooo",
+  " ooooo",
+  "  ooooo",
+  " oooooo",
+  "ooooooo",
+  "ooooooo",
+  " oooooo",
+  " oooooo",
+  " ooooo",
+  "  oooo",
+  "   oo"
+ ],
+ "tiles": {
+  "2,0": {
+   "terrain": "snow",
+   "code": "B-N01"
+  },
+  "3,0": {
+   "terrain": "water",
+   "code": "B-E02",
+   "label": "La Source"
+  },
+  "4,0": {
+   "terrain": "snow",
+   "code": "B-N03"
+  },
+  "1,1": {
+   "terrain": "snow",
+   "code": "B-N04",
+   "label": "Grottes de glace"
+  },
+  "2,1": {
+   "terrain": "snow",
+   "code": "B-N05"
+  },
+  "3,1": {
+   "terrain": "ice",
+   "code": "B-G06"
+  },
+  "4,1": {
+   "terrain": "snow",
+   "code": "B-N07",
+   "label": "Le cirque noir"
+  },
+  "5,1": {
+   "terrain": "snow",
+   "code": "B-N08"
+  },
+  "1,2": {
+   "terrain": "snow",
+   "code": "B-N09"
+  },
+  "2,2": {
+   "terrain": "ice",
+   "code": "B-G10"
+  },
+  "3,2": {
+   "terrain": "ice",
+   "code": "B-G11",
+   "label": "Le glacier"
+  },
+  "4,2": {
+   "terrain": "snow",
+   "code": "B-N12"
+  },
+  "5,2": {
+   "terrain": "rock",
+   "code": "B-R13"
+  },
+  "2,3": {
+   "terrain": "snow",
+   "code": "B-N14"
+  },
+  "3,3": {
+   "terrain": "snow",
+   "code": "B-N15"
+  },
+  "4,3": {
+   "terrain": "rock",
+   "code": "B-R16"
+  },
+  "5,3": {
+   "terrain": "rock",
+   "code": "B-R17"
+  },
+  "6,3": {
+   "terrain": "rock",
+   "code": "B-R18",
+   "label": "Haut des gorges"
+  },
+  "1,4": {
+   "terrain": "forest",
+   "code": "B-F19"
+  },
+  "2,4": {
+   "terrain": "snow",
+   "code": "B-N20",
+   "label": "Col des Dents Grises"
+  },
+  "3,4": {
+   "terrain": "rock",
+   "code": "B-R21"
+  },
+  "4,4": {
+   "terrain": "rock",
+   "code": "B-R22"
+  },
+  "5,4": {
+   "terrain": "rock",
+   "code": "B-R23",
+   "label": "Les gorges"
+  },
+  "6,4": {
+   "terrain": "rock",
+   "code": "B-R24"
+  },
+  "0,5": {
+   "terrain": "forest",
+   "code": "B-F25"
+  },
+  "1,5": {
+   "terrain": "forest",
+   "code": "B-F26"
+  },
+  "2,5": {
+   "terrain": "snow",
+   "code": "B-N27",
+   "label": "Refuge des bergers"
+  },
+  "3,5": {
+   "terrain": "plains",
+   "code": "B-P28"
+  },
+  "4,5": {
+   "terrain": "rock",
+   "code": "B-R29"
+  },
+  "5,5": {
+   "terrain": "rock",
+   "code": "B-R30"
+  },
+  "6,5": {
+   "terrain": "rock",
+   "code": "B-R31"
+  },
+  "0,6": {
+   "terrain": "forest",
+   "code": "B-F32"
+  },
+  "1,6": {
+   "terrain": "forest",
+   "code": "B-F33"
+  },
+  "2,6": {
+   "terrain": "forest",
+   "code": "B-F34"
+  },
+  "3,6": {
+   "terrain": "plains",
+   "code": "B-P35",
+   "label": "Lit asséché de la Lente"
+  },
+  "4,6": {
+   "terrain": "rock",
+   "code": "B-R36"
+  },
+  "5,6": {
+   "terrain": "ruins",
+   "code": "B-U37",
+   "label": "Cabane de la Rousse"
+  },
+  "6,6": {
+   "terrain": "rock",
+   "code": "B-R38"
+  },
+  "1,7": {
+   "terrain": "forest",
+   "code": "B-F39"
+  },
+  "2,7": {
+   "terrain": "forest",
+   "code": "B-F40"
+  },
+  "3,7": {
+   "terrain": "plains",
+   "code": "B-P41"
+  },
+  "4,7": {
+   "terrain": "rock",
+   "code": "B-R42"
+  },
+  "5,7": {
+   "terrain": "rock",
+   "code": "B-R43",
+   "label": "La carrière"
+  },
+  "6,7": {
+   "terrain": "rock",
+   "code": "B-R44"
+  },
+  "1,8": {
+   "terrain": "forest",
+   "code": "B-F45"
+  },
+  "2,8": {
+   "terrain": "forest",
+   "code": "B-F46"
+  },
+  "3,8": {
+   "terrain": "plains",
+   "code": "B-P47"
+  },
+  "4,8": {
+   "terrain": "village",
+   "code": "B-V48",
+   "label": "Pierrefeu"
+  },
+  "5,8": {
+   "terrain": "rock",
+   "code": "B-R49"
+  },
+  "6,8": {
+   "terrain": "rock",
+   "code": "B-R50"
+  },
+  "1,9": {
+   "terrain": "forest",
+   "code": "B-F51"
+  },
+  "2,9": {
+   "terrain": "forest",
+   "code": "B-F52"
+  },
+  "3,9": {
+   "terrain": "plains",
+   "code": "B-P53"
+  },
+  "4,9": {
+   "terrain": "plains",
+   "code": "B-P54"
+  },
+  "5,9": {
+   "terrain": "rock",
+   "code": "B-R55"
+  },
+  "2,10": {
+   "terrain": "forest",
+   "code": "B-F56",
+   "label": "Forêt de pins"
+  },
+  "3,10": {
+   "terrain": "forest",
+   "code": "B-F57"
+  },
+  "4,10": {
+   "terrain": "plains",
+   "code": "B-P58"
+  },
+  "5,10": {
+   "terrain": "plains",
+   "code": "B-P59"
+  },
+  "3,11": {
+   "terrain": "forest",
+   "code": "B-F60"
+  },
+  "4,11": {
+   "terrain": "plains",
+   "code": "B-P61",
+   "label": "Route du Haut-Pays"
+  }
+ },
+ "places": {
+  "source": {
+   "cell": [
+    3,
+    0
+   ],
+   "name": "La Source",
+   "terrain": "water",
+   "code": "B-E02",
+   "role": "Bassin noir, pierre du marché, lavandières."
+  },
+  "grottes": {
+   "cell": [
+    1,
+    1
+   ],
+   "name": "Grottes de glace",
+   "terrain": "snow",
+   "code": "B-N04",
+   "role": "Abri ; d'autres sont montés avant vous."
+  },
+  "cirque": {
+   "cell": [
+    4,
+    1
+   ],
+   "name": "Le cirque noir",
+   "terrain": "snow",
+   "code": "B-N07",
+   "role": "Hutte de Mabile."
+  },
+  "glacier": {
+   "cell": [
+    3,
+    2
+   ],
+   "name": "Le glacier",
+   "terrain": "ice",
+   "code": "B-G11",
+   "role": "Crevasses, morts pris dans la glace."
+  },
+  "hautGorges": {
+   "cell": [
+    6,
+    3
+   ],
+   "name": "Haut des gorges",
+   "terrain": "rock",
+   "code": "B-R18",
+   "role": "Sortie des gorges."
+  },
+  "col": {
+   "cell": [
+    2,
+    4
+   ],
+   "name": "Col des Dents Grises",
+   "terrain": "snow",
+   "code": "B-N20",
+   "role": "Neige, loups, froid."
+  },
+  "gorges": {
+   "cell": [
+    5,
+    4
+   ],
+   "name": "Les gorges",
+   "terrain": "rock",
+   "code": "B-R23",
+   "role": "Passerelles, éboulements ; raccourci."
+  },
+  "refuge": {
+   "cell": [
+    2,
+    5
+   ],
+   "name": "Refuge des bergers",
+   "terrain": "snow",
+   "code": "B-N27",
+   "role": "Repos ; chemin du col."
+  },
+  "litSec": {
+   "cell": [
+    3,
+    6
+   ],
+   "name": "Lit asséché de la Lente",
+   "terrain": "plains",
+   "code": "B-P35",
+   "role": "Le fleuve n'est plus qu'un filet d'eau."
+  },
+  "cabaneRousse": {
+   "cell": [
+    5,
+    6
+   ],
+   "name": "Cabane de la Rousse",
+   "terrain": "ruins",
+   "code": "B-U37",
+   "role": "Ruine d'Aldegonde ; carnet sous l'âtre."
+  },
+  "carriere": {
+   "cell": [
+    5,
+    7
+   ],
+   "name": "La carrière",
+   "terrain": "rock",
+   "code": "B-R43",
+   "role": "Silex noirs, treuils, éboulements."
+  },
+  "pierrefeu": {
+   "cell": [
+    4,
+    8
+   ],
+   "name": "Pierrefeu",
+   "terrain": "village",
+   "code": "B-V48",
+   "role": "Village des carriers ; Douce (mère de Brann)."
+  },
+  "pins": {
+   "cell": [
+    2,
+    10
+   ],
+   "name": "Forêt de pins",
+   "terrain": "forest",
+   "code": "B-F56",
+   "role": "Chaleur, résine, serpents."
+  },
+  "routeHaut": {
+   "cell": [
+    4,
+    11
+   ],
+   "name": "Route du Haut-Pays",
+   "terrain": "plains",
+   "code": "B-P61",
+   "role": "Départ de l'Étape III."
+  }
+ },
+ "count": 61,
+ "disconnected": []
+}

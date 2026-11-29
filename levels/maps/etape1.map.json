@@ -1,0 +1,380 @@
+{
+ "id": "etape1",
+ "title": "Étape I — Le premier hiver",
+ "season": "hiver",
+ "hexMap": [
+  "  ooooo",
+  " oooooo",
+  " oooooo",
+  "oooooooo",
+  " ooooooo",
+  " ooooooo",
+  "oooooooo",
+  " ooooooo"
+ ],
+ "tiles": {
+  "2,0": {
+   "terrain": "forest",
+   "code": "A-F01"
+  },
+  "3,0": {
+   "terrain": "forest",
+   "code": "A-F02"
+  },
+  "4,0": {
+   "terrain": "plains",
+   "code": "A-P03",
+   "label": "Berge sous Vieille-Ronce"
+  },
+  "5,0": {
+   "terrain": "village",
+   "code": "A-V04",
+   "label": "Les moulins à eau"
+  },
+  "6,0": {
+   "terrain": "ice",
+   "code": "A-E05"
+  },
+  "1,1": {
+   "terrain": "forest",
+   "code": "A-F06"
+  },
+  "2,1": {
+   "terrain": "forest",
+   "code": "A-F07",
+   "label": "Forêt de la Berge"
+  },
+  "3,1": {
+   "terrain": "forest",
+   "code": "A-F08"
+  },
+  "4,1": {
+   "terrain": "plains",
+   "code": "A-P09"
+  },
+  "5,1": {
+   "terrain": "plains",
+   "code": "A-P10"
+  },
+  "6,1": {
+   "terrain": "ice",
+   "code": "A-E11"
+  },
+  "1,2": {
+   "terrain": "forest",
+   "code": "A-F12",
+   "label": "Clairière aux loups"
+  },
+  "2,2": {
+   "terrain": "forest",
+   "code": "A-F13"
+  },
+  "3,2": {
+   "terrain": "rock",
+   "code": "A-R14",
+   "label": "Calvaire des Noyés"
+  },
+  "4,2": {
+   "terrain": "plains",
+   "code": "A-P15"
+  },
+  "5,2": {
+   "terrain": "swamp",
+   "code": "A-M16"
+  },
+  "6,2": {
+   "terrain": "ice",
+   "code": "A-E17"
+  },
+  "0,3": {
+   "terrain": "forest",
+   "code": "A-F18",
+   "label": "Cabane du rebouteux"
+  },
+  "1,3": {
+   "terrain": "forest",
+   "code": "A-F19"
+  },
+  "2,3": {
+   "terrain": "plains",
+   "code": "A-P20"
+  },
+  "3,3": {
+   "terrain": "plains",
+   "code": "A-P21"
+  },
+  "4,3": {
+   "terrain": "plains",
+   "code": "A-P22"
+  },
+  "5,3": {
+   "terrain": "swamp",
+   "code": "A-M23"
+  },
+  "6,3": {
+   "terrain": "ice",
+   "code": "A-E24"
+  },
+  "7,3": {
+   "terrain": "ice",
+   "code": "A-E25"
+  },
+  "1,4": {
+   "terrain": "forest",
+   "code": "A-F26"
+  },
+  "2,4": {
+   "terrain": "plains",
+   "code": "A-P27"
+  },
+  "3,4": {
+   "terrain": "village",
+   "code": "A-V28",
+   "label": "Grève-Basse"
+  },
+  "4,4": {
+   "terrain": "village",
+   "code": "A-V29",
+   "label": "Les pontons"
+  },
+  "5,4": {
+   "terrain": "swamp",
+   "code": "A-M30"
+  },
+  "6,4": {
+   "terrain": "ice",
+   "code": "A-E31"
+  },
+  "7,4": {
+   "terrain": "ice",
+   "code": "A-E32"
+  },
+  "1,5": {
+   "terrain": "swamp",
+   "code": "A-M33"
+  },
+  "2,5": {
+   "terrain": "swamp",
+   "code": "A-M34",
+   "label": "Marais des Joncs"
+  },
+  "3,5": {
+   "terrain": "plains",
+   "code": "A-P35"
+  },
+  "4,5": {
+   "terrain": "village",
+   "code": "A-V36",
+   "label": "Maison de Ragnier"
+  },
+  "5,5": {
+   "terrain": "swamp",
+   "code": "A-M37"
+  },
+  "6,5": {
+   "terrain": "water",
+   "code": "A-E38",
+   "label": "La Fosse aux Dames"
+  },
+  "7,5": {
+   "terrain": "ice",
+   "code": "A-E39"
+  },
+  "0,6": {
+   "terrain": "swamp",
+   "code": "A-M40",
+   "label": "La tourbière"
+  },
+  "1,6": {
+   "terrain": "swamp",
+   "code": "A-M41"
+  },
+  "2,6": {
+   "terrain": "swamp",
+   "code": "A-M42"
+  },
+  "3,6": {
+   "terrain": "swamp",
+   "code": "A-M43"
+  },
+  "4,6": {
+   "terrain": "plains",
+   "code": "A-P44"
+  },
+  "5,6": {
+   "terrain": "swamp",
+   "code": "A-M45"
+  },
+  "6,6": {
+   "terrain": "ice",
+   "code": "A-E46"
+  },
+  "7,6": {
+   "terrain": "ice",
+   "code": "A-E47"
+  },
+  "1,7": {
+   "terrain": "plains",
+   "code": "A-P48"
+  },
+  "2,7": {
+   "terrain": "plains",
+   "code": "A-P49"
+  },
+  "3,7": {
+   "terrain": "plains",
+   "code": "A-P50",
+   "label": "Route des réfugiés"
+  },
+  "4,7": {
+   "terrain": "plains",
+   "code": "A-P51"
+  },
+  "5,7": {
+   "terrain": "swamp",
+   "code": "A-M52"
+  },
+  "6,7": {
+   "terrain": "ice",
+   "code": "A-E53"
+  },
+  "7,7": {
+   "terrain": "ice",
+   "code": "A-E54"
+  }
+ },
+ "places": {
+  "berge": {
+   "cell": [
+    4,
+    0
+   ],
+   "name": "Berge sous Vieille-Ronce",
+   "terrain": "plains",
+   "code": "A-P03",
+   "role": "Départ de l'Étape I. Traces de pieds nus."
+  },
+  "moulins": {
+   "cell": [
+    5,
+    0
+   ],
+   "name": "Les moulins à eau",
+   "terrain": "village",
+   "code": "A-V04",
+   "role": "Roue prise par la glace ; le meunier témoin."
+  },
+  "foretBerge": {
+   "cell": [
+    2,
+    1
+   ],
+   "name": "Forêt de la Berge",
+   "terrain": "forest",
+   "code": "A-F07",
+   "role": "Raccourci, loups d'hiver."
+  },
+  "clairiere": {
+   "cell": [
+    1,
+    2
+   ],
+   "name": "Clairière aux loups",
+   "terrain": "forest",
+   "code": "A-F12",
+   "role": "Tanière des loups d'hiver."
+  },
+  "calvaire": {
+   "cell": [
+    3,
+    2
+   ],
+   "name": "Calvaire des Noyés",
+   "terrain": "rock",
+   "code": "A-R14",
+   "role": "Croix aux vêtements des repêchés ; bonnet brodé H."
+  },
+  "rebouteux": {
+   "cell": [
+    0,
+    3
+   ],
+   "name": "Cabane du rebouteux",
+   "terrain": "forest",
+   "code": "A-F18",
+   "role": "Soins, cataplasme contre le froid."
+  },
+  "greve": {
+   "cell": [
+    3,
+    4
+   ],
+   "name": "Grève-Basse",
+   "terrain": "village",
+   "code": "A-V28",
+   "role": "Village de passeurs sur pilotis."
+  },
+  "pontons": {
+   "cell": [
+    4,
+    4
+   ],
+   "name": "Les pontons",
+   "terrain": "village",
+   "code": "A-V29",
+   "role": "Barques ; départ par l'eau."
+  },
+  "joncs": {
+   "cell": [
+    2,
+    5
+   ],
+   "name": "Marais des Joncs",
+   "terrain": "swamp",
+   "code": "A-M34",
+   "role": "Noyés debout dans l'eau ; enlisement."
+  },
+  "ragnier": {
+   "cell": [
+    4,
+    5
+   ],
+   "name": "Maison de Ragnier",
+   "terrain": "village",
+   "code": "A-V36",
+   "role": "Le chef des passeurs (père de Sélène)."
+  },
+  "fosse": {
+   "cell": [
+    6,
+    5
+   ],
+   "name": "La Fosse aux Dames",
+   "terrain": "water",
+   "code": "A-E38",
+   "role": "Tourbillon qui ne gèle jamais. Fin du chemin de Lise. Vieux Silure."
+  },
+  "tourbiere": {
+   "cell": [
+    0,
+    6
+   ],
+   "name": "La tourbière",
+   "terrain": "swamp",
+   "code": "A-M40",
+   "role": "Cache de la patrouille du baron."
+  },
+  "route": {
+   "cell": [
+    3,
+    7
+   ],
+   "name": "Route des réfugiés",
+   "terrain": "plains",
+   "code": "A-P50",
+   "role": "Charrettes, réfugiés de la crue."
+  }
+ },
+ "count": 54,
+ "disconnected": []
+}
