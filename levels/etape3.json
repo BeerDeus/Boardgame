@@ -67,7 +67,8 @@
    "code": "B-N05",
    "name": "Le névé",
    "teaser": "Une pente de neige dure, ridée par le vent.",
-   "desc": "La neige d'août : dure le matin, molle à midi, traîtresse le soir. Des traces de pas descendent vers les grottes. Aucune ne remonte. <i>Morts du glacier.</i>"
+   "desc": "La neige d'août : dure le matin, molle à midi, traîtresse le soir. Des traces de pas descendent vers les grottes. Aucune ne remonte. <i>Morts du glacier.</i>",
+   "encounter": true
   },
   "3,1": {
    "terrain": "ice",
@@ -130,7 +131,8 @@
    "code": "B-N14",
    "name": "La montée du col",
    "teaser": "Un sentier de bergers qui monte dans la neige.",
-   "desc": "Des crottes de mouton gelées, de la laine aux pierres, et des traces de pattes plus larges que la main. <i>Zone des loups.</i>"
+   "desc": "Des crottes de mouton gelées, de la laine aux pierres, et des traces de pattes plus larges que la main. <i>Zone des loups.</i>",
+   "encounter": true
   },
   "3,3": {
    "terrain": "snow",
@@ -2290,6 +2292,88 @@
      ]
     },
     {
+     "id": "seleneMorts",
+     "icon": "eye",
+     "label": "Descendre vers les morts",
+     "desc": "Sélène. Une fille de passeur sait ce qu'on fait des noyés.",
+     "once": true,
+     "effects": [
+      {
+       "type": "narrate",
+       "title": "Les morts de la glace",
+       "text": "Sélène s'accroupit au bord d'une crevasse. Sous la glace, à portée de bras, un homme en manteau de drap, une bourse à la ceinture, les yeux ouverts.<br><br>À Grève-Basse, son père sortait les noyés de l'eau pour deux sous pièce. Elle l'aidait. Il lui avait appris une seule chose : <b>on ne regarde pas les visages</b>. On regarde les poches.",
+       "image": "assets/bg/painting2.jpg"
+      },
+      {
+       "type": "choose",
+       "title": "Les morts de la glace",
+       "text": "Le couteau de Sélène est déjà dans sa main. La glace est mince, ici.",
+       "options": [
+        {
+         "label": "Fouiller les poches, sans regarder",
+         "effects": [
+          {
+           "type": "give",
+           "item": "eaudevie",
+           "n": 1
+          },
+          {
+           "type": "give",
+           "item": "herbes",
+           "n": 1
+          },
+          {
+           "type": "remember",
+           "key": "selene.glacier",
+           "value": "poches"
+          },
+          {
+           "type": "toast",
+           "text": "Ses mains vont toutes seules : une gourde, un sachet d'herbes, une bourse vide. Elle ne lève pas les yeux une seule fois. <b>Cartes R-04 et O-01</b>."
+          }
+         ]
+        },
+        {
+         "label": "Regarder les visages, un par un",
+         "effects": [
+          {
+           "type": "boost",
+           "n": 2,
+           "who": "active"
+          },
+          {
+           "type": "xp",
+           "n": 5,
+           "who": "selene"
+          },
+          {
+           "type": "remember",
+           "key": "selene.glacier",
+           "value": "visages"
+          },
+          {
+           "type": "toast",
+           "text": "Une vieille femme. Un garçon de quinze ans. Un homme qui sourit. Sélène les regarde tous, longtemps. Elle n'avait jamais regardé un noyé en face. Elle ne sait pas pourquoi ça la soulage. <b>+2 boosts</b>."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "cond": {
+      "type": "heroIs",
+      "hero": "selene"
+     },
+     "need": "que ce soit Sélène qui descende",
+     "hideIf": {
+      "type": "not",
+      "cond": {
+       "type": "inParty",
+       "hero": "selene"
+      }
+     }
+    },
+    {
      "id": "glissade",
      "icon": "move",
      "label": "Descendre en glissade",
@@ -3610,8 +3694,23 @@
        "who": "here"
       },
       {
-       "type": "toast",
-       "text": "Amer à pleurer. Ça réveille : <b>+1 boost</b>."
+       "type": "if",
+       "cond": {
+        "type": "inParty",
+        "hero": "brann"
+       },
+       "then": [
+        {
+         "type": "toast",
+         "text": "Amer à pleurer. Brann en mâche une feuille sans grimacer : « Ma mère en met dans tout. Dans la soupe, dans la gnôle, sur les coupures. » <b>+1 boost</b>."
+        }
+       ],
+       "else": [
+        {
+         "type": "toast",
+         "text": "Amer à pleurer. Ça réveille : <b>+1 boost</b>."
+        }
+       ]
       }
      ]
     }
@@ -3637,8 +3736,23 @@
        "who": "here"
       },
       {
-       "type": "toast",
-       "text": "Un cercle, une flamme, et une flèche grossière vers le haut. Les carriers balisent le chemin de la Source depuis toujours : <b>+1 boost</b>."
+       "type": "if",
+       "cond": {
+        "type": "flag",
+        "flag": "marqueVue"
+       },
+       "then": [
+        {
+         "type": "toast",
+         "text": "Le cercle et la flamme, encore. La marque de la Rousse, celle du pont. <i>Elle est montée par ici avant vous, et elle a balisé le chemin.</i> <b>+1 boost</b>."
+        }
+       ],
+       "else": [
+        {
+         "type": "toast",
+         "text": "Un cercle, une flamme, et une flèche grossière vers le haut. Quelqu'un a balisé le chemin de la Source, il y a très longtemps : <b>+1 boost</b>."
+        }
+       ]
       }
      ]
     }
@@ -3655,16 +3769,16 @@
      "id": "grimpeurC",
      "icon": "eye",
      "label": "Prendre sa corde",
-     "desc": "Volonté : une corde de passeur (carte R-03).",
+     "desc": "Volonté : une corde de passeur (carte R-03). Sélène sait faire.",
      "once": true,
      "effects": [
       {
-       "type": "test",
-       "stat": "volonte",
-       "diff": "normal",
-       "mod": 0,
-       "label": "Dénouer la corde du mort",
-       "success": [
+       "type": "if",
+       "cond": {
+        "type": "heroIs",
+        "hero": "selene"
+       },
+       "then": [
         {
          "type": "give",
          "item": "corde",
@@ -3672,23 +3786,43 @@
         },
         {
          "type": "toast",
-         "text": "Le chanvre a tenu mieux que l'homme. Vous la dénouez sans le regarder. <b>Carte R-03</b>."
+         "text": "Sélène dénoue la corde sans trembler et rabat la capuche du mort sur son visage. « On fait ça à Grève-Basse. Pour qu'ils ne voient pas qui les détrousse. » <b>Carte R-03</b>."
         }
        ],
-       "fail": [
+       "else": [
         {
-         "type": "boost",
-         "n": -1,
-         "who": "active"
-        },
-        {
-         "type": "give",
-         "item": "corde",
-         "n": 1
-        },
-        {
-         "type": "toast",
-         "text": "Ses doigts ne lâchent pas la corde. Il faut les ouvrir un à un. <b>−1 boost</b>, et la <b>carte R-03</b>."
+         "type": "test",
+         "stat": "volonte",
+         "diff": "normal",
+         "mod": 0,
+         "label": "Dénouer la corde du mort",
+         "success": [
+          {
+           "type": "give",
+           "item": "corde",
+           "n": 1
+          },
+          {
+           "type": "toast",
+           "text": "Le chanvre a tenu mieux que l'homme. Vous la dénouez sans le regarder. <b>Carte R-03</b>."
+          }
+         ],
+         "fail": [
+          {
+           "type": "boost",
+           "n": -1,
+           "who": "active"
+          },
+          {
+           "type": "give",
+           "item": "corde",
+           "n": 1
+          },
+          {
+           "type": "toast",
+           "text": "Ses doigts ne lâchent pas la corde. Il faut les ouvrir un à un. <b>−1 boost</b>, et la <b>carte R-03</b>."
+          }
+         ]
         }
        ]
       }
@@ -3706,18 +3840,67 @@
     {
      "id": "abriPierreR",
      "icon": "camp",
-     "label": "S'abriter un moment",
-     "desc": "Héros présents : +1 PV.",
+     "label": "S'abriter",
+     "desc": "Souffler (+1 PV) ou dormir une heure (+1 glas, repos complet).",
      "once": true,
      "effects": [
       {
-       "type": "heal",
-       "n": 1,
-       "who": "here"
+       "type": "choose",
+       "title": "L'abri de pierres",
+       "text": "Le vent passe au-dessus du toit sans entrer. La paillasse a l'air presque propre.",
+       "options": [
+        {
+         "label": "Souffler un moment (héros présents : +1 PV)",
+         "effects": [
+          {
+           "type": "heal",
+           "n": 1,
+           "who": "here"
+          },
+          {
+           "type": "toast",
+           "text": "Vous reprenez des couleurs : <b>+1 PV</b>."
+          }
+         ]
+        },
+        {
+         "label": "Dormir une heure (+1 glas, repos complet)",
+         "effects": [
+          {
+           "type": "glas",
+           "n": 1
+          },
+          {
+           "type": "restHere"
+          },
+          {
+           "type": "toast",
+           "text": "Vous dormez serrés sur la paillasse. Quand vous vous réveillez, le soleil a tourné : <b>+1 glas</b>."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "abriPierreP",
+     "icon": "eye",
+     "label": "Regarder la poutre",
+     "desc": "Des lettres gravées au couteau.",
+     "once": true,
+     "effects": [
+      {
+       "type": "questStart",
+       "quest": "ancelin"
+      },
+      {
+       "type": "revealPlace",
+       "place": "grottes"
       },
       {
        "type": "toast",
-       "text": "Le vent passe au-dessus du toit sans entrer. Vous reprenez des couleurs : <b>+1 PV</b>."
+       "text": "Sur la poutre, gravé au couteau : <b>ANCELIN · VIEILLE-RONCE</b>, une date d'il y a soixante ans, et une flèche vers les <b>grottes de glace</b>."
       }
      ]
     }
@@ -3869,6 +4052,28 @@
        "text": "L'eau est si froide qu'elle fait mal aux dents. Vous en sortez neufs : <b>+2 PV</b>."
       }
      ]
+    },
+    {
+     "id": "vasqueO",
+     "icon": "drop",
+     "label": "Remplir une outre",
+     "desc": "Une outre contre la chaleur (carte O-33).",
+     "once": true,
+     "effects": [
+      {
+       "type": "give",
+       "item": "outre",
+       "n": 1
+      },
+      {
+       "type": "toast",
+       "text": "Sur une pierre, une vieille outre des Morel, oubliée. Vous la remplissez à ras bord. <b>Carte O-33</b>."
+      }
+     ],
+     "hideIf": {
+      "type": "has",
+      "item": "outre"
+     }
     }
    ]
   },
@@ -3887,12 +4092,12 @@
      "once": true,
      "effects": [
       {
-       "type": "test",
-       "stat": "intelligence",
-       "diff": "normal",
-       "mod": 0,
-       "label": "Lire les traces du bivouac",
-       "success": [
+       "type": "if",
+       "cond": {
+        "type": "heroIs",
+        "hero": "selene"
+       },
+       "then": [
         {
          "type": "set",
          "flag": "hamelinAnnonce",
@@ -3905,13 +4110,38 @@
         },
         {
          "type": "toast",
-         "text": "Sept hommes, un feu, et contre la roche la trace d'une <b>masse de carrier</b>. Ils sont partis vers le glacier ce matin. <b>+1 boost</b>."
+         "text": "Sélène s'accroupit devant une empreinte de botte ferrée, un clou manquant au talon. « Hamelin. La même qu'à la chapelle. » Sept hommes, une <b>masse de carrier</b>, partis vers le glacier ce matin. <b>+1 boost</b>."
         }
        ],
-       "fail": [
+       "else": [
         {
-         "type": "toast",
-         "text": "Des cendres et des os. Vous n'en tirez rien, sinon qu'ils mangent mieux que vous."
+         "type": "test",
+         "stat": "intelligence",
+         "diff": "normal",
+         "mod": 0,
+         "label": "Lire les traces du bivouac",
+         "success": [
+          {
+           "type": "set",
+           "flag": "hamelinAnnonce",
+           "value": true
+          },
+          {
+           "type": "boost",
+           "n": 1,
+           "who": "active"
+          },
+          {
+           "type": "toast",
+           "text": "Sept hommes, un feu, et contre la roche la trace d'une <b>masse de carrier</b>. Ils sont partis vers le glacier ce matin. <b>+1 boost</b>."
+          }
+         ],
+         "fail": [
+          {
+           "type": "toast",
+           "text": "Des cendres et des os. Vous n'en tirez rien, sinon qu'ils mangent mieux que vous."
+          }
+         ]
         }
        ]
       }
@@ -4179,12 +4409,21 @@
      "once": true,
      "effects": [
       {
-       "type": "test",
-       "stat": "intelligence",
-       "diff": "facile",
-       "mod": 0,
-       "label": "Retourner la pierre",
-       "success": [
+       "type": "if",
+       "cond": {
+        "type": "all",
+        "conds": [
+         {
+          "type": "heroIs",
+          "hero": "ysolde"
+         },
+         {
+          "type": "memory",
+          "key": "acte1.nomJosse"
+         }
+        ]
+       },
+       "then": [
         {
          "type": "revealPlace",
          "place": "cabaneRousse"
@@ -4200,13 +4439,41 @@
         },
         {
          "type": "toast",
-         "text": "Dessous, gravés plus petit, plus maladroits : un cercle, une flamme, et une lettre, <b>J</b>. <i>Une ruine se dresse juste au-dessus.</i> <b>+1 boost</b>."
+         "text": "Dessous, gravés plus petit, plus maladroits : un cercle, une flamme, et un <b>J</b>. Ysolde passe le doigt sur la lettre. « Josse. Elle a taillé une pierre pour son fils. » <i>Une ruine se dresse juste au-dessus.</i> <b>+1 boost</b>."
         }
        ],
-       "fail": [
+       "else": [
         {
-         "type": "toast",
-         "text": "Elle pèse plus lourd qu'elle ne devrait. Vous la reposez où elle était."
+         "type": "test",
+         "stat": "intelligence",
+         "diff": "facile",
+         "mod": 0,
+         "label": "Retourner la pierre",
+         "success": [
+          {
+           "type": "revealPlace",
+           "place": "cabaneRousse"
+          },
+          {
+           "type": "questStart",
+           "quest": "carnet"
+          },
+          {
+           "type": "boost",
+           "n": 1,
+           "who": "active"
+          },
+          {
+           "type": "toast",
+           "text": "Dessous, gravés plus petit, plus maladroits : un cercle, une flamme, et une lettre, <b>J</b>. <i>Une ruine se dresse juste au-dessus.</i> <b>+1 boost</b>."
+          }
+         ],
+         "fail": [
+          {
+           "type": "toast",
+           "text": "Elle pèse plus lourd qu'elle ne devrait. Vous la reposez où elle était."
+          }
+         ]
         }
        ]
       }
@@ -4308,8 +4575,28 @@
        "n": 1
       },
       {
-       "type": "toast",
-       "text": "Derrière une pile de coins de fer, une flasque. Le carrier la cache à sa femme. Il la cachera mieux. <b>Carte R-04</b>."
+       "type": "if",
+       "cond": {
+        "type": "inParty",
+        "hero": "brann"
+       },
+       "then": [
+        {
+         "type": "boost",
+         "n": 1,
+         "who": "brann"
+        },
+        {
+         "type": "toast",
+         "text": "Derrière une pile de coins de fer, une flasque. Sur le linteau, gravé au couteau : <b>GARIN</b>. Brann regarde le nom, puis la flasque. « C'était la sienne. Il la cachait à ma mère. » Il boit une gorgée. <b>Carte R-04</b>, et <b>+1 boost</b> à Brann."
+        }
+       ],
+       "else": [
+        {
+         "type": "toast",
+         "text": "Derrière une pile de coins de fer, une flasque. Le carrier la cache à sa femme. Il la cachera mieux. <b>Carte R-04</b>."
+        }
+       ]
       }
      ]
     },
@@ -4422,6 +4709,11 @@
      "once": true,
      "effects": [
       {
+       "type": "set",
+       "flag": "fourPris",
+       "value": true
+      },
+      {
        "type": "give",
        "item": "fagot",
        "n": 1
@@ -4430,7 +4722,45 @@
        "type": "toast",
        "text": "Vous prenez le fagot. Vous en laisserez un autre en redescendant, si vous redescendez. <b>Carte R-01</b>."
       }
-     ]
+     ],
+     "cond": {
+      "type": "notFlag",
+      "flag": "fourLaisse"
+     },
+     "need": "(vous l'avez laissé au suivant)"
+    },
+    {
+     "id": "fourChauxL",
+     "icon": "heart",
+     "label": "Le laisser au suivant",
+     "desc": "Héros présents : +1 boost. La montagne n'oublie pas.",
+     "once": true,
+     "effects": [
+      {
+       "type": "set",
+       "flag": "fourLaisse",
+       "value": true
+      },
+      {
+       "type": "boost",
+       "n": 1,
+       "who": "here"
+      },
+      {
+       "type": "xp",
+       "n": 2,
+       "who": "all"
+      },
+      {
+       "type": "toast",
+       "text": "Vous laissez le fagot sur le seuil. Quelqu'un, plus tard, aura froid, et il le trouvera. Ça ne coûte rien, et vous repartez plus légers. <b>+1 boost</b>."
+      }
+     ],
+     "cond": {
+      "type": "notFlag",
+      "flag": "fourPris"
+     },
+     "need": "(vous avez pris le fagot)"
     }
    ]
   },
@@ -4560,7 +4890,7 @@
     "id": "orage",
     "code": "E-01",
     "title": "L'orage sec",
-    "text": "Un orage sans pluie claque sur la crête. Agilité : gagner un abri ; échec −1 PV.",
+    "text": "En haut. Un orage sans pluie claque sur la crête. Agilité : gagner un abri ; échec −1 PV.",
     "art": "orageSec",
     "effects": [
      {
@@ -4572,7 +4902,7 @@
       "success": [
        {
         "type": "toast",
-        "text": "Vous vous jetez sous un rocher. La foudre frappe un pin, à cent pas. Ça sent le fer."
+        "text": "Vous vous jetez sous un rocher. La foudre frappe un mélèze, à cent pas. Ça sent le fer."
        }
       ],
       "fail": [
@@ -4588,13 +4918,26 @@
        }
       ]
      }
-    ]
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "snow"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ice"
+      }
+     ]
+    }
    },
    {
     "id": "eboulis",
     "code": "E-02",
     "title": "Le pierrier qui glisse",
-    "text": "Les pierres partent sous vos pieds. Agilité ; échec −1 PV et vous vous arrêtez.",
+    "text": "Les pierres partent sous vos pieds. Agilité ; échec −1 PV et arrêt.",
     "art": "pierrier",
     "effects": [
      {
@@ -4631,7 +4974,7 @@
     "id": "chevrier",
     "code": "E-03",
     "title": "Le petit chevrier",
-    "text": "Un gamin et ses chèvres. Il partage son lait contre des nouvelles d'en bas.",
+    "text": "En bas. Un gamin garde ses chèvres. Il partage son lait contre des nouvelles d'en bas : +1 PV.",
     "art": "chevrier",
     "effects": [
      {
@@ -4643,13 +4986,38 @@
       "type": "toast",
       "text": "Il écoute tout, la bouche ouverte, et vous ressert du lait à chaque histoire. <b>+1 PV</b> aux héros présents."
      }
-    ]
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "rock"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "plains"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "forest"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "village"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ruins"
+      }
+     ]
+    }
    },
    {
     "id": "taons",
     "code": "E-04",
     "title": "Les taons",
-    "text": "Un nuage de taons vous suit depuis la lande. Volonté : ne pas s'énerver ; échec −1 boost.",
+    "text": "En bas. Un nuage de taons vous suit. Volonté : ne pas s'énerver ; échec −1 boost.",
     "art": "taons",
     "effects": [
      {
@@ -4676,13 +5044,38 @@
        }
       ]
      }
-    ]
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "rock"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "plains"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "forest"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "village"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ruins"
+      }
+     ]
+    }
    },
    {
     "id": "fraises",
     "code": "E-05",
     "title": "Les fraises des bois",
-    "text": "Des fraises des bois au bord du sentier, chaudes de soleil. Héros présents : +1 PV.",
+    "text": "En bas. Des fraises des bois au bord du sentier, chaudes de soleil. Héros présents : +1 PV.",
     "art": "fraises",
     "effects": [
      {
@@ -4694,13 +5087,38 @@
       "type": "toast",
       "text": "Elles ont le goût d'un été qu'on n'a pas eu en bas. <b>+1 PV</b>."
      }
-    ]
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "rock"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "plains"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "forest"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "village"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ruins"
+      }
+     ]
+    }
    },
    {
     "id": "vipere",
     "code": "E-06",
     "title": "La vipère au soleil",
-    "text": "Une vipère dort sur la pierre où vous alliez poser la main. Agilité ; échec −1 PV, poison.",
+    "text": "En bas. Une vipère dort là où vous alliez poser la main. Agilité ; échec −1 PV, poison.",
     "art": "vipereSoleil",
     "effects": [
      {
@@ -4733,13 +5151,38 @@
        }
       ]
      }
-    ]
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "rock"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "plains"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "forest"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "village"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ruins"
+      }
+     ]
+    }
    },
    {
     "id": "ruisseau",
     "code": "E-07",
     "title": "Le ruisseau caché",
-    "text": "Un filet d'eau glacée coule sous les cailloux. Le héros actif boit : +2 PV.",
+    "text": "En bas. Un filet d'eau glacée coule sous les cailloux. Le héros actif boit : +2 PV.",
     "art": "ruisseau",
     "effects": [
      {
@@ -4751,13 +5194,38 @@
       "type": "toast",
       "text": "Vous buvez à plat ventre, jusqu'à avoir mal au front. <b>+2 PV</b>."
      }
-    ]
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "rock"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "plains"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "forest"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "village"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ruins"
+      }
+     ]
+    }
    },
    {
     "id": "muletier",
     "code": "E-08",
     "title": "Le muletier qui descend",
-    "text": "Un muletier redescend de Pierrefeu. Il échange une flasque contre un poisson séché.",
+    "text": "En bas. Un muletier échange une flasque (R-04) contre un poisson séché.",
     "art": "muletier",
     "effects": [
      {
@@ -4804,13 +5272,38 @@
        }
       ]
      }
-    ]
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "rock"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "plains"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "forest"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "village"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ruins"
+      }
+     ]
+    }
    },
    {
     "id": "cloche",
     "code": "E-09",
     "title": "La cloche sous la roche",
-    "text": "Sous la montagne, une cloche sonne une fois. Volonté : réussite +1 boost ; échec −1 boost.",
+    "text": "Sous la montagne, une cloche sonne une fois. Volonté : réussite +1 boost ; échec −1.",
     "art": "clocheRoche",
     "effects": [
      {
@@ -4848,7 +5341,7 @@
     "id": "mirage",
     "code": "E-10",
     "title": "La petite fille de la lande",
-    "text": "Au loin, une petite fille en blanc vous fait signe. Volonté difficile ; échec +1 glas.",
+    "text": "En bas. Une petite fille en blanc vous fait signe. Volonté difficile ; échec +1 glas.",
     "art": "mirage",
     "effects": [
      {
@@ -4879,7 +5372,32 @@
        }
       ]
      }
-    ]
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "rock"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "plains"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "forest"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "village"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ruins"
+      }
+     ]
+    }
    },
    {
     "id": "bouquetin",
@@ -4903,7 +5421,7 @@
     "id": "brouillard",
     "code": "E-12",
     "title": "Le nuage sur la crête",
-    "text": "Un nuage s'assoit sur la montagne. Intelligence : garder le cap ; échec −1 boost, arrêt.",
+    "text": "En haut. Un nuage s'assoit sur la montagne. Intelligence ; échec −1 boost et arrêt.",
     "art": "nuageCrete",
     "effects": [
      {
@@ -4933,7 +5451,20 @@
        }
       ]
      }
-    ]
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "snow"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ice"
+      }
+     ]
+    }
    },
    {
     "id": "trainard",
@@ -4961,8 +5492,23 @@
           "who": "all"
          },
          {
-          "type": "toast",
-          "text": "« Le sergent vous attend au-dessus du glacier. Il a une masse pour la pierre, et des carreaux pour vous. Moi, je redescends. »"
+          "type": "if",
+          "cond": {
+           "type": "heroIs",
+           "hero": "aldric"
+          },
+          "then": [
+           {
+            "type": "toast",
+            "text": "Il regarde Aldric bander sa cheville. « Vous étiez au Val, vous. Mon frère y était aussi. Il dit qu'un chevalier a refusé, une nuit. » Il se tait. « Le sergent vous attend au-dessus du glacier. »"
+           }
+          ],
+          "else": [
+           {
+            "type": "toast",
+            "text": "« Le sergent vous attend au-dessus du glacier. Il a une masse pour la pierre, et des carreaux pour vous. Moi, je redescends. »"
+           }
+          ]
          }
         ]
        },
@@ -4983,7 +5529,7 @@
     "id": "grele",
     "code": "E-14",
     "title": "La grêle",
-    "text": "Une grêle grosse comme des noisettes. S'abriter coûte du temps, continuer coûte des bleus.",
+    "text": "Une grêle grosse comme des noisettes. S'abriter coûte du temps ; continuer, des bleus.",
     "art": "grele",
     "effects": [
      {
@@ -5065,7 +5611,7 @@
     "id": "truites",
     "code": "E-16",
     "title": "Les truites piégées",
-    "text": "Dans une flaque du lit à sec, des truites tournent en rond. Agilité : en attraper (R-02).",
+    "text": "En bas. Des truites tournent dans une flaque du lit à sec. Agilité : en attraper (R-02).",
     "art": "truitesFlaque",
     "effects": [
      {
@@ -5092,13 +5638,38 @@
        }
       ]
      }
-    ]
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "rock"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "plains"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "forest"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "village"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ruins"
+      }
+     ]
+    }
    },
    {
     "id": "boisMort",
     "code": "E-17",
     "title": "Le bois mort",
-    "text": "Des branches de mélèze sèches, cassées par la neige. De quoi faire un feu (R-01).",
+    "text": "En haut. Des branches de mélèze sèches, cassées par la neige. De quoi faire un feu (R-01).",
     "art": "boisMort",
     "effects": [
      {
@@ -5110,13 +5681,26 @@
       "type": "toast",
       "text": "Du bois sec, léger, qui sent la résine. <b>Carte R-01</b>."
      }
-    ]
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "snow"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ice"
+      }
+     ]
+    }
    },
    {
     "id": "nuitFroide",
     "code": "E-18",
     "title": "La nuit froide",
-    "text": "Le soleil tombe derrière les Dents. Sans feu, le froid prend tout le monde.",
+    "text": "En haut. Le soleil tombe derrière les Dents. Sans feu, le froid prend tout le monde.",
     "art": "nuitFroide",
     "effects": [
      {
@@ -5163,7 +5747,484 @@
        }
       ]
      }
-    ]
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "snow"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ice"
+      }
+     ]
+    }
+   },
+   {
+    "id": "sabots",
+    "code": "E-19",
+    "title": "Les traces de sabots",
+    "text": "En haut. Des pas de sabots, frais, montent dans la neige. Intelligence : les suivre.",
+    "art": "tracesSabots",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "intelligence",
+      "diff": "normal",
+      "mod": 0,
+      "label": "Suivre les traces",
+      "success": [
+       {
+        "type": "revealPlace",
+        "place": "grottes"
+       },
+       {
+        "type": "questStart",
+        "quest": "ancelin"
+       },
+       {
+        "type": "toast",
+        "text": "Les traces mènent aux <b>grottes de glace</b>, puis s'arrêtent net. Elles sont fraîches. Le cuir des sabots, lui, est d'une autre époque."
+       }
+      ],
+      "fail": [
+       {
+        "type": "boost",
+        "n": -1,
+        "who": "active"
+       },
+       {
+        "type": "toast",
+        "text": "Le vent les efface sous vos yeux, une à une. <b>−1 boost</b>."
+       }
+      ]
+     }
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "snow"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ice"
+      }
+     ]
+    }
+   },
+   {
+    "id": "serac",
+    "code": "E-20",
+    "title": "Le sérac",
+    "text": "En haut. Un bloc de glace grand comme une maison se détache. Agilité facile ; échec −2 PV.",
+    "art": "serac",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "agilite",
+      "diff": "facile",
+      "mod": 0,
+      "label": "Courir",
+      "success": [
+       {
+        "type": "toast",
+        "text": "Vous courez sans réfléchir. Derrière vous, la glace explose en mille morceaux bleus."
+       }
+      ],
+      "fail": [
+       {
+        "type": "damage",
+        "n": 2,
+        "who": "active",
+        "lethal": false
+       },
+       {
+        "type": "toast",
+        "text": "Un éclat vous rattrape dans le dos : <b>−2 PV</b>."
+       }
+      ]
+     }
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "snow"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ice"
+      }
+     ]
+    }
+   },
+   {
+    "id": "feuForet",
+    "code": "E-21",
+    "title": "Le feu qui couve",
+    "text": "En bas. Une fumée monte entre les pins : un feu de souche qui couve. L'éteindre, ou passer.",
+    "art": "feuForet",
+    "effects": [
+     {
+      "type": "choose",
+      "title": "Le feu qui couve",
+      "text": "Sous les aiguilles, la terre est chaude, et une souche fume. Avec ce vent, demain, toute la forêt brûle.",
+      "options": [
+       {
+        "label": "L'étouffer à la pelle et aux pieds (Force)",
+        "effects": [
+         {
+          "type": "test",
+          "stat": "force",
+          "diff": "normal",
+          "mod": 0,
+          "label": "Étouffer le feu",
+          "success": [
+           {
+            "type": "xp",
+            "n": 5,
+            "who": "all"
+           },
+           {
+            "type": "rep",
+            "npc": "douce",
+            "n": 1
+           },
+           {
+            "type": "boost",
+            "n": 1,
+            "who": "active"
+           },
+           {
+            "type": "toast",
+            "text": "Vous retournez la terre jusqu'à ce que plus rien ne fume. Les résiniers sauront qui. <b>+1 boost</b>."
+           }
+          ],
+          "fail": [
+           {
+            "type": "damage",
+            "n": 1,
+            "who": "active",
+            "lethal": false
+           },
+           {
+            "type": "toast",
+            "text": "La souche s'ouvre d'un coup et vous crache des braises aux mollets : <b>−1 PV</b>. Mais le feu est mort."
+           },
+           {
+            "type": "if",
+            "cond": {
+             "type": "all",
+             "conds": [
+              {
+               "type": "notHas",
+               "item": "outre"
+              },
+              {
+               "type": "any",
+               "conds": [
+                {
+                 "type": "onTerrain",
+                 "terrain": "rock"
+                },
+                {
+                 "type": "onTerrain",
+                 "terrain": "plains"
+                },
+                {
+                 "type": "onTerrain",
+                 "terrain": "forest"
+                },
+                {
+                 "type": "onTerrain",
+                 "terrain": "village"
+                },
+                {
+                 "type": "onTerrain",
+                 "terrain": "ruins"
+                }
+               ]
+              }
+             ]
+            },
+            "then": [
+             {
+              "type": "if",
+              "cond": {
+               "type": "flag",
+               "flag": "canicule"
+              },
+              "then": [
+               {
+                "type": "boost",
+                "n": -2,
+                "who": "active"
+               },
+               {
+                "type": "toast",
+                "text": "La chaleur : {héros} a sué pour rien sous la canicule. <b>−2 boosts</b>. <small>(Une outre protège de la chaleur.)</small>"
+               }
+              ],
+              "else": [
+               {
+                "type": "boost",
+                "n": -1,
+                "who": "active"
+               },
+               {
+                "type": "toast",
+                "text": "La chaleur : {héros} a sué pour rien. <b>−1 boost</b>. <small>(Une outre protège de la chaleur.)</small>"
+               }
+              ]
+             }
+            ],
+            "else": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Passer votre chemin",
+        "effects": [
+         {
+          "type": "toast",
+          "text": "Vous passez vite. Le soir, de très loin, vous verrez une lueur sur la montagne."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "rock"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "plains"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "forest"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "village"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ruins"
+      }
+     ]
+    }
+   },
+   {
+    "id": "carriers",
+    "code": "E-22",
+    "title": "Les carriers qui descendent",
+    "text": "En bas. Des carriers descendent un bloc sur un traîneau, en chantant. Héros présents : +1 boost.",
+    "art": "carriers",
+    "effects": [
+     {
+      "type": "boost",
+      "n": 1,
+      "who": "here"
+     },
+     {
+      "type": "if",
+      "cond": {
+       "type": "inParty",
+       "hero": "brann"
+      },
+      "then": [
+       {
+        "type": "toast",
+        "text": "Le plus vieux s'arrête net. « C'est le petit à Garin. » Il ôte son bonnet. Les autres aussi. Personne ne dit rien d'autre. <b>+1 boost</b>."
+       }
+      ],
+      "else": [
+       {
+        "type": "toast",
+        "text": "Ils chantent sur la mesure du traîneau, et vous marchez sur la mesure de leur chant un bon moment. <b>+1 boost</b>."
+       }
+      ]
+     }
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "rock"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "plains"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "forest"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "village"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ruins"
+      }
+     ]
+    }
+   },
+   {
+    "id": "marchandEau",
+    "code": "E-23",
+    "title": "Le marchand d'eau",
+    "text": "En bas. Un colporteur vend « l'eau de la Source », en fioles. Intelligence : qu'est-ce qu'il vend ?",
+    "art": "marchandEau",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "intelligence",
+      "diff": "normal",
+      "mod": 0,
+      "label": "Démasquer le marchand",
+      "success": [
+       {
+        "type": "boost",
+        "n": 1,
+        "who": "active"
+       },
+       {
+        "type": "toast",
+        "text": "De l'eau de puits. Pris, il avoue qu'il est monté là-haut une fois : « La vieille, acceptez son lait. Moi, je l'ai refusé. Elle ne m'a plus dit un mot. » <b>+1 boost</b>."
+       }
+      ],
+      "fail": [
+       {
+        "type": "boost",
+        "n": -1,
+        "who": "active"
+       },
+       {
+        "type": "toast",
+        "text": "Vous en buvez une gorgée pour goûter. Ça a le goût du puits de Pierrefeu, et le prix de la Source. <b>−1 boost</b>."
+       }
+      ]
+     }
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "rock"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "plains"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "forest"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "village"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ruins"
+      }
+     ]
+    }
+   },
+   {
+    "id": "chien",
+    "code": "E-24",
+    "title": "Le chien perdu",
+    "text": "En bas. Un chien de berger maigre vous suit. Un poisson séché, et il vous suivra partout.",
+    "art": "chienBerger",
+    "effects": [
+     {
+      "type": "choose",
+      "title": "Le chien perdu",
+      "text": "Il a un collier de cuir marqué d'un A. Il ne mendie pas : il attend.",
+      "options": [
+       {
+        "label": "Lui donner un poisson (défaussez R-02)",
+        "effects": [
+         {
+          "type": "take",
+          "item": "poisson"
+         },
+         {
+          "type": "boost",
+          "n": 1,
+          "who": "here"
+         },
+         {
+          "type": "rep",
+          "npc": "anseau",
+          "n": 1
+         },
+         {
+          "type": "toast",
+          "text": "Il mange, puis il marche devant vous, et grogne chaque fois que le vent apporte une odeur de loup. <i>Au refuge, quelqu'un le cherche.</i> <b>+1 boost</b>."
+         }
+        ],
+        "cond": {
+         "type": "has",
+         "item": "poisson"
+        },
+        "need": "un poisson séché"
+       },
+       {
+        "label": "Le chasser",
+        "effects": [
+         {
+          "type": "toast",
+          "text": "Il s'assied et vous regarde partir. Il a l'habitude."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "cond": {
+     "type": "any",
+     "conds": [
+      {
+       "type": "onTerrain",
+       "terrain": "rock"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "plains"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "forest"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "village"
+      },
+      {
+       "type": "onTerrain",
+       "terrain": "ruins"
+      }
+     ]
+    }
    }
   ]
  },
@@ -5371,6 +6432,15 @@
        "cond": {
         "type": "heroIs",
         "hero": "aldric"
+       }
+      },
+      {
+       "t": "Nous avons trouvé le carnet de la Rousse, sous son âtre.",
+       "next": "carnet",
+       "once": true,
+       "cond": {
+        "type": "has",
+        "item": "carnet"
        }
       },
       {
@@ -5832,6 +6902,18 @@
      "t": "Alors vous savez. Ça ne règle rien. (Elle vous regarde mieux.) Vous avez les mains d'une fille de passeur. Ça se voit aux cals. Gardez-les dans vos poches chez moi.",
      "next": "menu"
     },
+    "carnet": {
+     "s": "douce",
+     "t": "(Elle tourne le carnet dans ses grosses mains sans l'ouvrir, comme un oiseau tombé du nid.) Alors elle avait quelque chose à dire, la Rousse. Gardez-le. Lisez-le à qui vous voulez. Pas à mes carriers : ils chantent mieux quand ils ne savent pas pourquoi.",
+     "next": "menu",
+     "effects": [
+      {
+       "type": "rep",
+       "npc": "douce",
+       "n": 1
+      }
+     ]
+    },
     "selene3": {
      "s": "douce",
      "t": "Je sais. Vous demandiez pour savoir combien il pèse. Il pèse lourd, ma belle. Il a toujours pesé lourd.",
@@ -6114,6 +7196,15 @@
        }
       },
       {
+       "t": "(Aldric regarde la pierre longtemps, sans rien dire.)",
+       "next": "aldric",
+       "once": true,
+       "cond": {
+        "type": "heroIs",
+        "hero": "aldric"
+       }
+      },
+      {
        "t": "Au revoir, Mabile.",
        "next": "fin"
       }
@@ -6324,6 +7415,57 @@
        "text": "<i>La Dame n'a pas de cloche. À noter.</i>"
       }
      ]
+    },
+    "aldric": {
+     "s": "mabile",
+     "t": "Vous regardez cette pierre comme on regarde un créancier. Vous avez donné votre parole à quelqu'un, vous. Et vous l'avez reprise.",
+     "next": null,
+     "choices": [
+      {
+       "t": "J'ai refusé de mettre le feu à un village. Chez nous, ça s'appelle rompre un serment.",
+       "next": "aldric2"
+      },
+      {
+       "t": "Ça ne vous regarde pas.",
+       "next": "aldric_non"
+      }
+     ]
+    },
+    "aldric2": {
+     "s": "mabile",
+     "t": "Alors vous savez une chose que la Lente ne saura jamais : qu'une parole peut être mauvaise. Elle, elle ne sait que les tenir. C'est pour ça qu'il ne faut rien lui promettre.",
+     "next": "aldric3"
+    },
+    "aldric3": {
+     "s": "hero",
+     "t": "Et quand on lui a promis quand même ?",
+     "next": "aldric4"
+    },
+    "aldric4": {
+     "s": "mabile",
+     "t": "Alors on paie. Ou quelqu'un paie à votre place. (Elle montre la pierre du menton.) C'est ce qui s'est passé ici. Vous n'êtes pas le premier à vous en vouloir d'être encore debout.",
+     "next": "menu",
+     "effects": [
+      {
+       "type": "remember",
+       "key": "aldric.mabile",
+       "value": "true"
+      },
+      {
+       "type": "boost",
+       "n": 1,
+       "who": "active"
+      },
+      {
+       "type": "toast",
+       "text": "<i>Une parole peut être mauvaise. La Lente, elle, ne sait que les tenir.</i>"
+      }
+     ]
+    },
+    "aldric_non": {
+     "s": "mabile",
+     "t": "Rien ne me regarde. Je balaie. (Elle balaie. Mais elle sourit, et ce n'est pas un sourire très gentil.)",
+     "next": "menu"
     },
     "moi": {
      "s": "mabile",

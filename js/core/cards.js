@@ -551,6 +551,50 @@ Object.assign(ART, {
 });
 // ------------------------------------------------------------------ Acte I, Étape III : objets et « Rencontres d'été »
 Object.assign(ART, {
+  tracesSabots: u => `
+    <path d="M40 40 h420 v330 h-420z" fill="#dfe8f0"/>
+    <path d="M40 120 C160 100 340 110 460 90 L460 40 L40 40Z" fill="#b8c8d8"/>
+    ${[[110, 340], [160, 300], [195, 262], [240, 228], [270, 196], [310, 168], [335, 142], [365, 120]].map(([x, y], i) => `<g transform="translate(${x} ${y}) rotate(-35) scale(${1 - i * .08})"><path d="M-14 -22 C-14 -34 14 -34 14 -22 L12 18 C12 26 -12 26 -12 18Z" fill="#7a8a9a" opacity=".75"/><path d="M-12 10 h24" stroke="#4a5a6a" stroke-width="4"/></g>`).join('')}
+    <path d="M370 100 C380 70 420 70 430 100 L430 130 L370 130Z" fill="#9ab0c8" stroke="#4a5a6a" stroke-width="4"/>`,
+  serac: u => `
+    <path d="M40 40 h420 v330 h-420z" fill="#8ab0d0"/>
+    <path d="M40 370 L40 250 L180 200 L460 260 L460 370Z" fill="#e8f0f8" stroke="#6a8aa8" stroke-width="5"/>
+    <path d="M230 60 L330 80 L350 190 L250 210 L210 120Z" fill="#bfe0f0" stroke="#2a5a7a" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M240 90 L300 100 M230 140 L320 150" stroke="#fff" stroke-width="5" opacity=".7"/>
+    <g fill="#bfe0f0" stroke="#2a5a7a" stroke-width="4">${[[200, 230, 14], [360, 230, 18], [290, 250, 10], [170, 190, 9]].map(([x, y, r]) => `<path d="M${x - r} ${y} l${r} ${-r} l${r} ${r} l${-r} ${r}z"/>`).join('')}</g>
+    <g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M200 70 l-30 -10 M360 90 l30 -14 M190 110 l-36 4"/></g>`,
+  feuForet: u => `
+    <path d="M40 40 h420 v330 h-420z" fill="#4a3a2a"/>
+    <g fill="#2a3a1a">${[70, 130, 370, 430].map(x => `<path d="M${x} 330 L${x + 30} 90 L${x + 60} 330 Z"/>`).join('')}</g>
+    <path d="M40 330 h420 v40 h-420z" fill="#6a5030"/>
+    <path d="M200 330 C200 300 300 300 300 330Z" fill="#5a3a1a" stroke="#1a0a04" stroke-width="5"/>
+    <path d="M230 310 C220 280 250 270 245 245 C265 265 275 285 265 310Z" fill="url(#${u}fire)"/>
+    <g fill="none" stroke="#a8a098" stroke-width="14" stroke-linecap="round" opacity=".55"><path d="M250 240 C230 200 270 170 250 130 C235 100 260 80 250 60"/></g>`,
+  carriers: u => `
+    <path d="M40 120 L460 300 L460 370 L40 370Z" fill="#c8c0b0" stroke="#6a6258" stroke-width="5"/>
+    <path d="M200 215 l130 56 -18 40 -130 -56z" fill="#8a6a4a" stroke="#2a1a0a" stroke-width="5"/>
+    <path d="M200 175 l130 56 0 40 -130 -56z" fill="#e8e4dc" stroke="#4a4a52" stroke-width="5"/>
+    ${[[140, 160], [370, 250]].map(([x, y]) => `<circle cx="${x}" cy="${y - 50}" r="16" fill="#e8c8a0" stroke="#3a2a1a" stroke-width="4"/><path d="M${x - 18} ${y - 32} h36 l6 70 h-48z" fill="#9a9a9a" stroke="#2a2a2a" stroke-width="4"/>`).join('')}
+    <path d="M158 140 L210 190 M352 230 L330 250" stroke="#5a3a1a" stroke-width="6"/>
+    <g fill="none" stroke="#e8c56a" stroke-width="4" opacity=".7"><path d="M110 80 c10 -10 20 -10 26 0 M150 70 c8 -8 16 -8 22 0"/></g>`,
+  marchandEau: u => `
+    <path d="M40 320 C160 300 340 300 460 320 L460 370 L40 370Z" fill="#c8b070"/>
+    <circle cx="160" cy="150" r="24" fill="#e8c8a0" stroke="#3a2a1a" stroke-width="5"/>
+    <path d="M128 142 c0 -40 64 -40 64 0 l14 6 h-92z" fill="#5a3a5a" stroke="#1a0a1a" stroke-width="4"/>
+    <path d="M132 175 h56 l14 140 h-84z" fill="#7a4a6a" stroke="#2a0a2a" stroke-width="5"/>
+    <path d="M190 200 L300 230" stroke="#7a4a6a" stroke-width="16" stroke-linecap="round"/>
+    <rect x="260" y="230" width="160" height="70" rx="8" fill="#8a6a3a" stroke="#2a1a0a" stroke-width="5"/>
+    ${[290, 330, 370, 405].map(x => `<path d="M${x - 10} 230 v-40 h20 v40z" fill="url(#${u}glass)" stroke="#2a3a3a" stroke-width="3"/><rect x="${x - 5}" y="180" width="10" height="10" fill="#8a5a2a"/>`).join('')}`,
+  chienBerger: u => `
+    <path d="M40 320 C160 300 340 300 460 320 L460 370 L40 370Z" fill="#8a9a5a"/>
+    <path d="M140 250 C150 200 300 200 320 240 L320 270 C280 280 170 280 140 270Z" fill="#3a3028" stroke="#120e0a" stroke-width="6"/>
+    <path d="M150 230 C200 215 280 215 310 235" stroke="#e8e0d0" stroke-width="12" fill="none" opacity=".8"/>
+    <path d="M310 240 L340 180 L380 175 L395 205 L360 230" fill="#3a3028" stroke="#120e0a" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M345 182 l-4 -30 l20 24 M372 178 l10 -28 l6 30" fill="#3a3028" stroke="#120e0a" stroke-width="5"/>
+    <path d="M370 205 h24" stroke="#e8e0d0" stroke-width="10" stroke-linecap="round"/><circle cx="368" cy="192" r="4" fill="#e8c56a"/>
+    <path d="M330 220 C336 236 352 238 360 226" stroke="#a8322a" stroke-width="7" fill="none"/>
+    <path d="M160 270 v45 M200 275 v42 M280 275 v42 M310 268 v45" stroke="#120e0a" stroke-width="11" stroke-linecap="round"/>
+    <path d="M140 250 C110 240 100 210 115 195" stroke="#3a3028" stroke-width="12" fill="none" stroke-linecap="round"/>`,
   ordreBaron: u => `
     <ellipse cx="250" cy="362" rx="165" ry="18" fill="#000" opacity=".25"/>
     <path d="M140 70 h220 v260 h-220z" fill="url(#${u}paper)" stroke="#5a3a1a" stroke-width="6"/>

@@ -32,6 +32,7 @@ Fil moral de la compagnie sur l'acte : des mercenaires qui ont servi un marché 
 - Prologue : la réplique de Gaspard (« Les chevaliers sont partis quand on avait besoin d'eux… ») le touche plus qu'elle ne devrait. Il plaide pour Gaspard auprès de Berthe (déjà en jeu, +10).
 - Étape I : face à Hamelin, c'est son serment au baron contre une enfant. S'il refuse : « J'ai déjà rompu un serment pour moins que ça. » (premier aveu, en passant).
 - Étape II : le baron, au souper, sait qui il est. « Un chevalier qui a refusé un ordre, au Val. Je me suis renseigné. C'est pour ça que je vous ai pris : je voulais savoir jusqu'où vous obéissez. »
+- Étape III : Mabile devine qu'il a rompu une parole. « Une parole peut être mauvaise. La Lente, elle, ne sait que les tenir. » (`aldric.mabile`)
 - Étape IV : devant la citerne, choix propre à Aldric : poser son épée devant le baron (+20 au test de Volonté héroïque).
 - Épilogue : en voyant la fumée sur le Val, il reconnaît la direction. Il ne dit rien. Il selle.
 
@@ -80,6 +81,7 @@ Fil moral de la compagnie sur l'acte : des mercenaires qui ont servi un marché 
 - Prologue : Berthe se méfie de ses doigts (déjà en jeu) ; elle peut voler la clé de Gaspard (déjà en jeu).
 - Étape I : à Grève-Basse, elle garde son capuchon. Choix : se faire reconnaître de Ragnier (`acte1.seleneRagnier`). S'il la reconnaît, il donne la barque sans rien demander, et une phrase : « Tu as les mains de ta mère. Elle volait aussi. »
 - Étape II : au crieur de Merlange, une deuxième prime : pour une voleuse « aux doigts fins ». Hamelin la connaît : s'ils sont en froid, il la fait chercher.
+- Étape III : au glacier, devant les morts pris dans la glace, elle choisit : fouiller les poches sans regarder, comme son père le lui a appris, ou regarder les visages, un par un (`selene.glacier` = `poches` / `visages`).
 - Étape IV : elle est la meilleure pour entrer au château, et pour cause : elle y est déjà entrée.
 - Étape V : les passeurs de Grève-Basse viennent sur la glace. Si elle s'est fait reconnaître, Ragnier vient en premier.
 

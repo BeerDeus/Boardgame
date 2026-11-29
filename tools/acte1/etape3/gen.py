@@ -241,6 +241,15 @@ place('glacier', "Une langue de glace grise, pleine de crevasses bleues.",
       [act('morts', 'eye', "Regarder les morts dans la glace", "Volonté : soutenir leur regard.", [
            test('volonte', 'normal', "Soutenir le regard des morts", [narr("Les morts du glacier", "Des hommes, des femmes, un mulet encore bâté. Une femme tient contre elle un paquet de linge. Un homme a les mains jointes. Ils ont des habits de toutes les époques. Tous regardent vers le haut, vers la Source." + BR + "D'autres sont montés parler à la Dame. Ils ne sont pas redescendus.", 'assets/bg/painting2.jpg'), boost(1)],
                 [toast("Une des figures cligne des yeux. Puis une autre. <b>La glace craque : les morts se lèvent !</b>"), wave('mortsGlacier')])], once=True),
+       act('seleneMorts', 'eye', "Descendre vers les morts", "Sélène. Une fille de passeur sait ce qu'on fait des noyés.", [
+           narr("Les morts de la glace", "Sélène s'accroupit au bord d'une crevasse. Sous la glace, à portée de bras, un homme en manteau de drap, une bourse à la ceinture, les yeux ouverts." + BR +
+                "À Grève-Basse, son père sortait les noyés de l'eau pour deux sous pièce. Elle l'aidait. Il lui avait appris une seule chose : <b>on ne regarde pas les visages</b>. On regarde les poches.", 'assets/bg/painting2.jpg'),
+           choose("Les morts de la glace", "Le couteau de Sélène est déjà dans sa main. La glace est mince, ici.", [
+               opt("Fouiller les poches, sans regarder", [give('eaudevie'), give('herbes'), rem('selene.glacier', 'poches'),
+                   toast("Ses mains vont toutes seules : une gourde, un sachet d'herbes, une bourse vide. Elle ne lève pas les yeux une seule fois. <b>Cartes R-04 et O-01</b>.")]),
+               opt("Regarder les visages, un par un", [boost(2), xp(5, 'selene'), rem('selene.glacier', 'visages'),
+                   toast("Une vieille femme. Un garçon de quinze ans. Un homme qui sourit. Sélène les regarde tous, longtemps. Elle n'avait jamais regardé un noyé en face. Elle ne sait pas pourquoi ça la soulage. <b>+2 boosts</b>.")])])],
+           once=True, cond=hero('selene'), need="que ce soit Sélène qui descende", hideIf=NOT(party('selene'))),
        act('glissade', 'move', "Descendre en glissade", "Agilité (difficile) : jusqu'au refuge d'un seul trait ; échec : −2 PV.", [
            test('agilite', 'difficile', "Glisser sur le glacier", [move('refuge'), toast("Vous dévalez la langue de glace sur les fesses, en hurlant. C'est la chose la plus rapide que vous ayez jamais faite.")],
                 [dmg(2), {"type": "stopMove"}, rnd(40, [wound(), toast("Vous partez de travers, droit sur une crevasse. Le bord vous arrête, pas en douceur : <b>−2 PV et une Blessure</b>.")], [toast("Vous partez de travers et finissez dans un banc de neige dure : <b>−2 PV</b>.")])])],
@@ -391,6 +400,7 @@ dialogues['douce'] = {"scene": "Au bord de la carrière, une femme plus grande q
     C("Ces silex… je peux les voir ?", 'ysolde', once=True, cond=hero('ysolde')),
     C("C'est votre fils, le grand ?", 'selene', once=True, cond=ALL(hero('selene'), party('brann'))),
     C("Vous auriez besoin de bras, à la carrière ?", 'aldric', once=True, cond=hero('aldric')),
+    C("Nous avons trouvé le carnet de la Rousse, sous son âtre.", 'carnet', once=True, cond=has('carnet')),
     C("Nous partons.", 'depart')]),
  "chemin": N('douce', "La Source ? Deux chemins. <b>Les gorges</b>, à l'est : court, sec, et les parois tombent par plaques avec cette chaleur. Les <b>Morel</b> y tiennent des passerelles de corde ; ils font payer, et ils ont raison. <b>Le col</b>, à l'ouest : long, froid, et les loups y sont descendus avec la sécheresse. Le vieil <b>Anseau</b> garde le <b>refuge des bergers</b> ; il a des couvertures, demandez-les gentiment, il est sourd d'une oreille et de mauvaise humeur des deux. Les deux chemins se rejoignent au <b>glacier</b>. Après, c'est la Source, et la vieille <b>Mabile</b>.", None,
         effects=[qs('chemin'), qd('chemin'), reveal('gorges'), reveal('refuge'), reveal('litSec')],
@@ -442,6 +452,8 @@ dialogues['douce'] = {"scene": "Au bord de la carrière, une femme plus grande q
     C("Je ne demandais pas pour être polie.", 'selene3'),
     C("Pardon. Ça ne me regarde pas.", 'menu')]),
  "selene2": N('douce', "Alors vous savez. Ça ne règle rien. (Elle vous regarde mieux.) Vous avez les mains d'une fille de passeur. Ça se voit aux cals. Gardez-les dans vos poches chez moi.", 'menu'),
+ "carnet": N('douce', "(Elle tourne le carnet dans ses grosses mains sans l'ouvrir, comme un oiseau tombé du nid.) Alors elle avait quelque chose à dire, la Rousse. Gardez-le. Lisez-le à qui vous voulez. Pas à mes carriers : ils chantent mieux quand ils ne savent pas pourquoi.", 'menu',
+        effects=[rep('douce', 1)]),
  "selene3": N('douce', "Je sais. Vous demandiez pour savoir combien il pèse. Il pèse lourd, ma belle. Il a toujours pesé lourd.", 'menu'),
  "aldric": N('douce', "Un chevalier qui propose ses bras. On aura tout vu. Le treuil, là-bas, avec <b>Gaucher</b>. Si vous lâchez la corde, on vous enterre avec votre épée, ça fera un beau caillou de plus sur la croix.", 'menu',
         effects=[rep('douce', 1)]),
@@ -477,6 +489,7 @@ dialogues['mabile'] = {"scene": "Une hutte de branches et de peaux au pied de la
     C("(Ysolde fait monter une petite flamme bleue au creux de sa main pour se réchauffer les doigts.)", 'flamme', once=True, cond=hero('ysolde')),
     C("Chaque fois que la Dame appelle, on entend une cloche sous l'eau.", 'cloche', once=True),
     C("Elle a écrit « moi qui te parle ». La Lente a triché.", 'moi', once=True, cond=flag('pierreLue')),
+    C("(Aldric regarde la pierre longtemps, sans rien dire.)", 'aldric', once=True, cond=hero('aldric')),
     C("Au revoir, Mabile.", 'fin')]),
  "lait_oui": N('narrator', "Mabile vous tend un bol de bois. Le lait est tiède, gras, et il a un goût d'herbe. Elle sourit : elle a toutes ses dents, et elles sont petites.", 'menu',
         effects=[setf('mabilePolie'), heal(2), toast("<b>+2 PV</b>. Mabile vous regarde avec beaucoup plus d'intérêt.")]),
@@ -509,6 +522,14 @@ dialogues['mabile'] = {"scene": "Une hutte de branches et de peaux au pied de la
         variants=[V(hero('aldric'), "Parce qu'elle sonne. Chaque fois qu'un enfant est appelé, il y a une cloche sous l'eau. Je l'ai entendue. Je ne suis pas du genre à entendre des choses.")]),
  "cloche4": N('mabile', "(Elle regarde le bassin noir longtemps. Puis elle dit, plus pour elle que pour vous :) <b>Qui sonne, alors ?</b>", 'menu',
         effects=[setf('clocheDite'), toast("<i>La Dame n'a pas de cloche. À noter.</i>")]),
+ "aldric": N('mabile', "Vous regardez cette pierre comme on regarde un créancier. Vous avez donné votre parole à quelqu'un, vous. Et vous l'avez reprise.", None, choices=[
+    C("J'ai refusé de mettre le feu à un village. Chez nous, ça s'appelle rompre un serment.", 'aldric2'),
+    C("Ça ne vous regarde pas.", 'aldric_non')]),
+ "aldric2": N('mabile', "Alors vous savez une chose que la Lente ne saura jamais : qu'une parole peut être mauvaise. Elle, elle ne sait que les tenir. C'est pour ça qu'il ne faut rien lui promettre.", 'aldric3'),
+ "aldric3": N('hero', "Et quand on lui a promis quand même ?", 'aldric4'),
+ "aldric4": N('mabile', "Alors on paie. Ou quelqu'un paie à votre place. (Elle montre la pierre du menton.) C'est ce qui s'est passé ici. Vous n'êtes pas le premier à vous en vouloir d'être encore debout.", 'menu',
+        effects=[rem('aldric.mabile'), boost(1), toast("<i>Une parole peut être mauvaise. La Lente, elle, ne sait que les tenir.</i>")]),
+ "aldric_non": N('mabile', "Rien ne me regarde. Je balaie. (Elle balaie. Mais elle sourit, et ce n'est pas un sourire très gentil.)", 'menu'),
  "moi": N('mabile', "Elle a dit moi, c'est vrai. Mais le sang ne parle pas. Il coule.", None, choices=[
     C("Alors la dette n'a jamais été payée.", 'moi2'),
     C("Vous trouvez ça juste ?", 'moi3'),

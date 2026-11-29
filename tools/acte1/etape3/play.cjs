@@ -122,6 +122,17 @@ const nextRound = async () => { const r0 = await E(() => window.__game.S.round);
     await step(['4,7']);
     const enc = await E(() => ({ used: window.__game.S.encUsed.at(-1), seen: window.__seen.filter(x => /Rencontres d'été/.test(x)).length }));
     check('carte d\'été piochée (E-11)', enc.used === 'bouquetin' && enc.seen > 0 && (await state()).boost.aldric === Math.min(5, b0 + 1), JSON.stringify(enc));
+    // paquet d'été : sur la neige, seulement des cartes « En haut » ou de partout
+    await E(() => { window.__game.S.encUsed = []; });
+    const drawn = [];
+    for (let i = 0; i < 6; i++) {
+      await E(() => { window.__roll = 5; window.__pick = ['Allumer|Serrer']; });
+      await run(() => { const g = window.__game; g.S.figs.aldric.tile = g.keyOf('2,1'); return g.act(() => g.drawEncounter(g.keyOf('2,1'))); });
+      drawn.push(await E(() => window.__game.S.encUsed.at(-1)));
+    }
+    const bad = drawn.filter(id => /^En bas/.test(LEVEL.encounters.cards.find(c => c.id === id).text));
+    check('neige : aucune carte « En bas » piochée', !bad.length && drawn.length === 6, drawn.join(','));
+    await put('aldric', '4,7');
     // chaleur : un test de Force raté en bas coûte 1 boost, pas avec l'outre
     await tp('carriere'); await E(() => { window.__game.S.boost.aldric = 3; });
     await act(['Aider au treuil'], 99);
@@ -229,6 +240,15 @@ const nextRound = async () => { const r0 = await E(() => window.__game.S.round);
     await tp('grottes'); await act(['Approcher la forme']);
     check('grottes : Ancelin', (await state()).quests.ancelin === 'done', JSON.stringify((await state()).quests));
     await tp('cirque');
+    // scène d'Aldric : Mabile et le serment
+    await talk('mabile', ['Volontiers', 'Aldric regarde la pierre', 'refusé de mettre le feu', 'Au revoir']);
+    s = await state();
+    check('Aldric et Mabile : le serment', s.mem['aldric.mabile'] === true, JSON.stringify(s.mem));
+    // scène de Sélène : les morts de la glace
+    await as('selene'); await tp('glacier'); await act(['Descendre vers les morts', 'Regarder les visages']);
+    s = await state();
+    check('Sélène au glacier : les visages', s.mem['selene.glacier'] === 'visages', JSON.stringify(s.mem));
+    await as('aldric'); await tp('cirque');
   }
   // 5. la Source : crépuscule, lavandières, pierre
   await as(lead); await tp('source');
