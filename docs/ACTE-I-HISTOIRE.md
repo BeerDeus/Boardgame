@@ -448,6 +448,11 @@ Fils des héros à l'épilogue : **Sélène** entend la cloche sous la glace («
 | `acte1.liseAuChateau` / `hamelinRefuse` / `hamelinDupe` | I | II (récupérer Lise), IV (Hamelin rancunier) |
 | `acte1.contratRompu` | I (refus à Hamelin) ou III (ruse découverte) | II (accueil du baron, prime sur Sélène), IV (le contrat dans les archives) |
 | `acte1.seleneRagnier` | I | II (Grève-Basse inondée), V (Ragnier en premier sur la glace), Acte II |
+| `acte1.premierHiver` | I (victoire) | II (l'étape suit le premier appel) |
+| `acte1.pretreMerlange` | I (Ragnier) | II (piste d'Aubrin vers Merlange) |
+| `acte1.colinConnu` | I (Ragnier, ou la voix de Colin dans la bouche de Lise) | II (Hersende, le registre), V (Colin parmi les dîmes) |
+| `aldric.premierAveu` | I (« J'ai déjà rompu un serment ») | II (le baron sait qui il est), Acte II |
+| `brann.douceACherche` | I (le meunier : une grande femme de Pierrefeu le cherchait) | III (retrouvailles avec Douce) |
 | `acte1.dousePardon` | III | V (les silex de sa mère), Actes II/III (Pierrefeu) |
 | `aldric.epeePosee` | IV | Acte II (le Val) |
 | `acte1.bonnetAelis` | I | II (Hersende), V |

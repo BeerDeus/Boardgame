@@ -1,20 +1,22 @@
-# Note de reprise (Acte I)
+# Note de reprise
 
-État au 29/11/2026, pour reprendre le travail dans une nouvelle session si celle-ci s'interrompt.
+État au 29/11/2026. À lire en premier dans une nouvelle conversation.
 
-## Fait et poussé sur la branche principale
-- Histoire : `docs/ACTE-I-HISTOIRE.md` (conception), `docs/ACTE-I-ROMAN.md` (roman + « L'histoire expliquée »), `docs/HEROS.md` (origine commune et fils personnels).
-- Cartes : `tools/maps/acte1.py` → `levels/maps/etape1..5.map.json` et `docs/cartes/*.svg` ; `docs/CARTES-ACTE-I.md`.
-- Figurines : `docs/FIGURINES.md` (42, génériques).
-- Cahier des charges des niveaux : `docs/ACTE-I-NIVEAUX.md`.
-- Moteur : escorte (`walk`), `flipTile`, `blocked`/`crossBlocked`, `terrainRules`/`season`, Blessures (`rules.wounds`, cartes B-01…B-05), terrains `water`/`ice`, codes de tuiles explicites, `figurine`, `intro[].cond` + `inParty`, nouveaux modèles et paquets de monstres. Doc : `docs/SCENARIO.md`.
-- Prologue retouché (contrat du baron, Hersende, sacristie, autel, figurines).
+## Règles de travail
+- **Tout en français** : textes du jeu, messages, commits.
+- **Une seule branche** : `claude/board-game-display-engine-mg98tg` (déployée par Hostinger). Pas de nouvelle branche, pas de pull request. Commit + push directement dessus, uniquement du code testé (le jeu en ligne en dépend). Après un changement de fichiers servis : `python3 tools/build-sw.py`.
+- **Économiser le quota** : pas d'agents en parallèle ; ne lire que les fichiers utiles (les niveaux font 200 Ko : les interroger avec de petits scripts Python plutôt que de les lire en entier).
+- **Jeu physique** : tout doit être jouable sur une vraie table (tuiles codées, figurines génériques, cartes). Voir `docs/FIGURINES.md`, `docs/CARTES-ACTE-I.md`, `docs/ACTE-I-NIVEAUX.md`.
+- Poser des questions via le formulaire (AskUserQuestion) dès qu'un choix de jeu se présente.
 
-## En cours au moment de l'interruption
-- Création des niveaux `levels/etape1.json` … `levels/etape5.json` (un agent par étape, cahier commun : `docs/ACTE-I-NIVEAUX.md` + consignes par étape reprises dans la conception).
-- Si un fichier d'étape existe, il peut être incomplet : le valider (`node tools/validate-level.mjs levels/etapeN.json`), le compléter, puis le tester jusqu'à la victoire (mode test de l'éditeur : localStorage `grimoire.editor.draft` + `play.html?e=hex&level=draft`).
+## Où en est le projet
+- **Histoire** : `docs/ACTE-I-HISTOIRE.md` (conception, mémoire §10), `docs/ACTE-I-ROMAN.md` (roman + explication), `docs/HEROS.md` (origines et fils personnels).
+- **Prologue** : `levels/prologue.json`, Live.
+- **Étape I « Le premier hiver »** : FINIE, Live. Source = `tools/acte1/etape1/gen.py` (+ `vie.py` : textes de tuiles, zones de menace, rencontres, paquet « Rencontres d'hiver », ressources). Régénérer : `python3 tools/acte1/etape1/gen.py`. Tests : `node tools/acte1/etape1/play.cjs <vie|main|brindille|defaite|ruse>` (serveur `python3 -m http.server 8765 --bind 127.0.0.1` depuis la racine).
+- **Étapes II à V** : brouillons valides mais non peaufinés (`levels/etape2..5.json`, générateurs dans `tools/acte1/etape2..5/`), hors campagne (`levels/campaign.json` : seule e1 a un niveau).
+- **Moteur** (doc : `docs/SCENARIO.md`) : escorte (`walk`), `flipTile`, `blocked`/`crossBlocked`, `terrainRules`/`season`, Blessures (`rules.wounds`, cartes B-01…B-05), terrains `water`/`ice`, codes de tuiles, `figurine`, `intro[].cond`/`inParty`, textes de tuile (`tiles[k].name/teaser/desc`), rencontres placées (`tiles[k].minor`), tuiles Rencontre (`tiles[k].encounter`) + paquets par saison (`encounters`), monstres posés sur une case (`cast.cell`), rôdeurs (`cast.prowl`), condition `difficulty`.
+- **Cartes** : illustrations SVG dans `js/core/cards.js` (`ART`), planche `cards.html`. Aucune limite de nombre ; chaque carte a sa propre illustration ; texte imprimé ≤ 110 caractères.
 
-## Reste à faire ensuite
-1. Relire les cinq étapes : cohérence des clés de mémoire (`acte1.*`), objets partagés (codes O-xx), voix des personnages, difficulté croissante.
-2. Ajouter les étapes à `levels/campaign.json` (Acte I : e1…e5 → `levels/etape1.json`…, titres « Le premier hiver », « La crue », « La Source », « Le deuxième hiver », « Le troisième hiver », statut `test`), puis `python3 tools/build-sw.py`.
-3. Tester l'enchaînement Prologue → V avec la mémoire de campagne.
+## Prochaines tâches
+1. **Éditeur** (`editor.html`, `js/editor/`) : formulaires pour les nouveautés de l'Étape I (voir « Moteur » ci-dessus : textes de tuile, rencontre placée, jeton Rencontre, `cast.cell`/`prowl`, onglet « Paquets de rencontres »). Aujourd'hui l'éditeur les conserve mais ne permet pas de les modifier.
+2. **Étape II « La crue »** : la peaufiner au niveau de l'Étape I (voir l'exigence « Densité et vie » de `docs/ACTE-I-NIVEAUX.md` : aucune tuile vide, zones de menace avec rôdeurs, rencontres placées, paquet « Rencontres de crue » C-01…, butin, ressources R-xx), relire les textes, tester jusqu'à la victoire, puis l'ajouter à la campagne en Live.
