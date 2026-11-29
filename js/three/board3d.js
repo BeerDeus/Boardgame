@@ -189,6 +189,14 @@ export class Board3D {
     this.buildEdges(t, true);
     if (t.poi && !t.poiHidden) this.popPoi(t);
   }
+  /** Tuile retournée : nouveau terrain (dessus, décor, hauteur) ; les figurines et le jeton suivent la hauteur */
+  async setTileTerrain(key, terrain) {
+    const t = this.tiles.get(key); if (!t?.setTerrain) return;
+    t.data.terrain = terrain; this.s.invalidate(30);
+    await t.setTerrain(terrain);
+    if (t.poi) t.poi.position.y = t.topY;
+    this.arrange(key); this.s.invalidate(4);
+  }
   /** Case visitée (pleines couleurs) ou seulement visible (voilée) */
   setExplored(key, v) { const t = this.tiles.get(key); if (t?.setExplored) { t.setExplored(v); this.s.invalidate(2); } }
   /**

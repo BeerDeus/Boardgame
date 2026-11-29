@@ -38,6 +38,8 @@ tools/        build-sw.py (cache hors-ligne + version), validate-level.mjs, aper
 
 **Principe** : l'app arbitre, la table physique joue. Chaque découverte déclenche des consignes de mise en place : tuiles, jetons, figurines. Les jets se font avec de vrais dés D100.
 
+**Acte I (11/2026)** : codes de tuiles explicites (`tiles[k].code`), terrains eau et glace (texture teintée `tintTex`), cases infranchissables (`blocked`, `rules.crossBlocked`), tuiles retournées à chaud (`flipTile`, état dans la sauvegarde), règles de terrain par saison (`season`, `terrainRules` enter/turnStart/leave, `stopMove`), PNJ qui marchent (`cast[].walk`, phase de marche au début des Ténèbres), Blessures de campagne (`rules.wounds`, cartes B-01…B-05, `campaign.wounds`), figurine générique (`cast[].figurine`), pages d'intro conditionnelles, 8 nouveaux modèles et 4 paquets de monstres. Détails : `docs/SCENARIO.md`.
+
 ## 2. Ce qui marche bien
 - Boucle complète du Prologue : intro, mise en place, manches, exploration, PNJ et dialogues, quêtes, combat, Ténèbres, glas, victoire/défaite, XP.
 - Tuiles qui tombent une par une avec leur numéro, illustration peinte plaquée sur les tuiles.

@@ -1,5 +1,5 @@
 // Éditeur de niveaux Grimoire : produit un fichier niveau JSON (levels/<id>.json) lu par le jeu.
-import { emptyLevel, LEVEL_FORMAT } from '../core/level.js';
+import { emptyLevel, LEVEL_FORMAT, SEASONS, TERRAIN_WHEN } from '../core/level.js';
 import { checkLevel, walk, KINDS, TEAMS } from '../core/level-check.js';
 import { STATS, DIFFICULTIES } from '../core/stats.js';
 import { HEROES } from '../core/heroes.js';
@@ -143,9 +143,15 @@ function panelGeneral() {
     field('Au départ', input(L.boost.start, v => { L.boost.start = v; changed(); }, { type: 'number', cls: 'num' })),
     field('Maximum', input(L.boost.max, v => { L.boost.max = v; changed(); }, { type: 'number', cls: 'num' })),
     field('Gagnés par manche', input(L.boost.perRound, v => { L.boost.perRound = v; changed(); }, { type: 'number', cls: 'num' }))));
+  // Acte I : saison, Blessures, cases infranchissables (champs créés seulement s'ils servent)
+  const rules = L.rules || {}, rctx = { ...ctx, changed: () => { if (Object.keys(rules).length) L.rules = rules; else delete L.rules; changed(); } };
+  p.append(h('h3', {}, 'Saison et règles'), row(
+    field('Saison', select(L.season || '', Object.entries(SEASONS), v => { if (v) L.season = v; else delete L.season; changed(); }, { empty: '(aucune)' }), 'Affichée dans la bannière de manche et le HUD. Les effets se règlent dans « Événements › Règles de terrain ».'),
+    field('Blessures', checkbox(rules.wounds, v => { if (v) rules.wounds = true; else delete rules.wounds; rctx.changed(); }, 'Un héros qui tombe prend une carte Blessure'), '−10 à une stat tirée au sort, pour cette étape et toute la suivante.')),
+    h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, 'Les héros traversent les cases infranchissables si… (ex. le groupe a une barque)'), condEditor(rules, 'crossBlocked', rctx)));
   p.append(h('h3', {}, 'Introduction (pages de narration)'));
   const pages = h('div');
-  L.intro.forEach((pg, i) => pages.append(narrBlock(pg, `Page ${i + 1}`, () => { L.intro.splice(i, 1); changed(); render(); })));
+  L.intro.forEach((pg, i) => { const b = narrBlock(pg, `Page ${i + 1}`, () => { L.intro.splice(i, 1); changed(); render(); }); b.append(fieldFor('cond', pg, 'cond', ctx, 'Affichée seulement si (ex. « Le héros fait partie du groupe »)')); pages.append(b); });
   p.append(pages, btn('+ Page d\'introduction', () => { L.intro.push({ title: '', image: IMAGES[0], text: '' }); changed(); render(); }, 'small'));
   L.victoryText ||= { title: 'Victoire', image: IMAGES[3], text: '' }; L.defeatText ||= { title: 'Défaite', image: IMAGES[1], text: '' };
   p.append(h('h3', {}, 'Fin'), narrBlock(L.victoryText, 'Texte de victoire'), narrBlock(L.defeatText, 'Texte de défaite'));
@@ -223,7 +229,7 @@ function panelCast() {
     row(idField('cast', c.id, v => { c.id = v; ui.sel.cast = v; }, new Set(L.cast.map(x => x.id))), fieldFor('text', c, 'name', ctx, 'Nom'), fieldFor('text', c, 'role', ctx, 'Rôle')),
     row(field('Camp', select(c.team, Object.entries(TEAMS), v => { c.team = v; if (['enemy', 'boss'].includes(v)) { c.hp ??= 2; c.atk ??= 40; c.def ??= 5; c.color = '#8a1c1c'; c.base = '#6a1616'; } changed(); render(); })),
       field('Modèle 3D', select(c.kind, Object.entries(KINDS), v => { c.kind = v; changed(); })),
-      fieldFor('place', c, 'place', ctx, 'Lieu'), field('Couleur du socle', input(c.base || c.color, v => { c.base = v; changed(); }, { type: 'color' }))),
+      fieldFor('place', c, 'place', ctx, 'Lieu'), field('Figurine de la boîte', input(c.figurine, v => { if (v) c.figurine = v; else delete c.figurine; changed(); }, { placeholder: 'ex. Prêtre' }), 'Consigne : « Figurine Prêtre — père Aubrin ». Voir docs/FIGURINES.md.'), field('Couleur du socle', input(c.base || c.color, v => { c.base = v; changed(); }, { type: 'color' }))),
     row(fieldFor('wave', c, 'spawnOn', ctx, 'Apparaît avec la vague (sinon en entrant dans le lieu)'), fieldFor('number', c, 'minParty', ctx, 'Seulement à partir de N héros'),
       field('Pose', select(c.idle || 'idle', [['idle', 'Debout'], ['sit', 'Assis']], v => { if (v === 'idle') delete c.idle; else c.idle = v; changed(); }))));
   if (foe) {
@@ -243,11 +249,25 @@ function panelCast() {
     form.append(h('h3', {}, 'Quand on lui parle'), h('p', { class: 'muted' }, 'La première règle dont la condition est vraie choisit le dialogue. « Rien à dire » affiche la réplique ci-dessous.'), rbox,
       btn('+ Règle', () => { rules.push({ dialogue: Object.keys(L.dialogues)[0] || '' }); changed(); render(); }, 'small'),
       field('Réplique quand il n\'a rien à dire', input(L.idleLine[c.id], v => { if (v) L.idleLine[c.id] = v; else delete L.idleLine[c.id]; changed(); })),
+      walkEditor(c),
       btn('Créer un dialogue pour ce personnage', () => { const id = uniqueId(c.id, new Set(Object.keys(L.dialogues))); L.dialogues[id] = { start: 'a', nodes: { a: { s: c.id, t: 'Bonjour, voyageurs.', next: null } } }; rules.push({ dialogue: id }); ui.tab = 'dialogues'; ui.sel.dialogue = id; changed(); render(); }, 'ghost'));
   }
   return h('div', { class: 'split' }, side, form);
 }
 const condEditorField = (o, k, label) => h('label', { class: 'fld' }, h('span', {}, label), condEditor(o, k, ctx));
+/** PNJ qui marche (escorte) : chemin case par case, avancé au début de chaque phase des Ténèbres */
+function walkEditor(c) {
+  const box = h('details', { class: 'card', open: c.walk ? true : undefined }, h('summary', {}, h('b', {}, 'Marche (escorte)'), h('small', {}, c.walk ? ` · ${(c.walk.path || '').split(';').filter(Boolean).length} case(s)` : ' · immobile')));
+  box.append(field('Ce PNJ marche', checkbox(!!c.walk, v => { if (v) c.walk = { path: L.places.find(p => p.id === c.place)?.cell?.join(',') || '', steps: 1 }; else delete c.walk; changed(); render(); }, 'Avance seul à chaque phase des Ténèbres')));
+  if (!c.walk) return box;
+  const w = c.walk;
+  box.append(fieldFor('cells', w, 'path', ctx, 'Chemin (c,r;c,r… — 1re case = départ, cases voisines)'),
+    row(fieldFor('number', w, 'steps', ctx, 'Cases par phase', 1), fieldFor('bool', w, 'hidden', ctx, 'Caché tant qu\'on ne l\'a pas trouvé (case explorée ou héros à côté)')),
+    fieldFor('cond', w, 'cond', ctx, 'Avance si (vide = toujours)'),
+    fieldFor('effects', w, 'onStep', ctx, 'À chaque pas'),
+    fieldFor('effects', w, 'onArrive', ctx, 'En arrivant (dernière case)'));
+  return box;
+}
 
 // --- dialogues
 function panelDialogues() {
@@ -314,7 +334,15 @@ function panelEvents() {
     icoBtn('✕', 'Supprimer', () => { L.zones.splice(i, 1); changed(); render(); }, 'del')))));
   const rm = h('div');
   L.remember.forEach((r, i) => rm.append(h('div', { class: 'card' }, row(fieldFor('text', r, 'key', ctx, 'Clé (ex. etape1.marchandSauve)'), fieldFor('flag', r, 'flag', ctx, 'Valeur = ce drapeau'), fieldFor('text', r, 'value', ctx, 'ou valeur fixe'), icoBtn('✕', 'Supprimer', () => { L.remember.splice(i, 1); changed(); render(); }, 'del')))));
+  const tr = h('div');
+  (L.terrainRules || []).forEach((r, i) => tr.append(h('div', { class: 'card' },
+    h('div', { class: 'card-h' }, h('b', {}, r.label || r.id || `Règle ${i + 1}`), icoBtn('✕', 'Supprimer', () => { L.terrainRules.splice(i, 1); if (!L.terrainRules.length) delete L.terrainRules; changed(); render(); }, 'del')),
+    row(fieldFor('text', r, 'id', ctx, 'Identifiant'), fieldFor('text', r, 'label', ctx, 'Nom (ex. Eau glacée)'), field('Quand', select(r.when, Object.entries(TERRAIN_WHEN), v => { r.when = v || 'enter'; changed(); }))),
+    row(fieldFor('terrain', r, 'terrain', ctx, 'Terrain (vide = tous)'), fieldFor('cells', r, 'cells', ctx, 'Et/ou cases (c,r;c,r…)')),
+    fieldFor('cond', r, 'cond', ctx, 'Seulement si'), fieldFor('effects', r, 'effects', ctx, 'Effets (sur le héros concerné, qui est le héros actif)'))));
   return h('div', { class: 'panel' },
+    h('h2', {}, 'Règles de terrain (saisons)'), h('p', { class: 'muted' }, 'Ex. hiver : entrer dans l\'eau coûte 1 PV ; glace : « Arrêter le déplacement ». Une règle vise un terrain et/ou des cases (les deux doivent correspondre).'), tr,
+    btn('+ Règle de terrain', () => { (L.terrainRules ||= []).push({ id: uniqueId('regle', new Set((L.terrainRules || []).map(x => x.id))), label: '', when: 'enter', terrain: 'water', effects: [] }); changed(); render(); }, 'small'),
     h('h2', {}, 'Événements de glas'), h('p', { class: 'muted' }, 'Déclenchés quand la cloche atteint ce nombre de glas (fin de chaque manche).'), ge,
     row(btn('+ Événement de glas', () => { const n = prompt('Au glas numéro ?', '3'); if (n && +n > 0) { L.glasEvents[+n] ||= []; changed(); render(); } }, 'small')),
     h('h2', {}, 'Zones verrouillées'), h('p', { class: 'muted' }, 'Peignez les cases d\'une zone dans l\'onglet Carte. Elles restent invisibles jusqu\'à l\'effet « Déverrouiller une zone ».'), zs,

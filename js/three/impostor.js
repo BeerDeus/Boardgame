@@ -39,7 +39,7 @@ export async function createBaker(res = 128, N = 8) {
     const f = await makeFigure({ ...data, name: '' });
     f.userData.anim?.mixer.update(0.3);
     const box = new THREE.Box3().setFromObject(f.userData.inner), h = box.max.y;
-    const pc = new THREE.PerspectiveCamera(24, 1, 0.05, 20), ty = h * (data.kind === 'fox' || data.kind === 'horse' ? 0.6 : 0.74), d = h * 1.05;
+    const pc = new THREE.PerspectiveCamera(24, 1, 0.05, 20), ty = h * (['fox', 'horse', 'silure'].includes(data.kind) ? 0.6 : 0.74), d = h * 1.05;
     pc.position.set(d * 0.32, ty + d * 0.12, d); pc.lookAt(0, ty, 0);
     f.rotation.y = 0.15; scene.add(f);
     r.setSize(size, size); r.render(scene, pc);

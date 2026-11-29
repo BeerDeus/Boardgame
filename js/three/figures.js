@@ -192,7 +192,16 @@ export const GLB = {
   skeleton:  { url: KK + 'Skeleton_Minion.glb', height: 0.58, anims: KAY, weapons: { r: 'Skeleton_Blade' } },
   skelwarrior: { url: KK + 'Skeleton_Warrior.glb', height: 0.62, anims: KAY, weapons: { r: 'Skeleton_Axe', l: 'Skeleton_Shield_Small_A' } },
   skelrogue: { url: KK + 'Skeleton_Rogue.glb', height: 0.6, anims: { ...KAY, attack: 'Dualwield_Melee_Attack_Stab' }, weapons: { r: 'Skeleton_Blade', l: 'Skeleton_Blade' } },
-  sonneur:   { url: KK + 'Skeleton_Mage.glb', height: 0.86, anims: { ...KAY, attack: 'Spellcast_Shoot' }, tint: 0xffb3a0, weapons: { r: 'Skeleton_Staff' } },
+  sonneur:   { url: KK + 'Skeleton_Mage.glb', height: 0.86, big: 1.35, anims: { ...KAY, attack: 'Spellcast_Shoot' }, tint: 0xffb3a0, weapons: { r: 'Skeleton_Staff' } },
+  // Acte I : modèles KayKit réutilisés (taille, teinte) en attendant de vrais modèles
+  soldier:   { url: KK + 'Knight.glb', height: 0.6, civil: true, anims: KAY, tint: 0x8c9ab0, hide: ['1H_Sword_Offhand', 'Badge_Shield', 'Round_Shield', 'Spike_Shield', '2H_Sword', 'Knight_Cape'] }, // soldat du baron : épée, écu, casque
+  noble:     { url: KK + 'Rogue_Hooded.glb', height: 0.63, civil: true, anims: KAY, tint: 0x6a5470, hide: [...HEROW, 'Knife', 'Knife_Offhand'] }, // vêtements sombres, cape
+  priest:    { url: KK + 'Mage.glb', height: 0.6, civil: true, anims: KAY, tint: 0xa0785a, hide: ['Spellbook', 'Spellbook_open', '1H_Wand', 'Mage_Hat', 'Mage_Cape'] }, // robe brune, bâton
+  oldwoman:  { url: KK + 'Rogue_Hooded.glb', height: 0.47, civil: true, stoop: 0.16, anims: KAY, tint: 0xc8b8a0, hide: [...HEROW, 'Knife', 'Knife_Offhand', 'Rogue_Cape'] }, // voûtée, plus petite
+  drowned:   { url: KK + 'Skeleton_Minion.glb', height: 0.58, anims: KAY, tint: 0x8fae98 }, // noyé : vert-gris, mains nues
+  washer:    { url: KK + 'Mage.glb', height: 0.62, civil: true, anims: { ...KAY, attack: 'Spellcast_Shoot' }, tint: 0xf4f8fa, hide: ['Spellbook', 'Spellbook_open', '1H_Wand', '2H_Staff', 'Mage_Hat'] }, // lavandière spectrale
+  ghost:     { url: KK + 'Rogue_Hooded.glb', height: 0.63, civil: true, ghost: 0.55, anims: KAY, tint: 0xdfe9f2, hide: [...HEROW, 'Knife', 'Knife_Offhand'] }, // fantôme pâle, semi-transparent
+  silure:    { url: 'assets/models/Fox.glb', height: 0.32 * 1.9, big: 1.35, anims: { idle: 'Survey', move: 'Run', attack: 'Run' }, tint: 0x7d8a6e }, // poisson-chat géant (substitut)
   fox:   { url: 'assets/models/Fox.glb', height: 0.32, anims: { idle: 'Survey', move: 'Run', attack: 'Run' } },
   wolf:  { url: 'assets/models/Fox.glb', height: 0.32, anims: { idle: 'Survey', move: 'Run', attack: 'Run' }, tint: 0x8a8580 },
   horse: { url: 'assets/models/Horse.glb', height: 0.6, anims: { move: 'horse_A_' } },
@@ -243,8 +252,10 @@ async function buildGLB(kind) {
       m.castShadow = true; m.receiveShadow = true; m.material = m.material.clone(); m.frustumCulled = false;
       if (def.civil && m.material.map) m.material.map = civilMap(m.material.map, def.tint || 0xd8c3a0);
       else if (def.tint) m.material.color?.multiply(new THREE.Color(def.tint));
+      if (def.ghost) { m.material.transparent = true; m.material.opacity = def.ghost; m.material.depthWrite = false; m.castShadow = false; }
     }
   });
+  if (def.stoop) obj.rotation.x = def.stoop; // silhouette voûtée
   const mixer = new THREE.AnimationMixer(obj), actions = {};
   for (const clip of gltf.animations) actions[clip.name] = mixer.clipAction(clip);
   return { obj: wrap, mixer, actions, def, busy: 0, current: null };
@@ -294,7 +305,7 @@ function nameBand(name, color, r) {
 export async function makeFigure(data) {
   const root = new THREE.Group(), team = new THREE.Color(data.base || data.color);
   const inner = new THREE.Group(); root.add(inner);
-  const big = data.kind === 'sonneur' ? 1.35 : 1;
+  const big = GLB[data.kind]?.big || 1;
   const b = base(team); b.scale.set(1.12 * big, 1, 1.12 * big); inner.add(b);
   let anim = null;
   if (GLB[data.kind]) {

@@ -35,7 +35,7 @@
   </header>
   <div id="out"></div>
   <script type="module">
-    import { itemCardSVG, cardBackSVG } from './js/core/cards.js';
+    import { itemCardSVG, cardBackSVG, woundCard, WOUND_CODES } from './js/core/cards.js';
     import { campaignLevels } from './js/core/campaign.js';
     const out = document.getElementById('out');
     const dl = (name, svg) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); a.download = name; a.click(); };
@@ -49,6 +49,10 @@
       const sheet = document.createElement('div'); sheet.className = 'sheet'; out.append(sheet);
       for (const [id, it] of items) { seen.add(it.code || it.name); const svg = itemCardSVG(it); sheet.append(card(svg, `${it.code || '?'} · ${it.name}`, `${it.code || id}.svg`)); }
     }
+    // cartes Blessure (règle « Blessures » des niveaux : un héros qui tombe en prend une)
+    out.insertAdjacentHTML('beforeend', '<h2>Blessures</h2>');
+    const wounds = document.createElement('div'); wounds.className = 'sheet'; out.append(wounds);
+    for (const stat of Object.keys(WOUND_CODES)) { const it = woundCard(stat); wounds.append(card(itemCardSVG(it), `${it.code} · Blessure (${it.typeLabel})`, `${it.code}.svg`)); }
     out.insertAdjacentHTML('beforeend', '<h2>Verso commun</h2>');
     const back = document.createElement('div'); back.className = 'sheet'; out.append(back);
     back.append(card(cardBackSVG(), 'Verso (toutes les cartes)', 'verso-objet.svg'));

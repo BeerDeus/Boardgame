@@ -76,7 +76,7 @@ Toutes les briques se choisissent dans des menus de l'éditeur (`js/core/level.j
 - **sur l'état du niveau** : drapeau posé ou non, objet possédé ou non, état de quête ;
 - **sur le héros actif** : qui c'est, une de ses stats ≥ N, ses PV ≤ N, il est blessé ;
 - **sur la partie** : nombre de héros, manche, glas, nuit, compteur ;
-- **sur les lieux et figurines** : ennemis présents ou non à un lieu, figurine en vie ;
+- **sur les lieux et figurines** : ennemis présents ou non à un lieu, figurine en vie, case infranchissable, PNJ marcheur sur une case / cases restantes ;
 - **mémoire** : réputation, mémoire de campagne ;
 - **combinaisons** : **NON**, toutes, au moins une.
 
@@ -99,4 +99,24 @@ Chaque objet a une **carte physique** (format poker 63 × 88 mm) : code (O-01…
 
 **Quêtes** : jamais affichées aux joueurs (ni panneau, ni fenêtre, ni marqueur) : ils prennent des notes. Elles restent suivies en interne (conditions « état d'une quête », XP de fin d'étape). Pour guider, utiliser des messages d'avancement (ex. un compteur + « Plus qu'un objet… » en italique).
 **Personnages** : « Quand on lui parle », c'est la première règle dont la condition est vraie qui choisit le dialogue. Si aucun dialogue, le PNJ dit sa réplique.
-**Carte** : `hexMap` (lignes « odd-r »), `tiles["col,ligne"] = { terrain, zone }`, lieux avec `cell: [col, ligne]`. Les codes des tuiles physiques (F-01…) sont attribués ligne par ligne.
+**Carte** : `hexMap` (lignes « odd-r »), `tiles["col,ligne"] = { terrain, zone, code, label, blocked }`, lieux avec `cell: [col, ligne]`. Les codes des tuiles physiques (F-01…) sont attribués ligne par ligne, sauf si la case a un **code explicite** (`code: "A-F07"`, onglet Carte › « Code / infranchissable ») : la même tuile physique peut alors servir dans plusieurs niveaux. Terrains : village, forêt, lande, rochers, marais, ruines, terres brûlées, crypte, neiges, **eau** (E) et **glace** (G).
+
+## Mécaniques de l'Acte I (champs du niveau)
+Toutes se règlent dans l'éditeur et sont vérifiées par `tools/validate-level.mjs`. Les cases s'écrivent `"c,r"` (colonne, ligne), plusieurs cases `"c,r;c,r;…"`.
+
+| Champ | Où dans l'éditeur | Effet |
+|---|---|---|
+| `season` : `hiver` \| `printemps` \| `ete` \| `automne` \| `grandgel` | Général › Saison et règles | Libellé dans la bannière de manche et le HUD (« Hiver »). |
+| `rules.wounds: true` | Général | Un héros qui tombe prend une **carte Blessure** (B-01…B-05) : −10 à une stat tirée au sort (Force, Agilité, Intelligence, Volonté, Combat ; jamais deux fois la même), pour cette étape **et toute l'étape suivante**. |
+| `rules.crossBlocked` (condition) | Général | Si elle est vraie, les héros traversent et occupent les cases infranchissables (ex. `{ "type": "has", "item": "barque" }`). |
+| `tiles[k].blocked`, `tiles[k].label` | Carte › Code / infranchissable | Case **infranchissable** (héros et monstres), toujours révélée ; la portée d'attaque passe au-dessus. Toucher la case : « Infranchissable — *libellé* ». |
+| `terrainRules: [{ id, label, terrain?, cells?, when, cond?, effects }]` | Événements › Règles de terrain | `when` : `enter` (à chaque pas, après l'exploration de la case), `turnStart` (début du tour du héros sur la case), `leave` (en la quittant). Vise un terrain et/ou des cases (les deux doivent correspondre). Le héros concerné est le héros actif. |
+| `cast[i].walk: { path, steps?, hidden?, cond?, onStep?, onArrive? }` | Personnages › Marche (escorte) | **PNJ qui marche** : la 1re case du chemin est sa case de départ, cases voisines deux à deux. Au début de chaque phase des Ténèbres (avant les monstres), s'il est vivant et que `cond` est vraie, il avance de `steps` cases (défaut 1) ; `onStep` à chaque pas, `onArrive` sur la dernière case. `hidden` : figurine posée seulement quand sa case a été explorée ou qu'un héros est sur sa case ou à côté ; retirée s'il entre dans une case non révélée. On lui parle depuis sa case ou une case voisine. Les monstres l'ignorent ; pas d'embuscade. Pendant ces effets, il n'y a pas de héros actif (préférer « Tous les héros »). |
+| `cast[i].figurine` (texte) | Personnages › Figurine de la boîte | Consignes : « Figurine **Prêtre** — père Aubrin » (voir `docs/FIGURINES.md`). |
+| `intro[i].cond` (condition) | Général › pages d'introduction | Page sautée si la condition est fausse (ex. `inParty`). |
+
+**Nouvelles briques**
+- Effets : **Retourner des tuiles** `flipTile { cells, terrain?, blocked, label? }` (terrain vide = inchangé ; consigne groupée « Retournez la tuile A-F07 (côté inondé) » ; un héros sur une case devenue infranchissable est poussé vers la case libre la plus proche) ; **Arrêter le déplacement** `stopMove` ; **Arrêter / faire repartir un PNJ qui marche** `walkerStop` / `walkerGo { cast }` (passent outre sa condition) ; **Carte Blessure** `wound { who }` ; **Guérir les Blessures** `healWounds { who }` (aussi dans la campagne).
+- Conditions : `onTerrain { terrain }` (héros actif sur ce terrain), `tileBlocked { cell }`, `walkerAt { cast, cell }`, `walkerLeft { cast, n }` (il reste au plus n cases), `hasWound { stat? }` (héros actif blessé, de cette stat si précisée), `inParty { hero }` (le héros fait partie du groupe).
+- Modèles : soldat, noble, prêtre, vieille femme, noyé, silure géant (boss), lavandière spectrale, fantôme — et leurs paquets de monstres (noyés, soldats, silure, lavandières) dans `js/core/monsters.js`.
+- Campagne : `wounds[héros] = [{ stat, n: -10, left: 1 }]` (`js/core/campaign.js`). Au début d'une étape, les Blessures en cours s'appliquent et sont rappelées ; à la fin (victoire ou défaite), elles s'usent et celles reçues partent pour l'étape suivante. En test depuis l'éditeur, rien n'est lu ni enregistré.

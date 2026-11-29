@@ -16,7 +16,7 @@ import { buildProps, hexSampler } from '../three/props.js';
 import { tween, ease, rng, hashStr } from '../core/tween.js';
 import { settings } from '../core/settings.js';
 
-const HEIGHT = { crypt: 0.2, snow: 0.6, rock: 0.52, forest: 0.34, ruins: 0.4, village: 0.3, plains: 0.26, burned: 0.24, swamp: 0.16 };
+const HEIGHT = { crypt: 0.2, snow: 0.6, rock: 0.52, forest: 0.34, ruins: 0.4, village: 0.3, plains: 0.26, burned: 0.24, swamp: 0.16, water: 0.1, ice: 0.13 };
 const WATER = 0.04, FOGY = 0.1;
 
 function hexFrameTexture() {
@@ -49,7 +49,7 @@ export async function createEngine(container, { onProgress, story }) {
   const side = new THREE.MeshStandardMaterial({ map: sideTex, color: 0x6a5a4c, roughness: 0.95 });
   const fogTop = new THREE.MeshStandardMaterial({ map: tileBackTexture(1, true), color: 0x8a8a96, roughness: 0.7 });
   const mats = {};
-  const matFor = t => { if (!mats[t]) { mats[t] = new THREE.MeshStandardMaterial({ roughness: 0.95 }); terrainTex(t).then(x => { mats[t].map = x; mats[t].needsUpdate = true; const gm = greys.get(mats[t]); if (gm) { gm.map = x; gm.needsUpdate = true; } }); } return mats[t]; };
+  const matFor = t => { if (!mats[t]) { mats[t] = new THREE.MeshStandardMaterial({ roughness: TERRAINS[t].tintTex ? 0.6 : 0.95, ...(TERRAINS[t].tintTex ? { color: new THREE.Color(TERRAINS[t].tint) } : {}) }); terrainTex(t).then(x => { mats[t].map = x; mats[t].needsUpdate = true; const gm = greys.get(mats[t]); if (gm) { gm.map = x; gm.needsUpdate = true; } }); } return mats[t]; };
   const overlayGeo = new THREE.CircleGeometry(R * 0.97, 6).rotateX(-Math.PI / 2).rotateY(Math.PI / 6);
   const fogTex = radialTexture('rgba(190,195,210,0.9)', 'rgba(140,145,160,0.45)');
   // Case visible mais jamais visitée : en noir et blanc (même matériau, couleurs désaturées dans le shader) ;
@@ -88,7 +88,8 @@ export async function createEngine(container, { onProgress, story }) {
   board = new Board3D(stage, grid, {
     figScale: 0.95, poiScale: 1.3, focusDist: 4, postfx: true, homeDist: Math.max(8.5, span * 0.85), cineDist: 2.6, overlayTex: hexFrameTexture(),
     createTile(cell, data) {
-      const h = (HEIGHT[data.terrain] || 0.3) + rng(hashStr(data.key))() * 0.05;
+      const jit = rng(hashStr(data.key))() * 0.05;
+      let h = (HEIGHT[data.terrain] || 0.3) + jit;
       const g = new THREE.Group();
       const col = new THREE.Group(); g.add(col);
       const depth = h + 0.7;
@@ -99,22 +100,35 @@ export async function createEngine(container, { onProgress, story }) {
         for (let i = cap.start; i < cap.start + cap.count; i++) { const v = idx.getX(i); uv.setXY(v, ...art.uv(data.key, pos.getX(v), pos.getZ(v))); }
         uv.needsUpdate = true;
       }
-      const topCol = painted ? art.mat : matFor(data.terrain), topGrey = greyOf(topCol);
+      let topCol = painted ? art.mat : matFor(data.terrain), topGrey = greyOf(topCol);
       let seen = false, up = false; // case visitée · tuile posée
       const topNow = () => (seen ? topCol : topGrey);
       const mesh = new THREE.Mesh(geo, [side, topNow(), side]);
       mesh.position.y = h - depth / 2; mesh.castShadow = true; mesh.receiveShadow = true; col.add(mesh);
-      const props = painted ? null : buildProps(data.terrain, rng(hashStr(data.key)), hexSampler(R, R * 0.42), 0.95, settings.gfx.props);
+      let props = painted ? null : buildProps(data.terrain, rng(hashStr(data.key)), hexSampler(R, R * 0.42), 0.95, settings.gfx.props);
       if (props) { props.position.y = h; col.add(props); }
       const overlay = new THREE.Mesh(overlayGeo, board.reachMat); overlay.position.y = h + 0.004; col.add(overlay);
       const fog = new THREE.Sprite(new THREE.SpriteMaterial({ map: fogTex, transparent: true, depthWrite: false, opacity: 0.55, color: 0x9aa0b0 }));
       fog.scale.set(R * 3.2, R * 1.6, 1); fog.position.y = FOGY + 0.25; g.add(fog);
       let torchLit = false; // la torche du village ne s'allume qu'une fois la tuile posée (sinon flamme dans le vide)
       const lightTorch = () => { if (torchLit || data.terrain !== 'village') return; torchLit = true; stage.addTorch(new THREE.Vector3(cell.x - R * 0.5, h + 0.35, cell.z + R * 0.3), 0xff8a3a, 1.6); };
-      const hidden = FOGY - h; // le sommet affleure juste au-dessus de l'eau
+      let hidden = FOGY - h; // le sommet affleure juste au-dessus de l'eau
       const tile = {
         group: g, top: col, hit: mesh, overlay, topY: h, poiPos: { x: R * 0.5, z: -R * 0.32 },
         setExplored(v) { seen = v; if (up) mesh.material = [side, topNow(), side]; },
+        /** Tuile retournée (effet « flipTile ») : nouveau dessus, décor et hauteur, avec un demi-tour animé */
+        async setTerrain(terrain) {
+          const h2 = (HEIGHT[terrain] || 0.3) + jit, anim = up && g.visible;
+          if (anim) await tween({ duration: 0.22, ease: ease.inQuad, update: k => { col.position.y = k * 0.35; col.rotation.x = k * Math.PI / 2; } });
+          if (!painted) { topCol = matFor(terrain); topGrey = greyOf(topCol); }
+          if (props) { col.remove(props); props.geometry.dispose(); props = null; }
+          if (!painted) { props = buildProps(terrain, rng(hashStr(data.key + terrain)), hexSampler(R, R * 0.42), 0.95, settings.gfx.props); if (props) { props.position.y = h2; col.add(props); } }
+          h = h2; mesh.scale.y = (h2 + 0.7) / depth; mesh.position.y = h2 - (h2 + 0.7) / 2; overlay.position.y = h2 + 0.004; hidden = FOGY - h2;
+          tile.topY = h2; if (tile.codeSp) tile.codeSp.position.y = h2 + 0.2;
+          mesh.material = [side, up ? topNow() : fogTop, side];
+          if (anim) await tween({ duration: 0.3, ease: ease.outBack, update: k => { col.position.y = (1 - k) * 0.35; col.rotation.x = (1 - k) * -Math.PI / 2; } });
+          col.position.y = up ? 0 : hidden; col.rotation.x = 0;
+        },
         async reveal(animate, state = true, { onLand } = {}) {
           if (!animate) {
             col.position.y = state ? 0 : hidden; col.rotation.set(0, 0, 0); fog.visible = !state; up = state; mesh.material = [side, state ? topNow() : fogTop, side];

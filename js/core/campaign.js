@@ -58,9 +58,17 @@ export function loadCampaign() {
   try { return { completed: [], memory: {}, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return { completed: [], memory: {} }; }
 }
 export function saveCampaign(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} }
-/** Fin d'étape : mémoire, XP (victoire seulement, une fois par héros et par étape), objets conservés */
-export function completeStep(id, { win, memory = {}, xp = {}, stash = {} }) {
+/** Fin d'étape : mémoire, XP (victoire seulement, une fois par héros et par étape), objets conservés, Blessures
+ *  wounds = { héros: [{ stat, n }] } reçues pendant l'étape : elles s'appliqueront à toute l'étape suivante. */
+export function completeStep(id, { win, memory = {}, xp = {}, stash = {}, wounds = {} }) {
   const c = loadCampaign();
+  // Blessures : celles de l'étape qui finit (victoire ou défaite) s'usent, les nouvelles partent pour l'étape suivante
+  c.wounds ||= {};
+  for (const hid of Object.keys(xp)) {
+    const left = (c.wounds[hid] || []).map(w => ({ ...w, left: (w.left ?? 1) - 1 })).filter(w => w.left > 0);
+    for (const w of wounds[hid] || []) if (!left.some(x => x.stat === w.stat)) left.push({ stat: w.stat, n: w.n ?? -10, left: 1 });
+    if (left.length) c.wounds[hid] = left; else delete c.wounds[hid];
+  }
   const gains = {};
   for (const [hid, n] of Object.entries(xp)) {
     const p = heroProgress(c, hid), before = levelOf(p.xp), already = p.won.includes(id);
@@ -75,6 +83,8 @@ export function completeStep(id, { win, memory = {}, xp = {}, stash = {} }) {
   }
   saveCampaign(c); return gains;
 }
+/** Blessures en cours d'un héros (campagne) : [{ stat, n, left }] */
+export const woundsOf = (c, hid) => c.wounds?.[hid] || [];
 /** Efface toute la progression de campagne (étapes, XP, niveaux, avantages, mémoire, réputation,
  *  objets conservés) et les parties en cours. */
 export function resetCampaign() {

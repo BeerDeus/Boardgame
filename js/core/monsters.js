@@ -5,7 +5,7 @@
 // Champs d'une carte :
 //   init    initiative (10 = très rapide, 90 = très lent)
 //   move    cases de déplacement vers le héros le plus proche (0 = ne bouge pas)
-//   atk     { dmg: dégâts (1-2), bonus: ±% de chance, range: 0 = même case, 1 = case voisine, 2 = à 2 cases, aoe: tous les héros de la case }
+//   atk     { dmg: dégâts (1-2), bonus: ±% de chance, range: 0 = même case, 1 = case voisine, 2 = à 2 cases, aoe: tous les héros à portée (range 0 : la case) }
 //           absent = n'attaque pas.  Une carte forte mais sans mouvement peut donc ne servir à rien !
 //   shield  réduit les dégâts reçus jusqu'à sa prochaine carte · heal PV regagnés · glas glas en plus
 //   poison  la cible perd 1 PV au début de ses tours, jusqu'à être soignée · stun la cible perd son attaque au prochain tour
@@ -63,6 +63,37 @@ export const DECKS = {
     { name: 'Glas funèbre', init: 80, move: 0, glas: 1 },
     { name: 'Méditation', init: 90, move: 0, shield: 2 },
   ],
+  // ---------- Acte I
+  drowned: [ // noyés : lents, agrippent et entraînent
+    { name: 'Pas lourds', init: 60, move: 1, atk: { dmg: 1 } },
+    { name: 'Étreinte', init: 55, move: 1, atk: { dmg: 1, stun: true } },
+    { name: 'Entraîner vers le fond', init: 75, move: 0, atk: { dmg: 1, bonus: 10 } },
+    { name: 'Masse d\'eau', init: 70, move: 0, atk: { dmg: 2, bonus: -10 } },
+    { name: 'Remontée', init: 80, move: 0, heal: 1 },
+    { name: 'Dérive', init: 90, move: 1, reshuffle: true },
+  ],
+  soldier: [ // soldats du baron : formation, arbalète, charge
+    { name: 'Formation', init: 60, move: 0, shield: 1, atk: { dmg: 1 } },
+    { name: 'Mur de boucliers', init: 75, move: 0, shield: 2 },
+    { name: 'Arbalète', init: 30, move: 0, atk: { dmg: 1, range: 2 } },
+    { name: 'Charge', init: 25, move: 2, atk: { dmg: 1, bonus: 10 } },
+    { name: 'Estoc', init: 45, move: 1, atk: { dmg: 1 } },
+    { name: 'Regroupement', init: 85, move: 1, reshuffle: true },
+  ],
+  silure: [ // boss du marais
+    { name: 'Gueule', init: 55, move: 1, atk: { dmg: 2 } },
+    { name: 'Fouet des barbillons', init: 35, move: 0, atk: { dmg: 1, range: 1, aoe: true } },
+    { name: 'Ruée', init: 40, move: 2, atk: { dmg: 1, bonus: 10 } },
+    { name: 'Plongée', init: 70, move: 0, shield: 2, heal: 1, reshuffle: true },
+    { name: 'Remous', init: 80, move: 0, glas: 1 },
+  ],
+  washer: [ // lavandières de nuit
+    { name: 'Tordre', init: 65, move: 0, atk: { dmg: 2, stun: true } },
+    { name: 'Linceul', init: 40, move: 0, atk: { dmg: 1, range: 1 } },
+    { name: 'Chant', init: 30, move: 0, atk: { dmg: 1, range: 1, poison: true } },
+    { name: 'Glissement', init: 50, move: 2, atk: { dmg: 1 } },
+    { name: 'Brume', init: 85, move: 1, shield: 1, reshuffle: true },
+  ],
 };
 
 /** Lignes d'effets lisibles pour l'affichage de la carte */
@@ -71,7 +102,7 @@ export function cardLines(c) {
   if (c.move) L.push(['move', `Déplacement ${c.move}`]);
   if (c.atk) {
     const a = c.atk, r = a.range ?? 0;
-    L.push(['attack', `Attaque ${a.dmg} dégât${a.dmg > 1 ? 's' : ''}${a.bonus ? ` (${a.bonus > 0 ? '+' : ''}${a.bonus} %)` : ''}${a.aoe ? ' — tous les héros de la case' : r === 0 ? ' — même case' : ` — portée ${r}`}`]);
+    L.push(['attack', `Attaque ${a.dmg} dégât${a.dmg > 1 ? 's' : ''}${a.bonus ? ` (${a.bonus > 0 ? '+' : ''}${a.bonus} %)` : ''}${a.aoe ? (r ? ` — tous les héros à portée ${r}` : ' — tous les héros de la case') : r === 0 ? ' — même case' : ` — portée ${r}`}`]);
     if (a.poison) L.push(['drop', 'Empoisonne la cible']);
     if (a.stun) L.push(['lock', 'Étourdit la cible (perd son attaque)']);
   }

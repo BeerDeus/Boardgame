@@ -149,7 +149,7 @@ export function createUI({ title, subtitle }) {
       for (const f of list) {
         const pips = f.max ? `<div class="hp">${Array.from({ length: f.max }, (_, i) => `<i class="${i < f.hp ? 'on' : ''}"></i>`).join('')}</div>` : '';
         const boosts = f.boostMax ? `<div class="bst">${Array.from({ length: f.boostMax }, (_, i) => `<i class="${i < f.boost ? 'on' : ''}">${icon('boost')}</i>`).join('')}</div>` : '';
-        const conds = `${f.poison ? `<u class="cd poison" title="Empoisonné">${icon('drop')}</u>` : ''}${f.stun ? `<u class="cd stun" title="Étourdi">${icon('lock')}</u>` : ''}`;
+        const conds = `${f.poison ? `<u class="cd poison" title="Empoisonné">${icon('drop')}</u>` : ''}${f.stun ? `<u class="cd stun" title="Étourdi">${icon('lock')}</u>` : ''}${f.wounds?.length ? `<u class="cd wound" title="Blessure${f.wounds.length > 1 ? 's' : ''} : ${f.wounds.join(', ')}">${icon('cross')}</u>` : ''}`;
         const b = h('button', 'portrait' + (f.ko ? ' ko' : '') + (f.turn ? ' turn' : ''), `<div class="pimg" style="--c:${f.color}">${figureSVG(f.kind, f.color, { portrait: true })}${f.mounted ? `<em>${icon('horse')}</em>` : ''}${conds}</div><span>${f.name}</span>${pips}${boosts}`);
         b.dataset.id = f.id; b.onclick = () => onPick(f.id); party.append(b);
         b.style.setProperty('--hc', f.color);
@@ -324,13 +324,13 @@ export function createUI({ title, subtitle }) {
     },
     reloadPrompt() { reload.classList.add('open'); },
     /** HUD du tour : manche, héros actif, déplacement/action utilisés, piste du glas */
-    setTurnHUD({ round, hero, used, glas, glasMax, night, boost = 0, boostMax = 5, order = [] }) {
+    setTurnHUD({ round, season = '', hero, used, glas, glasMax, night, boost = 0, boostMax = 5, order = [] }) {
       if (!hero) return;
       turnHud.hidden = false;
       turnHud.style.setProperty('--hc', hero.color);
       const pip = (k, ic2, t) => `<i class="${used[k] ? 'used' : ''}" title="${t}">${icon(ic2)}</i>`;
       turnHud.innerHTML = `<div class="th-who"><div class="pimg" style="--c:${hero.color}">${figureSVG(hero.kind, hero.color, { portrait: true })}</div>
-        <div><b>${hero.name}</b><small>Manche ${round} ${icon(night ? 'moon' : 'sun')}</small></div></div>
+        <div><b>${hero.name}</b><small>Manche ${round} ${icon(night ? 'moon' : 'sun')}${season ? ` <em class="th-season">${season}</em>` : ''}</small></div></div>
         <div class="th-pips">${pip('move', 'move', 'Déplacement')}${pip('action', 'action', 'Action (lieu, PNJ, talent)')}${pip('attack', 'attack', 'Attaque')}</div>
         <div class="th-boost" title="Boosts : +10 % par boost dépensé avant un jet">${icon('boost')}<b>${boost}</b><small>/${boostMax}</small></div>
         <div class="th-glas" title="Glas">${icon('bell')}<span>${glas}/${glasMax}</span><div class="th-track">${Array.from({ length: glasMax }, (_, i) => `<em class="${i < glas ? 'on' : ''}"></em>`).join('')}</div></div>
@@ -365,18 +365,18 @@ export function createUI({ title, subtitle }) {
       });
     },
     /** Carte d'objet physique : « Prenez la carte » (take) ou « Défaussez la carte » (discard) */
-    cardPrompt({ item, mode = 'take', n = 1, note = '' }) {
+    cardPrompt({ item, mode = 'take', n = 1, note = '', title: title0 = null, text: text0 = null, label = null }) {
       return new Promise(res => {
         closePrev();
         const take = mode === 'take' || mode === 'already', dup = mode === 'already', code = item.code || '';
-        const title = dup ? 'Ne prenez pas la carte' : take ? (n > 1 ? `Prenez ${n} cartes` : 'Prenez la carte') : 'Défaussez la carte';
-        const text = dup ? (note || `Le groupe a déjà <b>${item.name}</b> (ou l'a déjà utilisé) : la carte <b>${code ? code + ' · ' : ''}${item.name}</b> reste dans la boîte.`)
+        const title = title0 || (dup ? 'Ne prenez pas la carte' : take ? (n > 1 ? `Prenez ${n} cartes` : 'Prenez la carte') : 'Défaussez la carte');
+        const text = text0 || (dup ? (note || `Le groupe a déjà <b>${item.name}</b> (ou l'a déjà utilisé) : la carte <b>${code ? code + ' · ' : ''}${item.name}</b> reste dans la boîte.`)
           : take ? `Prenez la carte <b>${code ? code + ' · ' : ''}${item.name}</b>${n > 1 ? ` (×${n})` : ''} dans la pioche d'objets et posez-la dans la bourse commune.`
-          : `Remettez la carte <b>${code ? code + ' · ' : ''}${item.name}</b> dans la boîte.`;
+          : `Remettez la carte <b>${code ? code + ' · ' : ''}${item.name}</b> dans la boîte.`);
         if (dup) note = '';
-        logEvent(`${dup ? 'Objet déjà possédé ou utilisé' : take ? 'Objet obtenu' : 'Objet défaussé'} : <b>${item.name}</b>${n > 1 ? ' ×' + n : ''}`, take ? 'item' : 'item lost');
+        logEvent(label ? `${label} : <b>${item.name}</b>` : `${dup ? 'Objet déjà possédé ou utilisé' : take ? 'Objet obtenu' : 'Objet défaussé'} : <b>${item.name}</b>${n > 1 ? ' ×' + n : ''}`, take ? 'item' : 'item lost');
         modal.onclick = null; modal.innerHTML = `<div class="cp-card ${dup ? 'dup' : take ? 'take' : 'discard'}"><div class="cp-img">${itemCardSVG(item, { width: '100%', height: '100%', cls: 'item-card' })}</div>
-          <div class="cp-body"><small>${dup ? 'Déjà possédé ou utilisé' : take ? 'Nouvel objet' : 'Objet utilisé ou perdu'}</small><h3>${icon(take && !dup ? 'check' : 'close')} ${title}</h3><p>${text}</p>
+          <div class="cp-body"><small>${label || (dup ? 'Déjà possédé ou utilisé' : take ? 'Nouvel objet' : 'Objet utilisé ou perdu')}</small><h3>${icon(take && !dup ? 'check' : 'close')} ${title}</h3><p>${text}</p>
           <p class="cp-eff">${item.effect || item.desc || ''}</p>${note ? `<p class="muted">${note}</p>` : ''}
           <div class="cm-btns"><button class="btn accent" data-yes>${icon('check')} C'est fait</button></div></div></div>`;
         modal.classList.add('open', 'cardm'); take && !dup ? sfx.success() : sfx.ui();

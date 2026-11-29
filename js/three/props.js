@@ -55,6 +55,7 @@ const RECIPE = {
   village: [['house', 3], ['well', 1], ['bush', 1]], forest: [['pine', 6], ['rock', 1], ['bush', 1]], plains: [['bush', 3], ['rock', 2]],
   rock: [['rock', 7], ['dead', 1]], swamp: [['dead', 2], ['reed', 5], ['mush', 3]], ruins: [['pillar', 4], ['tomb', 3], ['rock', 1]],
   burned: [['deadB', 4], ['rock', 2]], snow: [['snowpine', 6], ['rockS', 1]], crypt: [['tomb', 4], ['pillar', 3], ['rock', 1]],
+  water: [['reed', 2]], ice: [['rockS', 1]], // peu de décor : l'eau et la glace restent dégagées
 };
 
 /** sampler(R) -> {x,z} | null ; scale = échelle des décors */

@@ -1,9 +1,10 @@
 // Briques de formulaire de l'éditeur : champs typés, éditeur d'effets, éditeur de conditions.
 // Les objets du niveau sont modifiés EN PLACE ; ctx.changed() sauvegarde, ctx.refresh() redessine le panneau.
-import { EFFECTS, CONDS, WHO, QSTATE, EFFECT_GROUPS, DURATION, HCOND } from '../core/level.js';
+import { EFFECTS, CONDS, WHO, QSTATE, EFFECT_GROUPS, DURATION, HCOND, WOUND_STATS, SEASONS, TERRAIN_WHEN } from '../core/level.js';
 import { STATS, DIFFICULTIES, SKILL_NAMES } from '../core/stats.js';
 import { HEROES } from '../core/heroes.js';
 import { TERRAINS } from '../core/terrains.js';
+import { cellsOf } from '../core/level-check.js';
 import { ICON_NAMES, icon } from '../core/icons.js';
 
 export function h(tag, attrs = {}, ...kids) {
@@ -67,6 +68,10 @@ export function options(ctx, type) {
     case 'statc': return Object.entries(SKILL_NAMES);
     case 'duration': return Object.entries(DURATION);
     case 'hcond': return Object.entries(HCOND);
+    case 'cell': return [...cellsOf(L.hexMap)].sort((a, b) => { const [ac, ar] = a.split(',').map(Number), [bc, br] = b.split(',').map(Number); return ar - br || ac - bc; }).map(k => [k, L.tiles?.[k]?.code ? `${k} (${L.tiles[k].code})` : k]);
+    case 'woundStat': return WOUND_STATS.map(k => [k, SKILL_NAMES[k]]);
+    case 'season': return Object.entries(SEASONS);
+    case 'when': return Object.entries(TERRAIN_WHEN);
     default: return [];
   }
 }
@@ -83,6 +88,7 @@ export function fieldFor(type, obj, key, ctx, label = '', def) {
     case 'bool': el = checkbox(obj[key], set); break;
     case 'flag': el = input(obj[key], set, { list: 'dl-flags', placeholder: 'nomDuDrapeau' }); break;
     case 'wave': el = input(obj[key], set, { list: 'dl-waves', placeholder: 'vague1' }); break;
+    case 'cells': el = input(obj[key], set, { placeholder: 'c,r;c,r (ex. 3,4;4,4)' }); break;
     case 'effects': obj[key] ||= []; return h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, label), effectsEditor(obj[key], ctx));
     case 'cond': return h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, label), condEditor(obj, key, ctx));
     case 'conds': obj[key] ||= []; return h('div', { class: 'nested' }, condsList(obj[key], ctx));

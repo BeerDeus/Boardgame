@@ -4,17 +4,17 @@
 // Les joueurs bougent leurs vraies figurines et lancent leurs vrais dés : l'app arbitre et raconte.
 import { buildMap } from './mapgen.js';
 import { bfs } from './grid.js';
-import { TERRAINS } from './terrains.js';
+import { TERRAINS, TERRAIN_CODE } from './terrains.js';
 import { sfx } from './sfx.js';
 import { settings, PRESETS } from './settings.js';
-import { loadCampaignDef, loadCampaign, completeStep, heroProgress, pointsAvailable, applyProgress, perksOf, saveCampaign, levelOf } from './campaign.js';
+import { loadCampaignDef, loadCampaign, completeStep, heroProgress, pointsAvailable, applyProgress, perksOf, saveCampaign, levelOf, woundsOf } from './campaign.js';
 import { draw as drawMonster, describeCard, cardLines, DECKS } from './monsters.js';
 import { SKILL_NAMES, DIFFICULTIES, statKey, testChance } from './stats.js';
-import { evalCond } from './level.js';
+import { evalCond, runEffects, parseCells, SEASONS, WOUND_STATS } from './level.js';
 import { tweensActive } from './tween.js';
+import { woundCard } from './cards.js';
 
 const SAVE_V = 7;
-const TERRAIN_CODE = { village: 'V', forest: 'F', plains: 'P', rock: 'R', swamp: 'M', ruins: 'U', burned: 'C', snow: 'N', crypt: 'X' };
 const PARTY_BONUS = { 1: 3, 2: 2, 3: 1, 4: 0 }; // glas supplémentaires selon la taille du groupe
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const DROP_GAP = 420; // ms entre deux tuiles qui tombent (une par une)
@@ -68,11 +68,21 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
       used: { move: false, action: false, attack: false }, revealed: [], figs: {}, boost: {}, flags: {}, inv: {}, quests: {}, seen: {}, done: [],
       counters: {}, unlocked: [], mounted: false, tod: 'dusk', ended: false, ko: [], memoryOut: {}, stats: { kills: 0, dice: 0, ko: 0, boosts: 0, t0: Date.now() }, hstats: {} };
   } else st = (await STEPS.find(s => s.id === S.step).load()).STORY;
+  S.walk ||= {}; S.flips ||= {}; S.wounds ||= {}; // PNJ qui marchent · tuiles retournées · Blessures
   // fiches de héros = base du scénario + progression de campagne (niveaux, avantages)
   st = { ...st, heroes: st.heroes.map(h => applyProgress(h, campaign.heroes?.[h.id])) };
 
   const map = buildMap(grid, st, seed);
   const tileOf = k => map.tiles.get(k);
+  const L0 = st.level || {}; // JSON du niveau : saison, règles, règles de terrain, tuiles
+  /** « c,r » (coordonnées de la carte) → clé de case de la grille */
+  const keyOf = cr => { const [c, r] = String(cr ?? '').split(',').map(Number); const k = grid.offsetKey?.(c, r); return k && grid.has(k) ? k : null; };
+  const crOf = k => { const c = grid.get(k); return c?.col != null ? `${c.col},${c.row}` : ''; };
+  const tileDefOf = k => st.tiles?.[crOf(k)] || null;
+  /** Case infranchissable (tuile « blocked » ou retournée) ; « traverser » = règle crossBlocked du niveau (ex. barque) */
+  const blockedAt = k => !!(S.flips[k]?.blocked ?? tileDefOf(k)?.blocked);
+  const crossOK = () => !!L0.rules?.crossBlocked?.type && evalCond(L0.rules.crossBlocked, g);
+  const tileLabel = k => S.flips[k]?.label || tileDefOf(k)?.label || '';
   const placeOf = k => tileOf(k)?.place;
   const placeDef = id => st.places.find(p => p.id === id);
   /** Site d'une case : lieu du scénario, ou rencontre mineure (activités propres à la case) */
@@ -87,9 +97,17 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
   const scaledHp = c => Math.max(1, (c.hp || 1) + (nParty >= 3 ? 1 : 0) - (nParty === 1 ? 1 : 0));
   const inParty = c => !c.minParty || nParty >= c.minParty;
   // numéros des tuiles physiques (lettre du terrain + numéro) et des figurines de monstres
-  { const cnt = {}; for (const c of grid.cells) { const t = map.tiles.get(c.key), L = TERRAIN_CODE[t.terrain] || 'T'; cnt[L] = (cnt[L] || 0) + 1; t.code = `${L}-${String(cnt[L]).padStart(2, '0')}`; } }
+  // code explicite (tiles["c,r"].code, ex. « A-F07 ») : la même tuile physique peut servir dans plusieurs niveaux
+  { const cnt = {}; for (const c of grid.cells) { const t = map.tiles.get(c.key), L = TERRAIN_CODE[t.terrain] || 'T'; cnt[L] = (cnt[L] || 0) + 1; t.code = tileDefOf(c.key)?.code || `${L}-${String(cnt[L]).padStart(2, '0')}`; } }
+  for (const [k, f] of Object.entries(S.flips)) if (f.terrain && TERRAINS[f.terrain] && map.tiles.get(k)) map.tiles.get(k).terrain = f.terrain; // tuiles déjà retournées
+  // PNJ qui marchent (escorte) : chemin en clés de grille ; la 1re case est leur case de départ
+  const WPATH = Object.fromEntries(st.cast.filter(c => c.walk).map(c => [c.id, parseCells(c.walk.path).map(keyOf).filter(Boolean)]));
+  const isWalker = id => WPATH[id]?.length >= 2;
+  const figShown = id => !S.walk[id] || !!S.walk[id].shown;
   const figNo = {}; { const cnt = {}; for (const c of st.cast) if (['enemy', 'boss'].includes(c.team) && c.team !== 'boss') { cnt[c.name] = (cnt[c.name] || 0) + 1; figNo[c.id] = cnt[c.name]; } }
   const dispName = id => { const d = def(id); return figNo[id] ? `${d.name} ${figNo[id]}` : d.name; };
+  /** Consigne de figurine : « Figurine Prêtre — père Aubrin » (figurine générique de la boîte, champ « figurine ») */
+  const figTitle = id => { const d = def(id); return d?.figurine ? `Figurine ${d.figurine} — ${dispName(id)}` : dispName(id); };
   const figData = id => { const d = def(id); return { id, name: dispName(id), kind: d.kind, color: d.color, base: d.base || d.color, team: d.team || 'hero', idle: d.idle }; };
 
   // ------------------------------------------------------------------ visibilité (brouillard total)
@@ -103,7 +121,10 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     S.revealed = [map.start, ...grid.neighbors(map.start).filter(k => !locked(k))];
     for (const id of S.party) { S.figs[id] = { tile: map.start, hp: def(id).hp, alive: true }; S.boost[id] = Math.min(boostMaxOf(id), st.boost.start + (def(id).boostStart || 0)); }
     for (const [k, n] of Object.entries(campaign.stash || {})) if (n > 0) S.inv[k] = n; // objets conservés de la campagne
-    for (const c of st.cast) if (!c.spawnOn && inParty(c) && map.placeKey[c.place] === map.start) S.figs[c.id] = { tile: map.start, hp: scaledHp(c), alive: true };
+    for (const c of st.cast) if (!c.spawnOn && inParty(c) && !isWalker(c.id) && map.placeKey[c.place] === map.start) S.figs[c.id] = { tile: map.start, hp: scaledHp(c), alive: true };
+    for (const c of st.cast) if (!c.spawnOn && inParty(c) && isWalker(c.id)) { S.figs[c.id] = { tile: WPATH[c.id][0], hp: scaledHp(c), alive: true }; S.walk[c.id] = { i: 0, shown: false }; }
+    // Blessures de l'étape précédente (campagne ; pas en test depuis l'éditeur)
+    if (!draft) for (const id of S.party) for (const w of woundsOf(campaign, id)) addWound(id, w.stat, w.n ?? -10, false);
     S.explored = [map.start];
   }
   S.hstats ||= {}; S.decks ||= {}; S.cond ||= {}; S.explored ||= [...S.revealed];
@@ -123,7 +144,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
   engine.resetCamera(true);
   if (resumed) {
     ready?.();
-    for (const [id, f] of Object.entries(S.figs)) if (f.alive) await engine.addFigure(figData(id), f.tile, { spawn: false });
+    for (const [id, f] of Object.entries(S.figs)) if (f.alive && figShown(id)) await engine.addFigure(figData(id), f.tile, { spawn: false });
   }
   if (S.tod === 'night') engine.setTimeOfDay('night');
   engine.applySettings?.(settings.gfx); engine.setFinish?.(settings.finish);
@@ -141,13 +162,18 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
   const moveOf = id => def(id).move + (isRiding(id) ? def(id).mount.bonus : 0);
   function boostMaxOf(id) { return st.boost.max + (def(id)?.boostMax || 0); }
   const hstat = (id, k, n = 1) => { S.hstats[id] ||= {}; S.hstats[id][k] = (S.hstats[id][k] || 0) + n; };
+  /** Blessure (campagne) : −10 à une stat ; now = reçue pendant cette étape (enregistrée dans la campagne à la fin) */
+  function addWound(id, stat, n = -10, now = true) {
+    (S.wounds[id] ||= []).push({ stat, n, now });
+    S.statMods ||= {}; S.statMods[id] ||= {}; S.statMods[id][stat] = (S.statMods[id][stat] || 0) + n;
+  }
 
   // ------------------------------------------------------------------ HUD
   function refreshHUD() {
     const a = active(), ad = activeDef();
-    ui.setParty(party().map(h => ({ ...h, hp: S.figs[h.id].hp, max: h.hp, ko: !S.figs[h.id].alive, mounted: isRiding(h.id), turn: h.id === a, boost: S.boost[h.id], boostMax: boostMaxOf(h.id), poison: S.cond[h.id]?.poison, stun: S.cond[h.id]?.stun })), id => { engine.focusFigure(id); if (id !== a) ui.toast(`${def(id).name} attend son tour.`); });
+    ui.setParty(party().map(h => ({ ...h, hp: S.figs[h.id].hp, max: h.hp, ko: !S.figs[h.id].alive, mounted: isRiding(h.id), turn: h.id === a, boost: S.boost[h.id], boostMax: boostMaxOf(h.id), poison: S.cond[h.id]?.poison, stun: S.cond[h.id]?.stun, wounds: (S.wounds[h.id] || []).map(w => `−${Math.abs(w.n)} ${SKILL_NAMES[w.stat] || w.stat}`) })), id => { engine.focusFigure(id); if (id !== a) ui.toast(`${def(id).name} attend son tour.`); });
     ui.setActive(a);
-    ui.setTurnHUD({ round: S.round, hero: ad, used: S.used, glas: S.glas, glasMax: S.glasMax, night: S.tod === 'night', boost: S.boost[ad.id] ?? 0, boostMax: boostMaxOf(ad.id),
+    ui.setTurnHUD({ round: S.round, season: SEASONS[L0.season] || '', hero: ad, used: S.used, glas: S.glas, glasMax: S.glasMax, night: S.tod === 'night', boost: S.boost[ad.id] ?? 0, boostMax: boostMaxOf(ad.id),
       order: S.order.map((o, i) => (o === 'dark' ? { dark: true, done: i < S.turn } : { name: def(o).name, color: def(o).color, active: i === S.turn, done: i < S.turn })) });
     ui.setInventory(Object.entries(S.inv).filter(([k, n]) => n > 0 && st.items[k]).map(([k, n]) => ({ ...st.items[k], id: k, n, usable: !!st.items[k].use || k === 'herbes' })), useItem);
     // barre de PV sous la plaque de nom (héros et monstres)
@@ -205,7 +231,20 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     await engine.removeFigure(hid, { animate: true });
     ui.toast(`${h.name} tombe${why} ! Retour au hameau à la prochaine manche. <b>+1 glas</b>`, 3200);
     g.glas(1);
+    if (L0.rules?.wounds) await inflictWound(hid);
     if (!heroes().length) await finish(false);
+  }
+  /** Carte Blessure : −10 à une stat tirée au sort (jamais deux fois la même), pour cette étape et la suivante */
+  async function inflictWound(hid) {
+    const h = def(hid), free = WOUND_STATS.filter(k => !(S.wounds[hid] || []).some(w => w.stat === k));
+    if (!h || !free.length) return;
+    const stat = free[Math.floor(Math.random() * free.length)];
+    addWound(hid, stat, -10, true); hstat(hid, 'wounds');
+    ui.floatText(engine.screenPos(hid), `−10 ${SKILL_NAMES[stat]}`, '#ff7a6a');
+    refreshHUD(); save();
+    const card = woundCard(stat); // carte physique B-01…B-05 (planche cards.html)
+    await ui.cardPrompt({ item: card, mode: 'take', label: `Blessure · ${h.name}`, title: `Prenez une carte Blessure : −10 ${SKILL_NAMES[stat]}`,
+      text: `<b>${h.name}</b> prend la carte <b>${card.code} · Blessure (${SKILL_NAMES[stat]})</b> et la pose devant lui : −10 ${SKILL_NAMES[stat]} pendant cette étape et toute l'étape suivante de la campagne.` });
   }
   const g = {
     flag: k => !!S.flags[k], set: (k, v = true) => { S.flags[k] = v; },
@@ -344,6 +383,55 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     repOf: npc => (campaign.memory['rep.' + npc] || 0) + (S.memoryOut['rep.' + npc] || 0),
     memory: k => campaign.memory[k],
     async victory() { await finish(true); },
+    // --- Acte I : tuiles retournées, terrains, PNJ qui marchent, Blessures
+    onTerrain: t => tileOf(S.figs[active()]?.tile)?.terrain === t,
+    inParty: id => S.party.includes(id),
+    tileBlocked: cr => { const k = keyOf(cr); return !!k && blockedAt(k); },
+    stopMove() { R.stopMove = true; },
+    walkerForce(id, mode) { if (S.walk[id]) { S.walk[id].force = mode; save(); } },
+    walkerAt: (id, cr) => !!S.figs[id]?.alive && S.figs[id].tile === keyOf(cr),
+    walkerLeft: id => (S.walk[id] && isWalker(id) ? WPATH[id].length - 1 - S.walk[id].i : 99),
+    hasWound: (id, stat) => (S.wounds[id] || []).some(w => !stat || w.stat === stat),
+    async wound(who) { for (const id of whoIds(who)) await inflictWound(id); },
+    async healWounds(who) {
+      for (const id of whoIds(who)) {
+        const ws = S.wounds[id] || []; if (!ws.length && !campaign.wounds?.[id]) continue;
+        for (const w of ws) if (S.statMods?.[id]) S.statMods[id][w.stat] = (S.statMods[id][w.stat] || 0) - w.n;
+        S.wounds[id] = [];
+        if (!draft && campaign.wounds?.[id]) { delete campaign.wounds[id]; saveCampaign(campaign); }
+        ui.floatText(engine.screenPos(id), 'Blessures guéries', '#8fe07a'); refreshHUD(); save();
+        const stats = new Set([...ws.map(w => w.stat), ...(campaign.wounds?.[id] || []).map(w => w.stat)]);
+        for (const st0 of stats) { const card = woundCard(st0); await ui.cardPrompt({ item: card, mode: 'discard', label: `Blessure guérie · ${def(id).name}`, title: 'Défaussez la carte Blessure', text: `${def(id).name} est guéri : remettez la carte <b>${card.code} · Blessure (${SKILL_NAMES[st0]})</b> dans la boîte.` }); }
+      }
+      sfx.magic(); refreshHUD(); save();
+    },
+    /** Retourne des tuiles : nouveau terrain et/ou case infranchissable ; consigne groupée pour la table */
+    async flipTile(cells, terrain, blocked, label) {
+      const ks = [...new Set(cells.map(keyOf).filter(Boolean))]; if (!ks.length) return;
+      const items = [], anims = [];
+      for (const k of ks) {
+        const t = tileOf(k), f = (S.flips[k] ||= {});
+        if (terrain && TERRAINS[terrain] && t.terrain !== terrain) { t.terrain = terrain; f.terrain = terrain; if (revealed.has(k)) engine.focusTile(k); anims.push(engine.setTileTerrain?.(k, terrain)); }
+        f.blocked = !!blocked; if (label) f.label = label;
+        if (revealed.has(k)) items.push({ icon: 'map', code: t.code, title: `Retournez la tuile ${t.code}${label ? ` (${label})` : ''}`, sub: `${TERRAINS[t.terrain].label}${blocked ? ' · infranchissable' : ''}` });
+      }
+      await Promise.all(anims);
+      // un héros sur une case devenue infranchissable : vers la case libre la plus proche
+      if (blocked && !crossOK()) for (const h of heroes()) {
+        const hf = S.figs[h.id]; if (!ks.includes(hf.tile)) continue;
+        const { dist } = bfs(grid, hf.tile, k => revealed.has(k), 6), to = [...dist].filter(([k]) => k !== hf.tile && !blockedAt(k)).sort((a, b) => a[1] - b[1])[0]?.[0];
+        if (!to) continue;
+        const ride = isRiding(h.id) ? mountId() : null;
+        await Promise.all([engine.moveFigure(h.id, [hf.tile, to], { follow: false }), ride ? engine.moveFigure(ride, [hf.tile, to], { follow: false }) : null]);
+        hf.tile = to; if (ride) S.figs[ride].tile = to;
+        items.push({ portrait: { kind: h.kind, color: h.color }, title: `Déplacez ${h.name} sur ${tileOf(to).code}`, sub: 'Sa case est devenue infranchissable.', code: tileOf(to).code });
+      }
+      save();
+      if (items.length && !S.ended) {
+        if (settings.setup) { engine.showCodes?.(ks, true); await ui.setupPrompt({ title: ks.length > 1 ? 'Retournez les tuiles' : 'Retournez la tuile', items }); engine.showCodes?.(ks, false); }
+        else ui.toast(items.map(i => i.title).join('<br>'), 6000);
+      }
+    },
   };
   for (const [name, fn] of Object.entries(st.helpers || {})) g[name] = (...a) => fn(g, ...a);
   // ------------------------------------------------------------------ conseils du tutoriel (une fois chacun)
@@ -377,7 +465,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     const ids = heroes().map(h => h.id);
     if (S.turnMode === 'deck') { S.order = shuffle([...ids, 'dark']); } else S.order = [...ids, 'dark'];
     S.turn = 0;
-    await ui.turnBanner({ title: `Manche ${S.round}`, subtitle: `Glas ${S.glas} / ${S.glasMax}${S.round > 1 ? ` · +${st.boost.perRound} boost par héros` : ''}${S.turnMode === 'deck' ? ' · ordre tiré au sort' : ''}`, color: '#c9a45c' });
+    await ui.turnBanner({ title: `Manche ${S.round}`, subtitle: `${SEASONS[L0.season] ? SEASONS[L0.season] + ' · ' : ''}Glas ${S.glas} / ${S.glasMax}${S.round > 1 ? ` · +${st.boost.perRound} boost par héros` : ''}${S.turnMode === 'deck' ? ' · ordre tiré au sort' : ''}`, color: '#c9a45c' });
     await nextTurn();
   }
   async function nextTurn() {
@@ -399,6 +487,9 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     if (h.regen) { const f = S.figs[id]; if (f.hp < h.hp) { const b = f.hp; f.hp = Math.min(h.hp, f.hp + h.regen); ui.floatText(engine.screenPos(id), `+${f.hp - b} PV`, '#8fe07a'); } }
     if (c.poison) { const f = S.figs[id]; if (f.hp > 1) { f.hp--; ui.floatText(engine.screenPos(id), '-1 poison', '#9be07a'); } ui.toast(`${h.name} souffre du poison (−1 PV). Un soin le guérit.`, 2600); }
     if (c.stun) { c.stun = false; S.used.attack = true; ui.toast(`${h.name} est étourdi : pas d'attaque ce tour.`, 2600); }
+    await runTerrainRules('turnStart', S.figs[id].tile, id); // règles de terrain (froid, eau…)
+    if (S.ended) return;
+    if (!S.figs[id]?.alive) { S.turn++; return nextTurn(); }
     refreshHUD();
     await tip('turn');
     if (Object.keys(S.figs).some(i => def(i).team === 'npc' && S.figs[i].alive)) await tip('npc');
@@ -408,6 +499,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     engine.setSelected(null); engine.highlight([], []); refreshHUD();
     await tip('dark');
     await ui.turnBanner({ title: 'Les Ténèbres', subtitle: 'Les ennemis agissent · la cloche sonne', color: '#8a1c1c', dark: true });
+    await walkPhase(); if (S.ended) return; // les PNJ qui marchent avancent avant les monstres
     S.decks ||= {};
     const kinds = [...new Set(enemies().map(e => def(e.id).kind))];
     const plays = kinds.map(kind => { const group = enemies().filter(e => def(e.id).kind === kind); const d0 = def(group[0].id); return { kind, group, d0, card: drawMonster(S.decks, kind) }; }).sort((a, b) => a.card.init - b.card.init);
@@ -432,11 +524,13 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
   function computeReach() {
     R.reach.clear();
     const id = active(), f = S.figs[id]; if (!f?.alive || S.used.move) return;
-    const { dist } = bfs(grid, f.tile, k => revealed.has(k), moveOf(id));
+    const { dist } = bfs(grid, f.tile, heroPass, moveOf(id));
     for (const [k, d] of dist) if (d > 0) R.reach.set(k, d);
   }
   function select(id) { engine.setSelected(id); computeReach(); engine.highlight([...R.reach.keys()], []); }
-  const pathFor = (from, to, max = 12) => bfs(grid, from, k => revealed.has(k), max).pathTo(to);
+  /** Cases où un héros peut aller : révélées et franchissables (ou « traverser » actif) */
+  function heroPass(k) { return revealed.has(k) && (!blockedAt(k) || crossOK()); }
+  const pathFor = (from, to, max = 12) => bfs(grid, from, heroPass, max).pathTo(to);
 
   async function revealAround(k) {
     const ks = grid.neighbors(k).filter(n => !revealed.has(n) && !locked(n));
@@ -465,6 +559,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
   const teaserOf = k => { const t = tileOf(k), pd = t.place && placeDef(t.place); return pd?.teaser || TERRAINS[t.terrain].teaser || ''; };
   async function spawn(id) {
     const c = def(id), key = map.placeKey[c.place]; if (S.figs[id] || !inParty(c)) return;
+    if (isWalker(id)) { S.figs[id] = { tile: WPATH[id][0], hp: scaledHp(c), alive: true }; S.walk[id] = { i: 0, shown: false }; await syncWalkers(); return; }
     S.figs[id] = { tile: key, hp: scaledHp(c), alive: true };
     if (!revealed.has(key)) await reveal(key, { focus: false });
     R.setupFigs.push(id);
@@ -483,13 +578,13 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
         return { x: c.x, z: c.z, w: grid.w, h: grid.h, code: t.code, color: TERRAINS[t.terrain].tint, isNew: isNew.has(k), hero: heroTiles.has(k), place: pd && explored.has(k) ? pd.name.split(' ').slice(-1)[0] : '' }; }) };
       engine.showCodes?.(tiles, true);
       await ui.setupPrompt({ title: tiles.length > 1 ? `Placez ${tiles.length} tuiles` : 'Placez la tuile', mapView, note: 'Posez chaque tuile en surbrillance contre les tuiles déjà sur la table, comme sur le plan (et sur le plateau à l\'écran).',
-        items: tiles.map(k => { const t = tileOf(k); return { icon: 'map', code: t.code, title: TERRAINS[t.terrain].label, sub: teaserOf(k) }; }) });
+        items: tiles.map(k => { const t = tileOf(k); return { icon: 'map', code: t.code, title: `${TERRAINS[t.terrain].label}${S.flips[k]?.label ? ` (${S.flips[k].label})` : ''}${blockedAt(k) ? ' · infranchissable' : ''}`, sub: teaserOf(k) }; }) });
       engine.showCodes?.(tiles, false);
     }
     if (tokens.length || figs.length) {
       const items = [
         ...tokens.map(k => { const t = tileOf(k), pd = siteOf(k); return { icon: pd.poi?.icon || pd.icon || 'place', title: `Jeton d'intérêt : ${pd.name}`, sub: `Posez-le sur ${t.code}`, code: t.code }; }),
-        ...figs.map(id => { const d = def(id); return { portrait: { kind: d.kind, color: d.color }, title: dispName(id), sub: `${d.team === 'npc' ? 'PNJ' : d.team === 'boss' ? 'Boss' : d.team === 'enemy' ? `Monstre · ${S.figs[id]?.hp} PV` : d.role || ''} — sur ${tileOf(S.figs[id].tile).code}`, code: d.team === 'enemy' ? `n°${figNo[id] || 1}` : '' }; }),
+        ...figs.map(id => { const d = def(id); return { portrait: { kind: d.kind, color: d.color }, title: figTitle(id), sub: `${d.team === 'npc' ? 'PNJ' : d.team === 'boss' ? 'Boss' : d.team === 'enemy' ? `Monstre · ${S.figs[id]?.hp} PV` : d.role || ''} — sur ${tileOf(S.figs[id].tile).code}`, code: d.team === 'enemy' ? `n°${figNo[id] || 1}` : '' }; }),
       ];
       engine.focusFigure(figs[0] || '', { soft: true }); if (!figs.length && tokens[0]) engine.focusTile(tokens[0]);
       await ui.setupPrompt({ title: figs.length ? 'Placez les figurines' : 'Placez le jeton', items });
@@ -502,16 +597,75 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     engine.highlight([], []);
     const f = S.figs[id], last = path.length - 1;
     const ride = isRiding(id), mid = mountId();
+    R.stopMove = false;
     for (let i = 1; i <= last; i++) {
+      if (blockedAt(path[i]) && !crossOK()) { ui.toast(`<b>Infranchissable</b>${tileLabel(path[i]) ? ` — ${tileLabel(path[i])}` : ''} : ${def(id).name} s'arrête.`); break; } // tuile retournée en chemin
+      await runTerrainRules('leave', path[i - 1], id); if (!f.alive || S.ended) return;
+      if (R.stopMove) break;
       await Promise.all([engine.moveFigure(id, [path[i - 1], path[i]], { follow: true }), ride ? engine.moveFigure(mid, [path[i - 1], path[i]], { follow: false }) : null]);
       f.tile = path[i]; if (ride) S.figs[mid].tile = path[i];
       sfx.step();
       await exploreTile(path[i]);
-      await revealAround(path[i]); await flushSetup();
+      await revealAround(path[i]); await syncWalkers(); await flushSetup();
+      await runTerrainRules('enter', path[i], id); if (!f.alive || S.ended) return;
+      if (R.stopMove) { if (i < last) ui.toast(`${def(id).name} s'arrête ici.`, 2600); break; }
       if (i < last && enemiesOn(path[i]).length) { await ambush(id, path[i]); if (!f.alive) return; }
     }
+    R.stopMove = false;
     const pd = siteOf(f.tile);
     if (pd && !pd.minor && st.onEnter?.[pd.id]) await st.onEnter[pd.id](g, id);
+  }
+  // ------------------------------------------------------------------ règles de terrain (saisons)
+  /** when = enter | turnStart | leave ; une règle vise un terrain et/ou des cases (les deux doivent correspondre) */
+  async function runTerrainRules(when, k, hid) {
+    const rules = L0.terrainRules; if (!rules?.length || !k) return;
+    const cr = crOf(k), terr = tileOf(k)?.terrain;
+    for (const r of rules) {
+      if (r.when !== when || (r.terrain && r.terrain !== terr)) continue;
+      const cs = parseCells(r.cells); if (cs.length && !cs.includes(cr)) continue;
+      if (r.cond?.type && !evalCond(r.cond, g)) continue;
+      await runEffects(r.effects, g);
+      if (!S.figs[hid]?.alive || S.ended) return;
+    }
+  }
+  // ------------------------------------------------------------------ PNJ qui marchent (escorte)
+  /** Figurine d'un marcheur posée si sa case est révélée ; « hidden » : seulement une fois sa case explorée ou un héros à côté */
+  async function syncWalkers({ silent = false } = {}) {
+    for (const [id, w] of Object.entries(S.walk)) {
+      const f = S.figs[id], c = def(id); if (!f?.alive || !c) continue;
+      const near = () => heroes().some(h => { const t = S.figs[h.id].tile; return t === f.tile || grid.neighbors(t).includes(f.tile); });
+      const want = revealed.has(f.tile) && (!c.walk?.hidden || w.shown || explored.has(f.tile) || near());
+      if (want === !!w.shown) continue;
+      w.shown = want;
+      if (want) { await engine.addFigure(figData(id), f.tile, { spawn: true }); if (!silent) R.setupFigs.push(id); }
+      else { await engine.removeFigure(id, { animate: false }); if (!silent) ui.toast(`${c.name} s'éloigne hors de vue : <b>retirez sa figurine</b>.`, 5000); }
+    }
+  }
+  /** Début des Ténèbres : chaque marcheur dont la condition est vraie avance de « steps » cases */
+  async function walkPhase() {
+    const moved = [];
+    for (const [id, w] of Object.entries(S.walk)) {
+      const f = S.figs[id], c = def(id), path = WPATH[id]; if (!f?.alive || !c?.walk || !isWalker(id) || w.i >= path.length - 1) continue;
+      if (!(w.force === 'go' || (w.force !== 'stop' && evalCond(c.walk.cond, g)))) continue;
+      const from = f.tile, was = !!w.shown;
+      for (let n = Math.max(1, +c.walk.steps || 1); n > 0 && w.i < path.length - 1; n--) {
+        const a = f.tile, b = path[w.i + 1]; w.i++; f.tile = b;
+        if (w.shown && revealed.has(b)) { engine.focusFigure(id, { soft: true }); await engine.moveFigure(id, [a, b], { follow: false }); }
+        if (c.walk.onStep?.length) await runEffects(c.walk.onStep, g);
+        if (w.i === path.length - 1) { w.done = true; if (c.walk.onArrive?.length) await runEffects(c.walk.onArrive, g); }
+        if (S.ended || !f.alive) break;
+      }
+      save(); if (S.ended) return;
+      moved.push({ id, from, was });
+    }
+    if (!moved.length) return;
+    await syncWalkers();
+    const vis = moved.filter(m => S.figs[m.id]?.alive && S.walk[m.id].shown && S.figs[m.id].tile !== m.from);
+    for (const m of vis) { const last = WPATH[m.id].at(-1), to = tileOf(S.figs[m.id].tile).code; ui.toast(`${dispName(m.id)} avance vers <b>${revealed.has(last) ? siteOf(last)?.name || tileOf(last).name : 'l\'inconnu'}</b>${settings.setup ? '' : ` : déplacez sa figurine sur <b>${to}</b>`}.`, 3000); }
+    const onTable = vis.filter(m => m.was && !R.setupFigs.includes(m.id)); // déjà sur la table : à déplacer
+    if (onTable.length && settings.setup) await ui.setupPrompt({ title: onTable.length > 1 ? 'Déplacez les figurines' : 'Déplacez la figurine',
+      items: onTable.map(m => { const d = def(m.id), t = tileOf(S.figs[m.id].tile); return { portrait: { kind: d.kind, color: d.color }, title: `Déplacez ${figTitle(m.id)} sur ${t.code}`, sub: explored.has(t.key) ? siteOf(t.key)?.name || t.name : TERRAINS[t.terrain].label, code: t.code }; }) });
+    await flushSetup(); save();
   }
   // ------------------------------------------------------------------ annuler un déplacement
   // Seulement si rien n'a changé à part la position : chemin déjà exploré, aucune tuile révélée,
@@ -621,27 +775,32 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     if (card.heal) { const mx = scaledHp(ed); if (ef.hp < mx) { ef.hp = Math.min(mx, ef.hp + card.heal); ui.floatText(engine.screenPos(eid), `+${card.heal}`, '#8fe07a'); } }
     if (card.glas) g.glas(card.glas);
     const steps = ed.static ? 0 : card.move || 0, range = card.atk ? (card.atk.range ?? 0) : 0;
-    const { dist, pathTo } = bfs(grid, ef.tile, k => revealed.has(k), 4 + steps);
+    // les monstres ne traversent pas les cases infranchissables (la portée d'attaque, elle, passe au-dessus)
+    const { dist, pathTo } = bfs(grid, ef.tile, k => revealed.has(k) && !blockedAt(k), 4 + steps);
     // IA : parmi les héros atteignables ce tour (déplacement + portée), viser le plus blessé (achever),
     // sinon le plus proche. Une carte peut forcer « target: 'nearest' ».
-    const cands = heroes().map(h => ({ id: h.id, d: dist.get(S.figs[h.id].tile), hp: S.figs[h.id].hp })).filter(x => x.d != null);
+    const cands = heroes().map(h => { const t = S.figs[h.id].tile, d = dist.get(t); return { id: h.id, d: d ?? distTo(ef.tile, t, 4 + steps + range), hp: S.figs[h.id].hp, cut: d == null }; }).filter(x => x.d != null);
     const nearest = cands.slice().sort((a, b) => a.d - b.d || a.hp - b.hp)[0];
     const inReach = cands.filter(x => x.d <= steps + range).sort((a, b) => a.hp - b.hp || a.d - b.d);
     let best = card.target === 'nearest' ? nearest : inReach[0] || nearest;
     if (!best || best.d > 3 + steps) return; // trop loin : ne réagit pas
     best = { ...best };
     if (steps && best.d > range) {
-      const p = pathTo(S.figs[best.id].tile);
-      let n = Math.min(steps, best.d - range);
+      // héros hors d'atteinte à pied (case infranchissable) : s'approcher au plus près
+      const near = () => { const tg = S.figs[best.id].tile; let o = null; for (const [k, d] of dist) { if (d > steps) continue; const r = distTo(k, tg, 4 + steps + range); if (r != null && (!o || r < o.r || (r === o.r && d < o.d))) o = { k, d, r }; } return o; };
+      const o = best.cut ? near() : null;
+      const p = best.cut ? (o ? pathTo(o.k) : [ef.tile]) : pathTo(S.figs[best.id].tile);
+      let n = best.cut ? p.length - 1 : Math.min(steps, best.d - range);
       // garde (cast.guard = N) : ne s'éloigne pas à plus de N cases de son lieu
       if (ed.guard != null && map.placeKey[ed.place]) {
         const home = bfs(grid, map.placeKey[ed.place], () => true, 12).dist;
         while (n > 0 && (home.get(p[n]) ?? 99) > ed.guard) n--;
       }
-      if (n > 0) { await engine.moveFigure(eid, p.slice(0, n + 1), { follow: false }); ef.tile = p[n]; best.d -= n; }
+      if (n > 0) { await engine.moveFigure(eid, p.slice(0, n + 1), { follow: false }); ef.tile = p[n]; best.d = best.cut ? distTo(ef.tile, S.figs[best.id].tile, 4 + steps + range) ?? 99 : best.d - n; }
     }
     if (!card.atk || best.d > range) { if (card.atk) ui.floatText(engine.screenPos(eid), 'Hors de portée', '#cfc6b0'); return; }
-    const targets = card.atk.aoe ? heroes().filter(h => S.figs[h.id].tile === ef.tile).map(h => h.id) : [best.id];
+    // zone : tous les héros à portée (portée 0 = ceux de la case)
+    const targets = card.atk.aoe ? heroes().filter(h => distTo(ef.tile, S.figs[h.id].tile, range) != null).map(h => h.id) : [best.id];
     for (const hid of targets) {
       for (let n = card.double ? 2 : 1; n > 0; n--) { if (!S.figs[hid]?.alive || !ef.alive || S.ended) break; await enemyStrike(eid, hid, false, card.atk); }
     }
@@ -689,7 +848,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     const id = st.talk[npcId]?.(g);
     if (!id) { ui.toast(st.idleLine?.[npcId]?.(g) || `${n.name} n'a rien à dire.`); return; }
     if (S.used.action) { ui.toast('Action déjà utilisée ce tour.'); return; }
-    const same = hf.tile === nf.tile;
+    const same = hf.tile === nf.tile || (isWalker(npcId) && grid.neighbors(hf.tile).includes(nf.tile)); // un marcheur se parle aussi depuis une case voisine
     const p = same ? null : pathFor(hf.tile, nf.tile, moveOf(hid));
     const canGo = !same && !S.used.move && p && p.length - 1 <= moveOf(hid);
     if (!same && !canGo) { ui.toast(`${n.name} est trop loin (${S.used.move ? 'déplacement déjà utilisé' : 'hors de portée'}).`); engine.focusFigure(npcId, { soft: true }); return; }
@@ -707,7 +866,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     if (!keepUndo) R.undo = null; // le héros fait autre chose : le déplacement n'est plus annulable
     let changedTurn = false;
     try {
-      changedTurn = (await fn()) === false; if (!S.ended) syncPois(); await flushSetup();
+      changedTurn = (await fn()) === false; if (!S.ended) { syncPois(); await syncWalkers(); } await flushSetup();
       if (!changedTurn && !S.ended) {
         if (enemies().length) await tip('enemy');
         const af = S.figs[active()];
@@ -736,6 +895,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
       const k = hit.key, t = tileOf(k);
       if (k === af.tile && R.poiShown.has(k)) return act(() => interactPlace());
       if (hit.type === 'poi' && R.poiShown.has(k)) return poiTap(k);
+      if (k !== af.tile && revealed.has(k) && blockedAt(k) && !crossOK()) { ui.toast(`<b>Infranchissable</b>${tileLabel(k) ? ` — ${tileLabel(k)}` : ''} (${t.code})`, 3200); engine.focusTile(k); return; }
       if (R.reach.has(k)) {
         const p = pathFor(af.tile, k, moveOf(a));
         const danger = p.slice(1, -1).filter(x => enemiesOn(x).length).length;
@@ -770,7 +930,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
   }
   /** Fiche monstre (tap) : attaquer, s'approcher puis attaquer, ou seulement consulter */
   function approachPath(a, target, range) {
-    const af = S.figs[a], { dist, pathTo } = bfs(grid, af.tile, k => revealed.has(k), moveOf(a));
+    const af = S.figs[a], { dist, pathTo } = bfs(grid, af.tile, heroPass, moveOf(a));
     let best = null;
     for (const [k, d] of dist) {
       if (d === 0 || distTo(k, target, range) == null) continue;
@@ -814,7 +974,8 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
   engine.onLongPress = k => {
     const t = tileOf(k); if (!t || !revealed.has(k)) return;
     const who = Object.entries(S.figs).filter(([, f]) => f.alive && f.tile === k).map(([id]) => def(id).name).join(', ');
-    ui.toast(explored.has(k) ? `<b>${siteOf(k)?.name || TERRAINS[t.terrain].label}</b> (${t.code})${who ? '<br>' + who : ''}` : `${TERRAINS[t.terrain].label} (${t.code}) — <i>${teaserOf(k)}</i>`, 3200);
+    const blk = blockedAt(k) ? ` · <b>infranchissable</b>${tileLabel(k) ? ` (${tileLabel(k)})` : ''}` : '';
+    ui.toast(explored.has(k) ? `<b>${siteOf(k)?.name || TERRAINS[t.terrain].label}</b> (${t.code})${blk}${who ? '<br>' + who : ''}` : `${TERRAINS[t.terrain].label} (${t.code})${blk} — <i>${teaserOf(k)}</i>`, 3200);
   };
   engine.onFps = n => ui.setFps(n);
   ui.onKey = { select: i => { const h = party()[i]; if (h) engine.focusFigure(h.id); }, focus: () => engine.focusFigure(active()), deselect: () => {}, endTurn: () => act(() => endTurn()) };
@@ -828,8 +989,9 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     const common = (win ? 30 : 10) + 5 * quests;
     const xp = Object.fromEntries(S.party.map(id => [id, common + 4 * (S.hstats[id]?.kills || 0) + 2 * (S.hstats[id]?.crits || 0) + (S.bonusXp?.[id] || 0)]));
     const stash = Object.fromEntries(Object.entries(S.inv).filter(([k, n]) => n > 0 && st.items[k]?.keep));
+    const wounds = Object.fromEntries(S.party.map(id => [id, (S.wounds[id] || []).filter(w => w.now)])); // Blessures reçues : pour l'étape suivante
     const gains = draft ? Object.fromEntries(S.party.map(id => [id, { xp: win ? xp[id] : 0, level: levelOf(heroProgress(campaign, id).xp), up: 0, why: win ? 'test' : 'defeat' }])) // test : rien n'est enregistré
-      : completeStep(S.step, { win, memory: { ...(st.remember?.(g) || {}), ...S.memoryOut }, xp, stash });
+      : completeStep(S.step, { win, memory: { ...(st.remember?.(g) || {}), ...S.memoryOut }, xp, stash, wounds });
     await sleep(700);
     if (win) { sfx.bell(); for (const h of heroes()) engine.animate?.(h.id, 'cheer'); await sleep(1200); }
     await dialogue.narrate(win ? st.victoryText : st.defeatText);
@@ -851,7 +1013,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
         { label: 'Inventaire (bourse commune)', action: () => ui.openInventory() },
         { label: 'Journal', action: () => ui.openJournal() },
         { type: 'seg', label: 'Ordre des tours', value: S.turnMode, options: [{ label: 'Fixe', value: 'fixed' }, { label: 'Aléatoire', value: 'deck' }], onChange: v => { S.turnMode = v; save(); ui.toast(v === 'deck' ? 'Dès la prochaine manche : ordre tiré au sort, les Ténèbres peuvent frapper au milieu.' : 'Dès la prochaine manche : ordre fixe.', 3200); } },
-        { label: 'Relire l\'introduction', action: async () => { for (const p of st.intro) await dialogue.narrate(p); } },
+        { label: 'Relire l\'introduction', action: async () => { for (const p of st.intro) if (!p.cond?.type || evalCond(p.cond, g)) await dialogue.narrate(p); } },
         { label: 'Nouvelle partie (choix des héros)', action: () => { if (confirm('Effacer la partie en cours sur ce moteur ?')) { localStorage.removeItem(saveKey); location.reload(); } } },
         { label: 'Carte procédurale (nouvelle graine)', action: () => { const u = new URL(location.href); u.searchParams.set('seed', String(2 + Math.floor(Math.random() * 9999))); location.href = u; } },
         ...(seed !== 1 ? [{ label: 'Revenir à la carte du scénario', action: () => { const u = new URL(location.href); u.searchParams.delete('seed'); location.href = u; } }] : []),
@@ -927,7 +1089,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     R.busy = false; ui.setBusy(false); engine.endCinematic?.(); ui.vignette(false); save();
     if (S.figs[active()]?.alive) select(active()); refreshHUD();
   }, 1000);
-  window.__game = { S, R, dialogue, g, map, moveOf, exploreTile, explored, act, talk, attack, reveal, teleport, interactPlace, endTurn, def, active, moveHero, pathFor };
+  window.__game = { S, R, dialogue, g, map, moveOf, exploreTile, explored, revealed, act, talk, attack, reveal, teleport, interactPlace, endTurn, def, active, moveHero, pathFor, keyOf, crOf, tileOf, blockedAt, heroPass, knockOut, walkPhase, syncWalkers, computeReach, darkPhase };
 
   // ------------------------------------------------------------------ démarrage
   refreshHUD();
@@ -936,16 +1098,21 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
   R.busy = true; ui.setBusy(true);
   try {
   if (!resumed) {
-    for (const p of st.intro || []) await dialogue.narrate(p);
+    for (const p of st.intro || []) if (!p.cond?.type || evalCond(p.cond, g)) await dialogue.narrate(p); // page sautée si sa condition est fausse
     dialogue.uncover?.(); await sleep(500); // fin du fondu de la narration
     // les premières tuiles tombent du ciel une par une (case de départ d'abord), puis les figurines apparaissent
     engine.setExplored?.(map.start, true); syncPois({ silent: true }); // jeton du départ : apparaît avec sa tuile
     const first = [map.start, ...[...revealed].filter(k => k !== map.start)];
     await Promise.all(first.map((k, i) => sleep(i * DROP_GAP).then(() => { sfx.reveal(); return engine.revealTile(k, { focus: false }); })));
-    for (const [id, f] of Object.entries(S.figs)) if (f.alive) await engine.addFigure(figData(id), f.tile, { spawn: true });
-    R.setupTiles.push(...first); R.setupFigs.push(...Object.keys(S.figs));
+    for (const [id, f] of Object.entries(S.figs)) if (f.alive && figShown(id)) await engine.addFigure(figData(id), f.tile, { spawn: true });
+    R.setupTiles.push(...first); R.setupFigs.push(...Object.keys(S.figs).filter(figShown));
     for (const k of R.poiShown) R.setupTokens.push(k);
+    await syncWalkers(); // marcheurs visibles dès le départ
     await flushSetup();
+    // Blessures de l'étape précédente : rappel des cartes à garder
+    const hurt = S.party.flatMap(id => (S.wounds[id] || []).map(w => ({ id, w })));
+    if (hurt.length) await ui.setupPrompt({ title: 'Blessures de l\'étape précédente', note: 'Ces cartes Blessure s\'appliquent pendant toute cette étape, puis se défaussent.',
+      items: hurt.map(({ id, w }) => { const h = def(id); return { portrait: { kind: h.kind, color: h.color }, title: `${h.name} : −${Math.abs(w.n)} ${SKILL_NAMES[w.stat] || w.stat}`, sub: 'Gardez la carte Blessure devant ce héros.', code: woundCard(w.stat).code }; }) });
     await g.questStart(Object.keys(st.quests)[0]);
     await startRound();
   } else {
@@ -959,7 +1126,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
   async function fullSetup() {
     R.setupTiles.push(...revealed);
     R.setupTokens.push(...R.poiShown);
-    R.setupFigs.push(...Object.keys(S.figs).filter(id => S.figs[id].alive));
+    R.setupFigs.push(...Object.keys(S.figs).filter(id => S.figs[id].alive && figShown(id)));
     const was = settings.setup; settings.setup = true; await flushSetup(); settings.setup = was;
   }
 }

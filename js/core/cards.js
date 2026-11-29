@@ -1,10 +1,15 @@
 // Cartes d'objets physiques (format poker 63 × 88 mm) : recto illustré + verso commun, en SVG.
 // Utilisées par le jeu (« Prenez la carte », « Défaussez la carte ») et par la planche d'impression (cards.html).
 import { iconSVGString } from './icons.js';
+import { SKILL_NAMES } from './stats.js';
 
 export const CARD_MM = { w: 63, h: 88 };
 export const ITEM_TYPES = { conso: 'Consommable', quete: 'Objet de quête', equip: 'Équipement', relique: 'Relique' };
-const TYPE_COLORS = { conso: '#3f8a4a', quete: '#a2782a', equip: '#3f6aa8', relique: '#7a3fa8' };
+const TYPE_COLORS = { conso: '#3f8a4a', quete: '#a2782a', equip: '#3f6aa8', relique: '#7a3fa8', blessure: '#8a2222' };
+/** Cartes Blessure (une par stat, codes B-01…B-05) : −10 à la stat jusqu'à la fin de l'étape suivante */
+export const WOUND_CODES = { force: 'B-01', agilite: 'B-02', intelligence: 'B-03', volonte: 'B-04', combat: 'B-05' };
+export const woundCard = stat => ({ name: 'Blessure', type: 'blessure', typeLabel: SKILL_NAMES[stat] || stat, icon: stat, code: WOUND_CODES[stat] || 'B-??',
+  effect: `−10 ${SKILL_NAMES[stat] || stat} jusqu'à la fin de l'étape suivante.` });
 
 let uid = 0;
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -188,7 +193,7 @@ export function itemCardSVG(item, { width = `${CARD_MM.w}mm`, height = `${CARD_M
     <g transform="translate(65 150)">${art}</g></g>
   <!-- type -->
   <path d="M120 540 h390 l-20 26 20 26 h-390 l20 -26z" fill="${tc}" stroke="#1a1008" stroke-width="4"/>
-  <text x="315" y="576" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="26" fill="#fff6dc" letter-spacing="3">${esc((ITEM_TYPES[type] || type).toUpperCase())}</text>
+  <text x="315" y="576" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="26" fill="#fff6dc" letter-spacing="3">${esc((item.typeLabel || ITEM_TYPES[type] || type).toUpperCase())}</text>
   <!-- effet -->
   <rect x="62" y="608" width="506" height="196" rx="14" fill="#fff8e4" fill-opacity=".55" stroke="#8a6a3a" stroke-width="3"/>
   <text font-family="'EB Garamond', Georgia, serif" font-size="${fs}" fill="#2a1a0c" text-anchor="middle">${lines.map((l, i) => `<tspan x="315" y="${706 - (lines.length - 1) * fs * 0.62 + i * fs * 1.24}">${esc(l)}</tspan>`).join('')}</text>

@@ -2,13 +2,15 @@
 import { TERRAINS } from './terrains.js';
 import { STATS, DIFFICULTIES, SKILL_NAMES } from './stats.js';
 import { HEROES } from './heroes.js';
-import { EFFECTS, CONDS } from './level.js';
+import { EFFECTS, CONDS, parseCells, SEASONS, TERRAIN_WHEN, WOUND_STATS } from './level.js';
 
 export const KINDS = {
   npc: 'Aubergiste (civil)', smith: 'Forgeron (civil)', child: 'Enfant (civil)', hunter: 'Chasseur (civil)', ferryman: 'Encapuchonné',
   skeleton: 'Squelette', skelwarrior: 'Squelette guerrier', skelrogue: 'Squelette voleur', sonneur: 'Squelette mage (grand)',
   wolf: 'Loup', fox: 'Renard', horse: 'Cheval',
   knight: 'Chevalier (modèle héros)', mage: 'Mage (modèle héros)', barbarian: 'Barbare (modèle héros)', rogue: 'Voleuse (modèle héros)',
+  soldier: 'Soldat (civil, gris-bleu)', noble: 'Noble (vêtements sombres)', priest: 'Prêtre (robe brune)', oldwoman: 'Vieille femme (voûtée)',
+  drowned: 'Noyé', silure: 'Silure géant (boss)', washer: 'Lavandière spectrale', ghost: 'Fantôme (pâle, translucide)',
 };
 export const TEAMS = { npc: 'PNJ', enemy: 'Ennemi', boss: 'Boss', mount: 'Monture' };
 
@@ -39,6 +41,10 @@ export function walk(L, visit) {
   }
   for (const [k, rules] of Object.entries(L.talk || {})) for (const r of rules) cnd(r.cond, `Parler à ${k}`);
   for (const key of ['afterTalk', 'onReveal', 'onEnter', 'glasEvents', 'onDefeat']) for (const [k, list] of Object.entries(L[key] || {})) eff(list, `${key} › ${k}`);
+  for (const r of L.terrainRules || []) { const w = `Règle de terrain « ${r.label || r.id || '?'} »`; cnd(r.cond, w); eff(r.effects, w); }
+  for (const c of L.cast || []) if (c.walk) { const w = `Marche de « ${c.name || c.id} »`; cnd(c.walk.cond, w); eff(c.walk.onStep, `${w} › à chaque pas`); eff(c.walk.onArrive, `${w} › à l'arrivée`); }
+  cnd(L.rules?.crossBlocked, 'Règles › traverser les cases infranchissables');
+  (L.intro || []).forEach((p, i) => cnd(p.cond, `Introduction › page ${i + 1}`));
 }
 
 export function checkLevel(L) {
@@ -70,11 +76,36 @@ export function checkLevel(L) {
     if (!TEAMS[c.team]) E(`camp inconnu « ${c.team} »`, w);
     if (!places.has(c.place)) E(`lieu « ${c.place || '?'} » inconnu`, w);
     if (['enemy', 'boss'].includes(c.team) && !(c.hp > 0)) E('ennemi sans PV', w);
+    if (c.figurine != null && typeof c.figurine !== 'string') E('figurine : texte attendu (ex. « Prêtre »)', w);
     if (c.team === 'npc' && !L.talk?.[c.id]?.length && !L.idleLine?.[c.id]) W('PNJ sans dialogue ni réplique', w);
   }
   for (const [id, q] of Object.entries(L.quests || {})) if (q.target && !places.has(q.target)) E(`cible « ${q.target} » inconnue`, `Quête « ${q.title || id} »`);
   for (const z of L.zones || []) if (z.beyond && !places.has(z.beyond)) E(`lieu « ${z.beyond} » inconnu`, `Zone ${z.id}`);
-  for (const [k, t] of Object.entries(L.tiles || {})) { if (!cells.has(k)) continue; if (t.terrain && !TERRAINS[t.terrain]) E(`terrain inconnu « ${t.terrain} »`, `Case ${k}`); if (t.zone && !zones.has(t.zone)) E(`zone « ${t.zone} » non déclarée`, `Case ${k}`); }
+  const codes = new Map(), blocked = new Set();
+  for (const [k, t] of Object.entries(L.tiles || {})) { if (!cells.has(k)) continue; if (t.terrain && !TERRAINS[t.terrain]) E(`terrain inconnu « ${t.terrain} »`, `Case ${k}`); if (t.zone && !zones.has(t.zone)) E(`zone « ${t.zone} » non déclarée`, `Case ${k}`);
+    if (t.code != null && t.code !== '') { if (typeof t.code !== 'string') E('code de tuile : texte attendu', `Case ${k}`); else if (codes.has(t.code)) E(`code « ${t.code} » déjà utilisé par la case ${codes.get(t.code)}`, `Case ${k}`); else codes.set(t.code, k); }
+    if (t.blocked) blocked.add(k); }
+  for (const k of blocked) if (usedCells.has(k)) W(`case infranchissable mais porte le lieu « ${usedCells.get(k)} »`, `Case ${k}`);
+  if (L.season && !SEASONS[L.season]) W(`saison « ${L.season} » inconnue (${Object.keys(SEASONS).join(', ')})`, 'Saison');
+  // règles de terrain (saisons)
+  (L.terrainRules || []).forEach((r, i) => {
+    const w = `Règle de terrain « ${r.label || r.id || i + 1} »`;
+    if (!TERRAIN_WHEN[r.when]) E(`moment « ${r.when || '?'} » inconnu (enter, turnStart, leave)`, w);
+    if (r.terrain && !TERRAINS[r.terrain]) E(`terrain inconnu « ${r.terrain} »`, w);
+    for (const k of parseCells(r.cells)) if (!cells.has(k)) E(`la case ${k} n'existe pas sur la carte`, w);
+    if (r.cells && !parseCells(r.cells).length) E(`cases illisibles « ${r.cells} » (format c,r;c,r)`, w);
+    if (!r.terrain && !parseCells(r.cells).length) W('ni terrain ni cases : s\'applique partout', w);
+    if (!r.effects?.length) W('aucun effet', w);
+  });
+  // PNJ qui marchent (escorte)
+  for (const c of L.cast || []) if (c.walk) {
+    const w = `Marche de « ${c.name || c.id} »`, path = parseCells(c.walk.path);
+    if (path.length < 2) E('chemin trop court (au moins 2 cases, format c,r;c,r)', w);
+    path.forEach((k, i) => { if (!cells.has(k)) E(`la case ${k} n'existe pas sur la carte`, w);
+      if (i && !neighborsOf(...path[i - 1].split(',').map(Number)).some(([a, b]) => `${a},${b}` === k)) E(`${path[i - 1]} → ${k} : cases non voisines`, w); });
+    if (c.walk.steps != null && !(+c.walk.steps >= 1)) E('pas par phase : au moins 1', w);
+    if (['enemy', 'boss'].includes(c.team)) W('un ennemi qui marche : prévu pour les PNJ (escorte)', w);
+  }
 
   // dialogues
   const speakers = new Set(['hero', 'narrator', ...HEROES.map(h => h.id), ...cast.keys()]);
@@ -120,18 +151,29 @@ export function checkLevel(L) {
       if (t === 'statc' && !SKILL_NAMES[v]) E(`stat « ${v} » inconnue`, where);
       if (t === 'hero' && !HEROES.some(h => h.id === v)) E(`héros « ${v || '?'} » inconnu`, where);
       if (t === 'flag' && !v) E('drapeau sans nom', where);
+      if (t === 'terrain' && v && !TERRAINS[v]) E(`terrain inconnu « ${v} »`, where);
+      if (t === 'terrain' && !v && o.type === 'onTerrain') E('terrain manquant', where);
+      if (t === 'cell' && !cells.has(String(v ?? '').replace(/\s+/g, ''))) E(`case « ${v || '?'} » inexistante (format c,r)`, where);
+      if (t === 'cells') { const ks = parseCells(v); if (!ks.length) E(`aucune case (format c,r;c,r)`, where); for (const k of ks) if (!cells.has(k)) E(`la case ${k} n'existe pas sur la carte`, where); }
+      if (t === 'woundStat' && v && !WOUND_STATS.includes(v)) E(`stat « ${v} » inconnue`, where);
+      if (t === 'cast' && /^walker/.test(o.type) && cast.has(v) && !cast.get(v).walk) E(`« ${v} » ne marche pas (pas de chemin)`, where);
     }
   });
   for (const key of ['onReveal', 'onEnter']) for (const k of Object.keys(L[key] || {})) if (!places.has(k)) E(`lieu « ${k} » inconnu`, key);
   for (const k of Object.keys(L.onDefeat || {})) if (!cast.has(k)) E(`personnage « ${k} » inconnu`, 'onDefeat');
   if (!L.dialogues || !Object.values(L.places || []).some(() => true)) W('Niveau sans lieu');
 
-  // connexité de la carte
+  // connexité de la carte (les cases infranchissables restent visibles mais ne se traversent pas)
   if (starts[0]?.cell && cells.has(starts[0].cell.join(','))) {
-    const seen = new Set([starts[0].cell.join(',')]), q = [starts[0].cell];
-    while (q.length) { const [c, r] = q.shift(); for (const [nc, nr] of neighborsOf(c, r)) { const k = `${nc},${nr}`; if (cells.has(k) && !seen.has(k)) { seen.add(k); q.push([nc, nr]); } } }
-    const lost = [...cells].filter(k => !seen.has(k));
+    const k0 = starts[0].cell.join(',');
+    if (blocked.has(k0)) E('la case de départ est infranchissable', 'Carte');
+    const flood = pass => { const seen = new Set([k0]), q = [starts[0].cell];
+      while (q.length) { const [c, r] = q.shift(); for (const [nc, nr] of neighborsOf(c, r)) { const k = `${nc},${nr}`; if (cells.has(k) && !seen.has(k)) { seen.add(k); if (pass(k)) q.push([nc, nr]); } } }
+      return seen; };
+    const seen = flood(() => true), lost = [...cells].filter(k => !seen.has(k));
     if (lost.length) E(`${lost.length} case(s) inaccessibles depuis le départ : ${lost.slice(0, 6).join(' ; ')}`, 'Carte');
+    if (blocked.size) { const seen2 = flood(k => !blocked.has(k)), cut = [...cells].filter(k => seen.has(k) && !seen2.has(k));
+      if (cut.length) W(`${cut.length} case(s) coupées du départ par des cases infranchissables (accessibles avec « traverser » ou en retournant une tuile) : ${cut.slice(0, 6).join(' ; ')}`, 'Carte'); }
   }
   if (!(L.intro || []).length) W('Pas d\'introduction');
   if (!walkHas(L, 'victory')) W('Aucun effet « Victoire » : le niveau ne peut pas être gagné');

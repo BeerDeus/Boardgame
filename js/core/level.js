@@ -8,7 +8,8 @@ import { statBadge } from './stat-icons.js';
 
 export const LEVEL_FORMAT = 1;
 
-/** Types de champs : text, longtext, number, bool, item, quest, place, zone, flag, cast, npc, dialogue, stat, diff, who, image, wave, effects, cond, conds, icon */
+/** Types de champs : text, longtext, number, bool, item, quest, place, zone, flag, cast, npc, dialogue, stat, diff, who, image, wave, effects, cond, conds, icon,
+ *  terrain (vide = inchangé), cell (« c,r »), cells (« c,r;c,r;… »), woundStat (vide = n'importe laquelle) */
 export const WHO = { active: 'Héros actif', here: 'Héros sur la case', all: 'Tous les héros' };
 
 /** Groupes d'effets (menus de l'éditeur) */
@@ -34,6 +35,9 @@ export const EFFECTS = {
   status:     { g: 'heros', label: 'État (poison, étourdi, guérison)', fields: [['status', 'hcond', 'poison', 'État'], ['who', 'who', 'active', 'Qui']] },
   xp:         { g: 'heros', label: 'XP bonus (fin du niveau)', fields: [['n', 'number', 5, 'XP'], ['who', 'who', 'all', 'Qui']] },
   moveHero:   { g: 'heros', label: 'Déplacer des héros vers un lieu', fields: [['place', 'place', '', 'Lieu'], ['who', 'who', 'active', 'Qui']] },
+  stopMove:   { g: 'heros', label: 'Arrêter le déplacement en cours', fields: [] },
+  wound:      { g: 'heros', label: 'Carte Blessure (−10 à une stat, cette étape et la suivante)', fields: [['who', 'who', 'active', 'Qui']] },
+  healWounds: { g: 'heros', label: 'Guérir les Blessures', fields: [['who', 'who', 'active', 'Qui']] },
   give:       { g: 'objets', label: 'Donner un objet', fields: [['item', 'item', '', 'Objet'], ['n', 'number', 1, 'Quantité']] },
   take:       { g: 'objets', label: 'Retirer un objet', fields: [['item', 'item', '', 'Objet']] },
   questStart: { g: 'objets', label: 'Démarrer une quête', fields: [['quest', 'quest', '', 'Quête']] },
@@ -44,6 +48,9 @@ export const EFFECTS = {
   spawn:      { g: 'carte', label: 'Faire apparaître une figurine', fields: [['cast', 'cast', '', 'Figurine']] },
   spawnWave:  { g: 'carte', label: 'Faire apparaître une vague', fields: [['wave', 'wave', '', 'Vague (étiquette)']] },
   despawn:    { g: 'carte', label: 'Retirer une figurine (départ, fuite)', fields: [['cast', 'cast', '', 'Figurine']] },
+  flipTile:   { g: 'carte', label: 'Retourner des tuiles (terrain, infranchissable)', fields: [['cells', 'cells', '', 'Cases (c,r;c,r…)'], ['terrain', 'terrain', '', 'Nouveau terrain (vide = inchangé)'], ['blocked', 'bool', false, 'Infranchissable'], ['label', 'text', '', 'Côté de la tuile (ex. côté inondé)']] },
+  walkerStop: { g: 'carte', label: 'Arrêter un PNJ qui marche', fields: [['cast', 'cast', '', 'PNJ marcheur']] },
+  walkerGo:   { g: 'carte', label: 'Faire repartir un PNJ qui marche', fields: [['cast', 'cast', '', 'PNJ marcheur']] },
   glas:       { g: 'partie', label: 'Glas ±', fields: [['n', 'number', 1, 'Nombre (négatif = recul)']] },
   glasMax:    { g: 'partie', label: 'Limite de glas ± (plus ou moins de temps)', fields: [['n', 'number', 1, 'Glas']] },
   rep:        { g: 'partie', label: 'Réputation PNJ ±', fields: [['npc', 'cast', '', 'PNJ'], ['n', 'number', 1, 'Points']] },
@@ -59,6 +66,7 @@ export const CONDS = {
   notHas:    { label: 'Ne possède pas l\'objet', fields: [['item', 'item', '', 'Objet']] },
   quest:     { label: 'État d\'une quête', fields: [['quest', 'quest', '', 'Quête'], ['state', 'qstate', 'active', 'État']] },
   heroIs:    { label: 'Le héros actif est…', fields: [['hero', 'hero', '', 'Héros']] },
+  inParty:   { label: 'Le héros fait partie du groupe', fields: [['hero', 'hero', '', 'Héros']] },
   heroStat:  { label: 'Stat du héros actif ≥', fields: [['stat', 'statc', 'force', 'Stat'], ['n', 'number', 50, 'Au moins (%)']] },
   hpBelow:   { label: 'PV du héros actif ≤', fields: [['n', 'number', 3, 'PV']] },
   wounded:   { label: 'Le héros actif est blessé', fields: [] },
@@ -72,6 +80,11 @@ export const CONDS = {
   alive:     { label: 'Figurine en vie', fields: [['cast', 'cast', '', 'Figurine']] },
   rep:       { label: 'Réputation PNJ ≥', fields: [['npc', 'cast', '', 'PNJ'], ['n', 'number', 1, 'Au moins']] },
   memory:    { label: 'Mémoire de campagne', fields: [['key', 'text', '', 'Clé']] },
+  onTerrain: { label: 'Le héros actif est sur le terrain', fields: [['terrain', 'terrain', 'plains', 'Terrain']] },
+  tileBlocked: { label: 'Case infranchissable', fields: [['cell', 'cell', '', 'Case (c,r)']] },
+  hasWound:  { label: 'Le héros actif a une Blessure', fields: [['stat', 'woundStat', '', 'Stat (vide = n\'importe laquelle)']] },
+  walkerAt:  { label: 'PNJ marcheur sur la case', fields: [['cast', 'cast', '', 'PNJ marcheur'], ['cell', 'cell', '', 'Case (c,r)']] },
+  walkerLeft: { label: 'PNJ marcheur : reste au plus N cases', fields: [['cast', 'cast', '', 'PNJ marcheur'], ['n', 'number', 0, 'Cases restantes ≤']] },
   not:       { label: 'NON (inverse une condition)', fields: [['cond', 'cond', null, 'Condition']] },
   all:       { label: 'Toutes ces conditions', fields: [['conds', 'conds', [], 'Conditions']] },
   any:       { label: 'Au moins une condition', fields: [['conds', 'conds', [], 'Conditions']] },
@@ -79,6 +92,14 @@ export const CONDS = {
 export const DURATION = { level: 'Ce niveau seulement', campaign: 'Toute la campagne (permanent)' };
 export const HCOND = { poison: 'Empoisonné (−1 PV par tour)', stun: 'Étourdi (pas d\'attaque au prochain tour)', cure: 'Guérir (retire poison et étourdissement)' };
 export const QSTATE = { active: 'En cours', done: 'Terminée', none: 'Pas commencée' };
+/** Saisons (bannière de manche, HUD) */
+export const SEASONS = { hiver: 'Hiver', printemps: 'Printemps', ete: 'Été', automne: 'Automne', grandgel: 'Grand Gel' };
+/** Moments des règles de terrain */
+export const TERRAIN_WHEN = { enter: 'En entrant (à chaque pas)', turnStart: 'Au début du tour', leave: 'En quittant' };
+/** Stats touchées par les Blessures */
+export const WOUND_STATS = ['force', 'agilite', 'intelligence', 'volonte', 'combat'];
+/** « c,r;c,r;… » → ["c,r", …] (coordonnées de la carte, sans espaces) */
+export const parseCells = s => String(s ?? '').split(/[;|\n]+/).map(x => x.replace(/\s+/g, '')).filter(x => /^\d+,\d+$/.test(x));
 
 // ------------------------------------------------------------------ interpréteur
 export function evalCond(c, g) {
@@ -95,6 +116,7 @@ export function evalCond(c, g) {
     case 'rep': return g.repOf(c.npc) >= (c.n ?? 1);
     case 'memory': return !!g.memory(c.key);
     case 'heroIs': return g.activeId() === c.hero;
+    case 'inParty': return g.inParty(c.hero);
     case 'heroStat': return g.skillOf(g.activeId(), c.stat) >= (+c.n || 0);
     case 'hpBelow': return g.hpOf(g.activeId()) <= (+c.n || 0);
     case 'wounded': return g.hpOf(g.activeId()) < g.maxHpOf(g.activeId());
@@ -103,6 +125,11 @@ export function evalCond(c, g) {
     case 'glas': return g.glasNow() >= (+c.n || 1);
     case 'night': return g.isNight();
     case 'counter': return (g.counterOf(c.key) || 0) >= (+c.n || 1);
+    case 'onTerrain': return g.onTerrain(c.terrain);
+    case 'tileBlocked': return g.tileBlocked(c.cell);
+    case 'hasWound': return g.hasWound(g.activeId(), c.stat || null);
+    case 'walkerAt': return g.walkerAt(c.cast, c.cell);
+    case 'walkerLeft': return g.walkerLeft(c.cast) <= (+c.n || 0);
     case 'not': return !evalCond(c.cond, g);
     case 'all': return (c.conds || []).every(x => evalCond(x, g));
     case 'any': return (c.conds || []).some(x => evalCond(x, g));
@@ -132,6 +159,12 @@ async function runEffect(e, g, ctx) {
     case 'xp': return g.addXp(+e.n || 0, e.who || 'all');
     case 'moveHero': return g.moveHeroesTo(e.place, e.who || 'active');
     case 'despawn': return g.despawn(e.cast);
+    case 'flipTile': return g.flipTile(parseCells(e.cells), e.terrain || null, !!e.blocked, e.label || '');
+    case 'stopMove': return g.stopMove();
+    case 'walkerStop': return g.walkerForce(e.cast, 'stop');
+    case 'walkerGo': return g.walkerForce(e.cast, 'go');
+    case 'wound': return g.wound(e.who || 'active');
+    case 'healWounds': return g.healWounds(e.who || 'active');
     case 'glasMax': return g.addGlasMax(+e.n || 0);
     case 'defeat': return g.defeat();
     case 'test': { const ok = await g.test(e.stat || 'force', e.label || STATS[e.stat]?.name || 'Test', +e.mod || 0, e.diff || 'normal'); ctx.last = ok; return runEffects(ok ? e.success : e.fail, g, ctx); }
