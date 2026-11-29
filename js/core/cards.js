@@ -139,6 +139,113 @@ export const ART = {
     <path d="M232 150 l18 -28" stroke="#fff" stroke-width="5" opacity=".7" stroke-linecap="round"/>`,
 };
 export const ART_NAMES = { herbes: 'Herbes', huile: 'Flacon d\'huile', eau: 'Fiole bénite', poupee: 'Poupée', cle: 'Clé', pierre: 'Pierre étincelante', silex: 'Silex noir', briquet: 'Briquet (pierre à feu forgée)', lettre: 'Lettre scellée', medaillon: 'Médaillon', lanterne: 'Lanterne', pain: 'Pain', anneau: 'Anneau' };
+// ------------------------------------------------------------------ Acte I
+Object.assign(ART, {
+  bonnet: u => `
+    <ellipse cx="250" cy="360" rx="160" ry="20" fill="#000" opacity=".25"/>
+    <path d="M110 300 C100 180 170 95 250 95 C330 95 400 180 390 300 Z" fill="#efe6d2" stroke="#5a4a32" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M110 300 C180 330 320 330 390 300 L395 330 C320 362 180 362 105 330 Z" fill="#e2d6bc" stroke="#5a4a32" stroke-width="7" stroke-linejoin="round"/>
+    <g stroke="#c8bba0" stroke-width="4" fill="none" opacity=".8"><path d="M150 140 C200 120 300 120 350 140"/><path d="M128 200 C200 180 300 180 372 200"/><path d="M118 260 C200 245 300 245 382 260"/></g>
+    <path d="M85 330 C60 350 55 375 70 390 M415 330 C440 350 445 375 430 390" stroke="#c9a0a0" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <g stroke="#b8323a" stroke-width="9" stroke-linecap="round"><path d="M225 190v70M275 190v70M225 225h50"/></g>
+    <g fill="#b8323a"><circle cx="205" cy="290" r="5"/><circle cx="250" cy="295" r="5"/><circle cx="295" cy="290" r="5"/></g>`,
+  barque: u => `
+    <path d="M40 300 Q250 340 460 300" stroke="#3a6a8a" stroke-width="10" fill="none" opacity=".6"/>
+    <path d="M60 330 Q250 365 440 330" stroke="#3a6a8a" stroke-width="8" fill="none" opacity=".4"/>
+    <path d="M70 220 L430 220 Q400 310 330 315 L170 315 Q100 310 70 220 Z" fill="url(#${u}bread)" stroke="#2a160c" stroke-width="7" stroke-linejoin="round"/>
+    <g stroke="#4a2a12" stroke-width="5" opacity=".7"><path d="M90 250 Q250 268 410 250"/><path d="M115 283 Q250 298 385 283"/></g>
+    <rect x="160" y="226" width="16" height="70" fill="#5a3418"/><rect x="320" y="226" width="16" height="70" fill="#5a3418"/>
+    <path d="M300 120 L180 300" stroke="#6b4a2b" stroke-width="12" stroke-linecap="round"/>
+    <path d="M165 300 L150 345 L205 330 Z" fill="#8a5a2a" stroke="#2a160c" stroke-width="5"/>`,
+  crampons: u => `
+    <ellipse cx="250" cy="360" rx="170" ry="20" fill="#000" opacity=".25"/>
+    <g fill="url(#${u}stone)" stroke="#1a1a22" stroke-width="5" stroke-linejoin="round">
+      <path d="M90 250 h130 v30 h-130z"/><path d="M280 250 h130 v30 h-130z"/>
+    </g>
+    <g fill="#c8ccd6" stroke="#1a1a22" stroke-width="4" stroke-linejoin="round">
+      <path d="M100 280 l12 45 12 -45z"/><path d="M140 280 l12 45 12 -45z"/><path d="M180 280 l12 45 12 -45z"/>
+      <path d="M290 280 l12 45 12 -45z"/><path d="M330 280 l12 45 12 -45z"/><path d="M370 280 l12 45 12 -45z"/>
+    </g>
+    <g fill="none" stroke="url(#${u}leather)" stroke-width="12" stroke-linecap="round"><path d="M100 250 C110 170 210 170 215 250"/><path d="M290 250 C300 170 400 170 405 250"/></g>
+    <g fill="#e0a83c" stroke="#5a3a10" stroke-width="3"><rect x="145" y="180" width="22" height="16" rx="3"/><rect x="335" y="180" width="22" height="16" rx="3"/></g>`,
+  harpon: u => `
+    <ellipse cx="250" cy="365" rx="170" ry="16" fill="#000" opacity=".25"/>
+    <path d="M90 350 L380 80" stroke="#6b4a2b" stroke-width="16" stroke-linecap="round"/>
+    <path d="M90 350 L380 80" stroke="#a8784a" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+    <path d="M370 90 L440 30 L410 110 Z" fill="url(#${u}stone)" stroke="#1a1a22" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M392 72 L360 60 M410 92 L420 125" stroke="#c8ccd6" stroke-width="10" stroke-linecap="round"/>
+    <path d="M150 300 C200 330 260 330 300 300 C340 270 330 220 290 220" stroke="#d9c9a0" stroke-width="6" fill="none" stroke-dasharray="14 8"/>`,
+  graisse: u => `
+    <ellipse cx="250" cy="365" rx="140" ry="20" fill="#000" opacity=".25"/>
+    <path d="M150 160 h200 l-15 190 h-170z" fill="#8a6a4a" stroke="#2a1a08" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M150 160 h200 l-4 40 h-192z" fill="#f1e6c8" stroke="#2a1a08" stroke-width="6"/>
+    <path d="M170 182 C200 168 240 196 270 178 C300 165 320 186 330 182" stroke="#d8c8a0" stroke-width="6" fill="none"/>
+    <rect x="140" y="130" width="220" height="34" rx="8" fill="url(#${u}leather)" stroke="#120804" stroke-width="5"/>
+    <path d="M190 250 l20 -20 15 18 20 -25 25 30 20 -15" stroke="#3a2a1a" stroke-width="6" fill="none" stroke-linejoin="round"/>
+    <g fill="#d8d8d8"><path d="M200 290 l8 -18 8 18z"/><path d="M240 296 l8 -18 8 18z"/><path d="M280 290 l8 -18 8 18z"/></g>`,
+  cataplasme: u => `
+    <ellipse cx="250" cy="360" rx="160" ry="20" fill="#000" opacity=".25"/>
+    <path d="M100 210 C140 150 360 150 400 210 L400 290 C360 340 140 340 100 290 Z" fill="#e8dcc0" stroke="#5a4a32" stroke-width="7"/>
+    <path d="M100 250 C160 230 340 230 400 250" stroke="#c8b890" stroke-width="5" fill="none"/>
+    <path d="M150 210 C200 190 300 190 350 210 L350 275 C300 300 200 300 150 275 Z" fill="url(#${u}leaf)" opacity=".85"/>
+    <g fill="#f4e07a"><circle cx="200" cy="240" r="7"/><circle cx="260" cy="230" r="6"/><circle cx="305" cy="255" r="7"/></g>
+    <path d="M400 230 C440 230 450 270 420 285 L400 290" stroke="#8a5a2a" stroke-width="8" fill="none" stroke-linecap="round"/>`,
+  ordre: u => `
+    <ellipse cx="250" cy="360" rx="170" ry="18" fill="#000" opacity=".25"/>
+    <path d="M110 95 h280 v240 h-280z" fill="url(#${u}paper)" stroke="#5a3a1a" stroke-width="6"/>
+    <path d="M110 95 c-25 0 -25 30 0 30 M390 335 c25 0 25 -30 0 -30" stroke="#5a3a1a" stroke-width="6" fill="#e8d2a0"/>
+    <g stroke="#6a4a2a" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M145 140h210M145 170h190M145 200h205M145 230h150"/></g>
+    <path d="M300 280 l-20 70 25 -18 20 22 0 -74z" fill="#4a5a7a" stroke="#1a2232" stroke-width="4"/>
+    <circle cx="310" cy="275" r="38" fill="#4a5a7a" stroke="#1a2232" stroke-width="5"/>
+    <path d="M292 262 h36 v18 c0 12 -18 20 -18 20 s-18 -8 -18 -20z" fill="#b8c0d0" stroke="#1a2232" stroke-width="3"/>`,
+  registre: u => `
+    <ellipse cx="250" cy="365" rx="180" ry="18" fill="#000" opacity=".3"/>
+    <path d="M70 120 L250 140 L430 120 L430 330 L250 350 L70 330 Z" fill="url(#${u}leather)" stroke="#0e0604" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M90 130 L250 148 L250 335 L90 318 Z" fill="url(#${u}paper)" stroke="#5a3a1a" stroke-width="4"/>
+    <path d="M410 130 L250 148 L250 335 L410 318 Z" fill="url(#${u}paper)" stroke="#5a3a1a" stroke-width="4"/>
+    <g stroke="#6a4a2a" stroke-width="4" stroke-linecap="round" opacity=".65"><path d="M110 175 L230 188 M110 205 L230 218 M110 235 L210 245 M270 188 L390 175 M270 218 L390 205 M270 248 L370 238"/></g>
+    <path d="M270 285 L340 278" stroke="#7a1a1a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M330 150 v-60 l12 14 12 -14 v60" fill="#a8222a" stroke="#4a0a0a" stroke-width="3"/>
+    <path d="M120 300 C150 290 170 310 200 296" stroke="#4a6a7a" stroke-width="10" opacity=".35" fill="none"/>`,
+  pageRongee: u => `
+    <ellipse cx="250" cy="360" rx="160" ry="18" fill="#000" opacity=".25"/>
+    <path d="M120 90 h260 v170 l-20 20 -15 -10 -25 30 -20 -15 -30 25 -25 -20 -30 30 -20 -25 -25 15 -20 -20 -30 10z" fill="url(#${u}paper)" stroke="#5a3a1a" stroke-width="6" stroke-linejoin="round"/>
+    <g stroke="#6a4a2a" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M150 130h200M150 160h185M150 190h200M150 220h120"/></g>
+    <g fill="#8a6a4a" opacity=".55"><circle cx="330" cy="225" r="14"/><circle cx="175" cy="245" r="9"/></g>`,
+  carnet: u => `
+    <ellipse cx="250" cy="360" rx="150" ry="18" fill="#000" opacity=".3"/>
+    <path d="M140 90 h210 c15 0 25 10 25 25 v215 h-235z" fill="url(#${u}leather)" stroke="#0e0604" stroke-width="6"/>
+    <path d="M140 90 v240" stroke="#5a3a1a" stroke-width="10"/>
+    <path d="M350 230 h50 v40 h-50" fill="none" stroke="#3a2010" stroke-width="8" stroke-linecap="round"/>
+    <g fill="none" stroke="#e8a050" stroke-width="5"><circle cx="255" cy="200" r="42"/></g>
+    <path d="M255 225 c-22 -22 -6 -42 0 -54 c8 16 22 30 0 54z" fill="url(#${u}fire)"/>
+    <path d="M160 300 c40 10 60 -6 100 6 s70 -4 100 2" stroke="#3a2a1a" stroke-width="10" opacity=".4" fill="none"/>`,
+  sacSilex: u => `
+    <ellipse cx="250" cy="362" rx="160" ry="20" fill="#000" opacity=".3"/>
+    <path d="M150 170 C110 220 110 330 170 345 L330 345 C390 330 390 220 350 170 Z" fill="#a8885a" stroke="#3a2a10" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M170 170 C200 150 300 150 330 170 L320 140 C290 125 210 125 180 140 Z" fill="#8a6a3a" stroke="#3a2a10" stroke-width="6"/>
+    <path d="M180 150 C220 175 280 175 320 150" stroke="#5a3a18" stroke-width="8" fill="none"/>
+    <g fill="#1a1a22" stroke="#4a4a5a" stroke-width="3"><path d="M210 150 l25 -30 30 12 -10 30z"/><path d="M260 145 l30 -25 25 20 -25 20z"/></g>
+    <g fill="#ffd36a"><path d="M230 112 l4 -16 4 16z"/><path d="M300 108 l5 -18 5 18z"/></g>`,
+  recu: u => `
+    <ellipse cx="250" cy="360" rx="160" ry="18" fill="#000" opacity=".25"/>
+    <path d="M130 80 h240 v270 h-240z" fill="url(#${u}paper)" stroke="#5a3a1a" stroke-width="6"/>
+    <path d="M130 80 l-8 270" stroke="#a88a5a" stroke-width="6" stroke-dasharray="10 6"/>
+    <g stroke="#6a4a2a" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M155 120h140M155 150h140M155 180h140M155 210h140M155 240h140M155 270h140"/></g>
+    <g stroke="#6a4a2a" stroke-width="4" stroke-linecap="round"><path d="M320 120h30M320 150h30M320 180h30M320 210h30M320 240h30"/></g>
+    <path d="M150 268 h210" stroke="#a8222a" stroke-width="8" stroke-linecap="round"/>`,
+  ossements: u => `
+    <ellipse cx="250" cy="355" rx="180" ry="22" fill="#000" opacity=".3"/>
+    <path d="M80 330 C140 290 360 290 420 330 Z" fill="#4a3a28"/>
+    <g fill="#e8e0c8" stroke="#5a4a32" stroke-width="5" stroke-linejoin="round">
+      <path d="M130 300 L330 250"/><circle cx="125" cy="295" r="14"/><circle cx="125" cy="312" r="12"/><circle cx="335" cy="245" r="14"/><circle cx="340" cy="262" r="12"/>
+      <path d="M200 180 c0 -45 100 -45 100 0 c0 25 -15 35 -15 50 h-70 c0 -15 -15 -25 -15 -50z"/>
+    </g>
+    <g fill="#3a2a1a"><circle cx="230" cy="190" r="12"/><circle cx="270" cy="190" r="12"/></g>
+    <path d="M130 300 L330 250" stroke="#e8e0c8" stroke-width="16" stroke-linecap="round"/>
+    <path d="M350 310 C390 250 400 180 360 120 C340 170 330 240 350 310" fill="#c8551e" stroke="#6a2a0a" stroke-width="5"/>
+    <circle cx="190" cy="320" r="16" fill="none" stroke="#c9963e" stroke-width="7"/>`,
+});
 const ICON_ART = { herb: 'herbes', flask: 'huile', drop: 'eau', person: 'poupee', key: 'cle', scroll: 'lettre' };
 
 const defs = u => `

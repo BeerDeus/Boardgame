@@ -53,6 +53,9 @@ Plus grandes que les autres (socle double), pour qu'on sente le danger sur la ta
 | Seigneur de guerre | (à créer) | réservée à l'Acte II (Les Cendres du Val) |
 | Le Sonneur sans visage | (à créer) | réservée à l'Acte III |
 
+## Cartes
+Aucune limite de nombre : cartes d'objets (O-xx) et cartes Blessure (B-01…B-05), voir `cards.html` et `docs/ACTE-I-NIVEAUX.md`.
+
 ## Jetons plutôt que figurines
 - **Dîmes** (les enfants noyés debout sur la glace, Étape V) : jetons ronds illustrés, ils ne combattent pas.
 - Points d'intérêt, Blessures (cartes), objets (cartes).

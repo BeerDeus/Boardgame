@@ -3289,19 +3289,19 @@
    "icon": "person",
    "code": "O-10",
    "type": "relique",
-   "art": "poupee",
+   "art": "bonnet",
    "keep": true,
    "desc": "Un bonnet d'enfant en toile fine, brodé au fil rouge d'une seule lettre : H. Trouvé au calvaire des Noyés.",
-   "effect": "Un bonnet d'enfant, brodé au fil rouge d'une seule lettre : H. Le fil a passé jusqu'au rose. Quelqu'un, un jour, le reconnaîtra. Conservé dans la campagne."
+   "effect": "Brodé au fil rouge d'un H passé jusqu'au rose. Quelqu'un le reconnaîtra. Conservé."
   },
   "barque": {
    "name": "Barque de Grève-Basse",
    "icon": "map",
    "code": "O-11",
    "type": "equip",
-   "art": "lanterne",
+   "art": "barque",
    "desc": "Une barque de passeur, goudronnée, avec sa gaffe. Pour l'eau libre entre les glaces.",
-   "effect": "Tant que le groupe la possède : les héros traversent l'eau libre (Agilité pour passer entre les glaces) et le tourbillon de la Fosse ne les tire plus. Rendue à la fin de l'étape."
+   "effect": "Le groupe traverse l'eau libre (Agilité) et résiste au tourbillon de la Fosse. Rendue en fin d'étape."
   },
   "brindille": {
    "name": "Brindille",
@@ -3317,7 +3317,7 @@
    "icon": "shield",
    "code": "O-13",
    "type": "equip",
-   "art": "anneau",
+   "art": "crampons",
    "desc": "Deux paires de crampons de fer, à lacer sur les bottes.",
    "effect": "Tant que le groupe les possède : plus aucun test d'Agilité pour marcher sur la glace."
   },
@@ -3326,7 +3326,7 @@
    "icon": "attack",
    "code": "O-14",
    "type": "equip",
-   "art": "cle",
+   "art": "harpon",
    "desc": "Un harpon de passeur, la pointe en os de silure.",
    "effect": "Le héros qui prend la carte : +1 dégât jusqu'à la fin de l'étape. « Visez les yeux, il n'a que ça de mou. »"
   },
@@ -3335,7 +3335,7 @@
    "icon": "flask",
    "code": "O-15",
    "type": "quete",
-   "art": "huile",
+   "art": "graisse",
    "desc": "Un pot de graisse prélevée sur un loup d'hiver de la clairière.",
    "effect": "Pour le rebouteux : il en fera un cataplasme contre le froid."
   },
@@ -3344,7 +3344,7 @@
    "icon": "herb",
    "code": "O-16",
    "type": "equip",
-   "art": "herbes",
+   "art": "cataplasme",
    "desc": "Moutarde, suif et graisse de loup. Ça sent le loup jusqu'au printemps.",
    "effect": "Tant que le groupe le possède : le froid de la glace ne coûte plus de boost."
   },
@@ -3353,7 +3353,7 @@
    "icon": "scroll",
    "code": "O-17",
    "type": "quete",
-   "art": "lettre",
+   "art": "ordre",
    "desc": "Un ordre scellé aux armes de Merlange, trouvé au bivouac de la patrouille.",
    "effect": "« Ramener l'enfant au château. Vivante. Sans témoins. » Montré au sergent Hamelin, il rend le refus plus facile."
   }

@@ -8,6 +8,12 @@ Règles communes aux fichiers `levels/etape1.json` … `levels/etape5.json`. Sou
 - Aucune information cachée qui ne soit pas dans un dialogue, une narration ou une consigne : les joueurs **notent**.
 - Pas de mécanique qui n'existe qu'à l'écran sans équivalent sur table.
 
+## Cartes d'objets
+- **Aucune limite de nombre de cartes** (objets, reliques, quêtes, Blessures) : on en crée autant que l'histoire en demande.
+- Chaque nouvelle carte a son illustration SVG « bateau », dans le même style que les autres, ajoutée au dictionnaire `ART` de `js/core/cards.js`, et référencée par le champ `art` de l'objet. Ne pas réutiliser l'illustration d'un autre objet.
+- Illustrations disponibles : herbes, huile, eau, poupee, cle, pierre, lettre, lanterne, pain, silex, briquet, medaillon, anneau ; Acte I : bonnet, barque, crampons, harpon, graisse, cataplasme, ordre, registre, pageRongee, carnet, sacSilex, recu, ossements.
+- Texte imprimé (`effect`) court : 110 caractères au plus, sinon il déborde de la carte. Vérifier sur `cards.html`.
+
 ## Carte
 - Copier `hexMap` et `tiles` (terrain, code, label) de `levels/maps/<étape>.map.json`, et la case de chaque lieu (`places[id].cell`). Ne pas modifier les codes.
 - Chaque lieu nommé de la carte devient un `place` (avec `teaser`, `desc`, activités). Les tuiles sans lieu restent des tuiles de terrain (rencontres mineures possibles via `minors`, `minorChance` 0,15 à 0,25).
