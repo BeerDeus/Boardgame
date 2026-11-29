@@ -89,7 +89,7 @@ export function fieldFor(type, obj, key, ctx, label = '', def) {
     case 'flag': el = input(obj[key], set, { list: 'dl-flags', placeholder: 'nomDuDrapeau' }); break;
     case 'wave': el = input(obj[key], set, { list: 'dl-waves', placeholder: 'vague1' }); break;
     case 'cells': el = input(obj[key], set, { placeholder: 'c,r;c,r (ex. 3,4;4,4)' }); break;
-    case 'effects': obj[key] ||= []; return h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, label), effectsEditor(obj[key], ctx));
+    case 'effects': return h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, label), lazyEffects(obj, key, ctx));
     case 'cond': return h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, label), condEditor(obj, key, ctx));
     case 'conds': obj[key] ||= []; return h('div', { class: 'nested' }, condsList(obj[key], ctx));
     case 'options': obj[key] ||= []; return h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, label), optionsEditor(obj[key], ctx));
@@ -105,6 +105,13 @@ export function iconSelect(value, set) {
   return wrap;
 }
 
+/** Liste rattachée à obj[key] seulement quand elle n'est plus vide (l'export reste identique au fichier chargé) */
+export function lazyList(obj, key, ctx) {
+  const had = obj[key] !== undefined, list = obj[key] || [], c2 = Object.defineProperties({}, Object.getOwnPropertyDescriptors(ctx)); // copie (getters compris : {...ctx} les perdrait)
+  c2.changed = () => { if (list.length || had) obj[key] = list; else delete obj[key]; ctx.changed(); };
+  return [list, c2];
+}
+export const lazyEffects = (obj, key, ctx) => effectsEditor(...lazyList(obj, key, ctx));
 /** Liste d'effets (modifiée en place) */
 export function effectsEditor(list, ctx) {
   const box = h('div', { class: 'fx' });

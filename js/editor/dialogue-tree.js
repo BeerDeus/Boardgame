@@ -5,7 +5,7 @@
 import { STATS, DIFFICULTIES } from '../core/stats.js';
 import { statBadge } from '../core/stat-icons.js';
 import { EFFECTS, CONDS, WHO } from '../core/level.js';
-import { h, select, field, row, btn, icoBtn, fieldFor, effectsEditor, condEditor, uniqueId } from './fields.js';
+import { h, select, field, row, btn, icoBtn, fieldFor, effectsEditor, lazyEffects, condEditor, uniqueId } from './fields.js';
 
 const strip = s => String(s || '').replace(/<[^>]+>/g, '');
 /** Texte stocké (HTML léger) ↔ texte affiché dans l'éditeur (**gras**, _italique_) */
@@ -94,9 +94,9 @@ export function dialogueTree(d, { ctx, who, changed, render, collapsed, dlgId })
     row(field('Stat testée', select(t.stat, Object.entries(STATS).map(([k, v]) => [k, v.name]), v => { t.stat = v; go(); })),
       field('Difficulté', select(t.diff || 'normal', Object.entries(DIFFICULTIES).map(([k, v]) => [k, `${v.label} (${v.mod > 0 ? '+' : ''}${v.mod})`]), v => { t.diff = v; go(); })),
       fieldFor('number', t, 'mod', ctx, 'Modif. %'), fieldFor('text', t, 'label', ctx, 'Intitulé du jet')),
-    h('div', { class: 'tb-ok' }, h('details', {}, h('summary', {}, '✓ Réussite — effets ', effectChips(t.successEffects, ctx) || h('i', {}, 'aucun')), effectsEditor(t.successEffects ||= [], ctx)),
+    h('div', { class: 'tb-ok' }, h('details', {}, h('summary', {}, '✓ Réussite — effets ', effectChips(t.successEffects, ctx) || h('i', {}, 'aucun')), lazyEffects(t, 'successEffects', ctx)),
       branch(t, 'success', '✓ Si réussite →', 'ok', mainNpc, '(suite commune)')),
-    h('div', { class: 'tb-ko' }, h('details', {}, h('summary', {}, '✗ Échec — effets ', effectChips(t.failEffects, ctx) || h('i', {}, 'aucun')), effectsEditor(t.failEffects ||= [], ctx)),
+    h('div', { class: 'tb-ko' }, h('details', {}, h('summary', {}, '✗ Échec — effets ', effectChips(t.failEffects, ctx) || h('i', {}, 'aucun')), lazyEffects(t, 'failEffects', ctx)),
       branch(t, 'fail', '✗ Si échec →', 'ko', mainNpc, '(suite commune)')),
     (!t.success || !t.fail) ? branch(holder, 'next', 'Puis, dans les deux cas →', 'common', mainNpc) : null);
 
@@ -173,11 +173,11 @@ export function dialogueTree(d, { ctx, who, changed, render, collapsed, dlgId })
   function variants(n) {
     const keys = Object.keys(nodes);
     const box = h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, 'Texte différent si…'));
-    (n.variants ||= []).forEach((v, i) => box.append(h('div', { class: 'card' }, h('label', { class: 'fld' }, h('span', {}, 'Si'), condEditor(v, 'cond', ctx)), mdArea(v, 't', changed, 'Texte de remplacement', 2), icoBtn('✕', 'Supprimer', () => { n.variants.splice(i, 1); go(); }, 'del'))));
-    box.append(btn('+ Variante de texte', () => { n.variants.push({ cond: { type: 'heroIs', hero: 'aldric' }, t: '' }); go(); }, 'small'));
+    (n.variants || []).forEach((v, i) => box.append(h('div', { class: 'card' }, h('label', { class: 'fld' }, h('span', {}, 'Si'), condEditor(v, 'cond', ctx)), mdArea(v, 't', changed, 'Texte de remplacement', 2), icoBtn('✕', 'Supprimer', () => { n.variants.splice(i, 1); if (!n.variants.length) delete n.variants; go(); }, 'del'))));
+    box.append(btn('+ Variante de texte', () => { (n.variants ||= []).push({ cond: { type: 'heroIs', hero: 'aldric' }, t: '' }); go(); }, 'small'));
     const box2 = h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, 'Suite différente si…'));
-    (n.branches ||= []).forEach((b, i) => box2.append(h('div', { class: 'card' }, row(h('label', { class: 'fld' }, h('span', {}, 'Si'), condEditor(b, 'cond', ctx)), field('Aller à', select(b.next, keys.map(x => [x, label(x)]), v => { b.next = v; changed(); }, { empty: '(fin)' }))), icoBtn('✕', 'Supprimer', () => { n.branches.splice(i, 1); go(); }, 'del'))));
-    box2.append(btn('+ Embranchement', () => { n.branches.push({ cond: { type: 'flag', flag: '' }, next: null }); go(); }, 'small'));
+    (n.branches || []).forEach((b, i) => box2.append(h('div', { class: 'card' }, row(h('label', { class: 'fld' }, h('span', {}, 'Si'), condEditor(b, 'cond', ctx)), field('Aller à', select(b.next, keys.map(x => [x, label(x)]), v => { b.next = v; changed(); }, { empty: '(fin)' }))), icoBtn('✕', 'Supprimer', () => { n.branches.splice(i, 1); if (!n.branches.length) delete n.branches; go(); }, 'del'))));
+    box2.append(btn('+ Embranchement', () => { (n.branches ||= []).push({ cond: { type: 'flag', flag: '' }, next: null }); go(); }, 'small'));
     return h('div', {}, box, box2);
   }
 

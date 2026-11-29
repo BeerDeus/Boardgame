@@ -5,9 +5,9 @@ import { STATS, DIFFICULTIES } from '../core/stats.js';
 import { HEROES } from '../core/heroes.js';
 import { statBadge, statChip } from '../core/stat-icons.js';
 import { DRAFT_KEY } from '../core/campaign.js';
-import { h, input, textarea, checkbox, select, field, row, btn, icoBtn, fieldFor, effectsEditor, condEditor, sideList, options, iconSelect, uniqueId, slug, IMAGES } from './fields.js';
+import { h, input, textarea, checkbox, select, field, row, btn, icoBtn, fieldFor, effectsEditor, condEditor, sideList, options, iconSelect, uniqueId, slug, IMAGES, lazyEffects, lazyList } from './fields.js';
 import { mapPanel } from './map.js';
-import { itemCardSVG, ITEM_TYPES, ART_NAMES } from '../core/cards.js';
+import { itemCardSVG, ITEM_TYPES, ART_NAMES, ART, plain } from '../core/cards.js';
 import { panelCampaign, publishDialog } from './campaign.js';
 import { panelHeroes } from './heroes-panel.js';
 import { initGuide, toggleGuide, update as updateGuide, markTested } from './guide.js';
@@ -129,7 +129,7 @@ const idField = (kind, cur, apply, taken) => {
 };
 
 // ------------------------------------------------------------------ panneaux
-const TABS = [['campaign', 'Campagne'], ['heroes', 'Héros'], ['general', 'Général'], ['map', 'Carte'], ['places', 'Lieux'], ['cast', 'Personnages'], ['dialogues', 'Dialogues'], ['quests', 'Quêtes & objets'], ['events', 'Événements'], ['check', 'Vérifier'], ['help', 'Aide']];
+const TABS = [['campaign', 'Campagne'], ['heroes', 'Héros'], ['general', 'Général'], ['map', 'Carte'], ['places', 'Lieux'], ['cast', 'Personnages'], ['dialogues', 'Dialogues'], ['quests', 'Quêtes & objets'], ['events', 'Événements'], ['encounters', 'Paquets de rencontres'], ['check', 'Vérifier'], ['help', 'Aide']];
 
 function panelGeneral() {
   const p = h('div', { class: 'panel' }, h('h2', {}, 'Général'));
@@ -190,8 +190,9 @@ function panelPlaces() {
   if (ui.sel.minor) {
     const m = L.minors.find(x => x.id === ui.sel.minor);
     form = h('div', { class: 'form' }, h('h2', {}, m.name || m.id), h('p', { class: 'muted' }, 'Petites rencontres posées au hasard sur les cases sans lieu (au moins autour du départ). Probabilité ailleurs : voir « Événements ».'),
-      row(fieldFor('text', m, 'id', ctx, 'Identifiant'), fieldFor('text', m, 'name', ctx, 'Nom'), h('label', { class: 'fld' }, h('span', {}, 'Icône'), iconSelect(m.icon, v => { m.icon = v; changed(); }))),
+      row(minorIdField(m), fieldFor('text', m, 'name', ctx, 'Nom'), h('label', { class: 'fld' }, h('span', {}, 'Icône'), iconSelect(m.icon, v => { m.icon = v; changed(); }))),
       fieldFor('text', m, 'desc', ctx, 'Description'),
+      h('p', { class: 'muted' }, (() => { const on = Object.entries(L.tiles || {}).filter(([, t]) => t.minor === m.id).map(([k, t]) => t.code || k); return on.length ? `Placée sur : ${on.join(', ')} (onglet Carte › Propriétés d'une tuile).` : 'Placée sur aucune tuile : tirée au sort sur les cases libres des terrains cochés (si aucune tuile du niveau n\'a de rencontre placée).'; })()),
       field('Terrains possibles', h('div', { class: 'chips' }, ...options(ctx, 'terrain').map(([k, l]) => checkbox((m.terrains || []).includes(k), v => { m.terrains = (m.terrains || []).filter(x => x !== k); if (v) m.terrains.push(k); changed(); }, l)))),
       h('h3', {}, 'Activités'), activitiesEditor(m.activities ||= []));
   } else if (sel) {
@@ -209,8 +210,8 @@ function panelPlaces() {
         fieldFor('flag', p, 'hiddenUntil', ctx, 'Caché tant que ce drapeau n\'est pas posé')),
       h('h3', {}, 'Activités (point d\'intérêt de la case)'), activitiesEditor(p.activities ||= []),
       h('h3', {}, 'Événements'),
-      h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, 'Quand la tuile est découverte'), effectsEditor(L.onReveal[p.id] ||= [], ctx)),
-      h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, 'Quand un héros y entre'), effectsEditor(L.onEnter[p.id] ||= [], ctx)));
+      h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, 'Quand la tuile est découverte'), lazyEffects(L.onReveal, p.id, ctx)),
+      h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, 'Quand un héros y entre'), lazyEffects(L.onEnter, p.id, ctx)));
   } else form = h('div', { class: 'form' }, h('p', { class: 'muted' }, 'Aucun lieu.'));
   return h('div', { class: 'split' }, side, form);
 }
@@ -237,22 +238,36 @@ function panelCast() {
     form.append(h('h3', {}, 'Combat'),
       row(fieldFor('number', c, 'hp', ctx, 'PV'), fieldFor('number', c, 'atk', ctx, 'Attaque %'), fieldFor('number', c, 'def', ctx, 'Défense %'), fieldFor('number', c, 'guard', ctx, 'Garde : reste à ≤ N cases de son lieu')),
       row(fieldFor('bool', c, 'undead', ctx, 'Mort-vivant'), fieldFor('bool', c, 'static', ctx, 'Immobile')),
+      row(field('Case précise', select(c.cell || '', options(ctx, 'cell'), v => { if (v) c.cell = v; else delete c.cell; changed(); }, { empty: '(case du lieu)' }), 'Posé sur cette case (pas forcément un lieu) : il apparaît quand un héros y entre. Le lieu ci-dessus reste son rattachement.'),
+        field('Rôdeur', checkbox(!!c.prowl, v => { if (v) c.prowl = 1; else delete c.prowl; changed(); render(); }, 'Sort de la brume au tour des Ténèbres'), 'Encore caché sur une tuile révélée, il apparaît si un héros s\'approche, puis agit aussitôt.'),
+        c.prowl ? field('Distance de sortie (cases)', input(c.prowl, v => { c.prowl = Math.max(1, Math.round(v) || 1); changed(); }, { type: 'number', cls: 'num' }), 'Un héros à N cases ou moins.') : null),
       fieldFor('text', c, 'desc', ctx, 'Description (fiche monstre)'),
-      h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, 'Quand il est vaincu'), effectsEditor(L.onDefeat[c.id] ||= [], ctx)));
+      h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, 'Quand il est vaincu'), lazyEffects(L.onDefeat, c.id, ctx)));
   } else {
     L.talk ||= {}; L.idleLine ||= {};
-    const rules = L.talk[c.id] ||= [];
+    const [rules, rctx] = lazyList(L.talk, c.id, ctx);
     const rbox = h('div', { class: 'rules' });
     rules.forEach((r, i) => rbox.append(h('div', { class: 'card rule' },
-      h('div', { class: 'card-h' }, h('b', {}, `Règle ${i + 1}`), icoBtn('↑', 'Monter', () => { if (i) { [rules[i - 1], rules[i]] = [rules[i], rules[i - 1]]; changed(); render(); } }), icoBtn('✕', 'Supprimer', () => { rules.splice(i, 1); changed(); render(); }, 'del')),
+      h('div', { class: 'card-h' }, h('b', {}, `Règle ${i + 1}`), icoBtn('↑', 'Monter', () => { if (i) { [rules[i - 1], rules[i]] = [rules[i], rules[i - 1]]; rctx.changed(); render(); } }), icoBtn('✕', 'Supprimer', () => { rules.splice(i, 1); rctx.changed(); render(); }, 'del')),
       row(field('Dialogue', select(r.dialogue, options(ctx, 'dialogue'), v => { r.dialogue = v || ''; changed(); }, { empty: '(rien à dire → réplique)' })), condEditorField(r, 'cond', 'Si')))));
     form.append(h('h3', {}, 'Quand on lui parle'), h('p', { class: 'muted' }, 'La première règle dont la condition est vraie choisit le dialogue. « Rien à dire » affiche la réplique ci-dessous.'), rbox,
-      btn('+ Règle', () => { rules.push({ dialogue: Object.keys(L.dialogues)[0] || '' }); changed(); render(); }, 'small'),
+      btn('+ Règle', () => { rules.push({ dialogue: Object.keys(L.dialogues)[0] || '' }); rctx.changed(); render(); }, 'small'),
       field('Réplique quand il n\'a rien à dire', input(L.idleLine[c.id], v => { if (v) L.idleLine[c.id] = v; else delete L.idleLine[c.id]; changed(); })),
       walkEditor(c),
-      btn('Créer un dialogue pour ce personnage', () => { const id = uniqueId(c.id, new Set(Object.keys(L.dialogues))); L.dialogues[id] = { start: 'a', nodes: { a: { s: c.id, t: 'Bonjour, voyageurs.', next: null } } }; rules.push({ dialogue: id }); ui.tab = 'dialogues'; ui.sel.dialogue = id; changed(); render(); }, 'ghost'));
+      btn('Créer un dialogue pour ce personnage', () => { const id = uniqueId(c.id, new Set(Object.keys(L.dialogues))); L.dialogues[id] = { start: 'a', nodes: { a: { s: c.id, t: 'Bonjour, voyageurs.', next: null } } }; rules.push({ dialogue: id }); ui.tab = 'dialogues'; ui.sel.dialogue = id; rctx.changed(); render(); }, 'ghost'));
   }
   return h('div', { class: 'split' }, side, form);
+}
+/** Identifiant d'une rencontre mineure : renommé aussi sur les tuiles qui la portent */
+function minorIdField(m) {
+  const cur = m.id, el = input(cur, () => {});
+  el.addEventListener('change', () => {
+    const v = slug(el.value); if (!v || v === cur) { el.value = cur; return; }
+    if (L.minors.some(x => x.id === v)) { alert(`L'identifiant « ${v} » existe déjà.`); el.value = cur; return; }
+    m.id = v; for (const t of Object.values(L.tiles || {})) if (t.minor === cur) t.minor = v;
+    ui.sel.minor = v; changed(); render();
+  });
+  return field('Identifiant', el, 'Renommé aussi sur les tuiles.');
 }
 const condEditorField = (o, k, label) => h('label', { class: 'fld' }, h('span', {}, label), condEditor(o, k, ctx));
 /** PNJ qui marche (escorte) : chemin case par case, avancé au début de chaque phase des Ténèbres */
@@ -285,7 +300,7 @@ function panelDialogues() {
     h('p', { class: 'muted' }, users.length ? `Lancé en parlant à : ${users.join(', ')}.` : '⚠ Aucun PNJ ne lance ce dialogue (onglet Personnages → « Quand on lui parle ») — il peut aussi être lancé par un effet.'),
     row(idField('dialogue', sel, v => { ui.sel.dialogue = v; }, new Set(ids))),
     field('Texte d\'ambiance (narrateur, affiché en premier)', textarea(toMd(d.scene), v => { d.scene = toHtml(v); changed(); }, { rows: 3, placeholder: 'Ex. : L\'auberge sent la soupe et la fumée. Berthe essuie un gobelet sans vous quitter des yeux…' }), 'Décrit la scène avant la première réplique. Laisser vide pour commencer directement.'),
-    h('details', {}, h('summary', {}, `Effets à la fin du dialogue (${L.afterTalk[sel]?.length || 0})`), effectsEditor(L.afterTalk[sel] ||= [], ctx)),
+    h('details', {}, h('summary', {}, `Effets à la fin du dialogue (${L.afterTalk[sel]?.length || 0})`), lazyEffects(L.afterTalk, sel, ctx)),
     h('div', { class: 'tree-bar' },
       btn('▶ Essayer ce dialogue', () => previewDialogue(d, { ctx, who }), 'accent'),
       btn('Tout déplier', () => { for (const k of [...ui.collapsed]) if (k.startsWith(sel + ':')) ui.collapsed.delete(k); render(); }, 'small'),
@@ -353,6 +368,76 @@ function panelEvents() {
 }
 
 // --- vérification / aide
+// --- paquet de rencontres (cartes piochées sur les tuiles « Rencontre »)
+const ENC_MAX = 110; // texte imprimé sur la carte
+const encItem = (c, dk) => ({ name: c.title, type: 'rencontre', typeLabel: dk.name || 'Rencontre', effect: c.text, code: c.code, art: c.art, icon: c.icon || 'rune' });
+async function copyDeckFrom(file) {
+  try {
+    const d = await (await fetch(file, { cache: 'no-cache' })).json();
+    if (!d.encounters?.cards?.length) { alert('Ce niveau n\'a pas de paquet de rencontres.'); return; }
+    if (L.encounters?.cards?.length && !confirm(`Remplacer le paquet actuel (${L.encounters.cards.length} cartes) par « ${d.encounters.name} » (${d.encounters.cards.length} cartes) ?`)) return;
+    L.encounters = JSON.parse(JSON.stringify(d.encounters)); ui.sel.enc = null; changed(); render();
+  } catch (e) { alert('Lecture impossible : ' + e.message); }
+}
+function deckSources(sel) { // étapes de la campagne qui ont un niveau (chargées à la demande)
+  fetch('levels/campaign.json', { cache: 'no-cache' }).then(r => r.json()).then(C => {
+    for (const a of C.acts || []) for (const st of a.steps || []) if (st.level && st.level !== `levels/${L.id}.json`) sel.append(h('option', { value: st.level }, `${st.num || ''} ${st.title || st.id}`.trim()));
+  }).catch(() => {});
+  return sel;
+}
+function panelEncounters() {
+  const p = h('div', { class: 'panel' });
+  const copy = deckSources(h('select', { onchange: e => { if (e.target.value) copyDeckFrom(e.target.value); e.target.value = ''; } }, h('option', { value: '' }, 'Copier le paquet d\'une étape…')));
+  if (!L.encounters) {
+    p.append(h('h2', {}, 'Paquets de rencontres'),
+      h('p', { class: 'muted' }, 'Un paquet de cartes Rencontre par saison (H-01… pour l\'hiver). Une tuile marquée « Jeton Rencontre » (onglet Carte › Propriétés d\'une tuile) reçoit un jeton à sa révélation ; en y entrant, l\'appli tire une carte et dit laquelle piocher. Le paquet est recopié à l\'identique dans chaque niveau de la saison (mêmes codes) ; la planche cards.html l\'imprime une seule fois.'),
+      row(btn('Créer un paquet', () => { const se = L.season || 'hiver'; L.encounters = { id: se, name: 'Rencontres', cards: [] }; changed(); render(); }), copy));
+    return p;
+  }
+  const dk = L.encounters; dk.cards ||= [];
+  const sel = dk.cards.find(c => c.id === ui.sel.enc) ? ui.sel.enc : dk.cards[0]?.id;
+  const uses = Object.entries(L.tiles || {}).filter(([, t]) => t.encounter).map(([k, t]) => t.code || k);
+  const head = h('div', { class: 'form' },
+    h('h2', {}, `Paquet « ${dk.name || dk.id} »`),
+    row(field('Identifiant du paquet', input(dk.id, v => { dk.id = slug(v); changed(); }), 'La saison, ex. hiver, printemps. Sert à dédoublonner la planche d\'impression.'),
+      field('Nom', input(dk.name, v => { dk.name = v; changed(); }), 'Imprimé sur les cartes, ex. « Rencontres d\'hiver ».')),
+    h('p', { class: 'muted' }, uses.length ? `${dk.cards.length} carte(s). Jetons Rencontre sur : ${uses.join(', ')}.` : `${dk.cards.length} carte(s). ⚠ Aucune tuile « Jeton Rencontre » : le paquet ne sert pas (onglet Carte › Propriétés d'une tuile).`),
+    row(copy, btn('Supprimer le paquet', () => { if (confirm('Supprimer tout le paquet de rencontres ?')) { delete L.encounters; for (const t of Object.values(L.tiles || {})) delete t.encounter; changed(); render(); } }, 'ghost')));
+  const items = dk.cards.map(c => ({ id: c.id, label: `${c.code || '?'} · ${c.title || c.id}`, sub: plain(c.text).length > ENC_MAX ? `⚠ texte trop long (${plain(c.text).length})` : (c.cond ? 'sous condition' : '') }));
+  const nextCode = () => { const pre = dk.cards[0]?.code?.split('-')[0] || (dk.name || dk.id || 'R')[0].toUpperCase(); const n = Math.max(0, ...dk.cards.map(c => +String(c.code || '').replace(/\D/g, '') || 0)) + 1; return `${pre}-${String(n).padStart(2, '0')}`; };
+  const side = sideList(items, sel, id => { ui.sel.enc = id; render(); }, { addLabel: '+ Carte',
+    onAdd: () => { const id = uniqueId('carte', new Set(dk.cards.map(c => c.id))); dk.cards.push({ id, code: nextCode(), title: 'Nouvelle rencontre', text: '', effects: [] }); ui.sel.enc = id; changed(); render(); },
+    onDelete: id => { if (confirm('Supprimer cette carte ?')) { dk.cards = dk.cards.filter(c => c.id !== id); changed(); render(); } } });
+  let form;
+  if (!sel) form = h('div', { class: 'form' }, h('p', { class: 'muted' }, 'Aucune carte : « + Carte ».'));
+  else {
+    const c = dk.cards.find(x => x.id === sel), i = dk.cards.indexOf(c);
+    const prev = h('div', { class: 'cardprev', html: itemCardSVG(encItem(c, dk), { width: '189px', height: '264px' }) });
+    const redraw = () => { prev.innerHTML = itemCardSVG(encItem(c, dk), { width: '189px', height: '264px' }); };
+    const cnt = h('small', { class: 'enc-count' });
+    const count = () => { const n = plain(c.text).length; cnt.textContent = `${n} / ${ENC_MAX} caractères imprimés`; cnt.className = 'enc-count' + (n > ENC_MAX ? ' over' : ''); };
+    const idEl = input(c.id, () => {}); idEl.addEventListener('change', () => { const v = slug(idEl.value); if (!v || v === c.id) { idEl.value = c.id; return; } if (dk.cards.some(x => x.id === v)) { alert(`L'identifiant « ${v} » existe déjà.`); idEl.value = c.id; return; } c.id = v; ui.sel.enc = v; changed(); render(); });
+    const txt = textarea(c.text, v => { c.text = v; count(); redraw(); changed(); }, { rows: 3, placeholder: 'Lu à voix haute ; dit le test et ses conséquences.' });
+    count();
+    form = h('div', { class: 'form' },
+      h('div', { class: 'card-h' }, h('h2', {}, `${c.code || '?'} · ${c.title || c.id}`),
+        icoBtn('↑', 'Monter', () => { if (i) { [dk.cards[i - 1], dk.cards[i]] = [dk.cards[i], dk.cards[i - 1]]; changed(); render(); } }),
+        icoBtn('⧉', 'Dupliquer', () => { const cp = JSON.parse(JSON.stringify(c)); cp.id = uniqueId(c.id, new Set(dk.cards.map(x => x.id))); cp.code = nextCode(); dk.cards.splice(i + 1, 0, cp); ui.sel.enc = cp.id; changed(); render(); })),
+      h('div', { class: 'cardrow' }, prev, h('div', {},
+        row(field('Identifiant', idEl, 'Interne (cartes déjà tirées).'), field('Code', input(c.code, v => { c.code = v.trim(); redraw(); changed(); }, { placeholder: 'H-01' }), 'Imprimé sur la carte physique.')),
+        field('Titre', input(c.title, v => { c.title = v; redraw(); changed(); })),
+        field('Texte imprimé', txt, cnt),
+        row(field('Illustration', select(c.art || '', Object.keys(ART).map(k => [k, ART_NAMES[k] ? `${ART_NAMES[k]} (${k})` : k]), v => { if (v) c.art = v; else delete c.art; redraw(); changed(); }, { empty: '(selon l\'icône)' }), 'Dessins SVG de js/core/cards.js (ART). Chaque carte doit avoir la sienne.'),
+          h('label', { class: 'fld' }, h('span', {}, 'Icône (sans illustration)'), iconSelect(c.icon, v => { if (v) c.icon = v; else delete c.icon; redraw(); changed(); }))),
+        field('Le joueur la garde', checkbox(c.keep, v => { if (v) c.keep = true; else delete c.keep; changed(); }, 'Gardée devant soi (sinon défaussée)')))),
+      fieldFor('cond', c, 'cond', ctx, 'Peut être tirée si (vide = toujours ; sinon une autre carte est tirée)'),
+      fieldFor('effects', c, 'effects', ctx, 'Effets quand on la pioche'));
+    if (!c.cond) delete c.cond;
+  }
+  p.append(head, h('div', { class: 'split' }, side, form));
+  return p;
+}
+
 function panelCheck() {
   const { errors, warnings } = checkLevel(L);
   return h('div', { class: 'panel' }, h('h2', {}, 'Vérification'),
@@ -383,7 +468,7 @@ function render() {
   for (const [k, l] of TABS) nav.append(h('button', { class: 'tab ' + (ui.tab === k ? 'on' : ''), type: 'button', onclick: () => { ui.tab = k; render(); } }, l));
   const main = $('#main'), sc = main.scrollTop;
   main.innerHTML = '';
-  const P = { campaign: () => panelCampaign(ctx), heroes: () => panelHeroes(ctx), general: panelGeneral, map: () => mapPanel(ctx), places: panelPlaces, cast: panelCast, dialogues: panelDialogues, quests: panelQuests, events: panelEvents, check: panelCheck, help: panelHelp }[ui.tab];
+  const P = { campaign: () => panelCampaign(ctx), heroes: () => panelHeroes(ctx), general: panelGeneral, map: () => mapPanel(ctx), places: panelPlaces, cast: panelCast, dialogues: panelDialogues, quests: panelQuests, events: panelEvents, encounters: panelEncounters, check: panelCheck, help: panelHelp }[ui.tab];
   main.append(P()); main.scrollTop = sc;
   $('#title').textContent = L.title || L.id; refreshLists(); updateBadge(); updateGuide(); refreshDrawer();
 }

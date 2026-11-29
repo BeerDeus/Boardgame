@@ -241,3 +241,5 @@ body.ldrawer-open .ldrawer-tab { display: none; }
 .ld-menu button:hover:not([disabled]) { background: #3a2a14; } .ld-menu button.on { color: var(--gold-hi); } .ld-menu button[disabled] { opacity: .4; cursor: default; }
 .ld-menu hr { border: none; border-top: 1px solid var(--line); margin: 4px 0; }
 .ld-fold-b.empty { border-left-color: transparent; }
+.hx .tn { fill: #e8dcc0; font-style: italic; } .tileprops { flex: 1 1 100%; display: flex; flex-direction: column; gap: 6px; }
+.enc-count { font-size: 12px; } .enc-count.over { color: var(--red, #e06050); font-weight: bold; }
