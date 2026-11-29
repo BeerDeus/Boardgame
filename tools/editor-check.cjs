@@ -40,7 +40,10 @@ const diff = (a, b, p = '', out = []) => {
   for (const c of LEVEL.cast.filter(c => ['enemy', 'boss'].includes(c.team))) await page.click(`.side :text-is("${c.name || c.id}") >> nth=0`).catch(e => errs.push('clic ' + c.id));
   check('fiches des personnages', !errs.length, errs.slice(0, 3).join(' | '));
   const foe = LEVEL.cast.find(c => c.cell);
-  if (foe) { await page.click(`.side :text-is("${foe.name || foe.id}") >> nth=0`); const sel = await page.$eval('label.fld:has(span:text-is("Case précise")) select', s => s.value); check('case précise d\'un monstre', sel === foe.cell, `${foe.id} : ${sel}`); }
+  if (foe) { // plusieurs monstres peuvent porter le même nom : on essaie chacun
+    const n = await page.$$eval('.side .side-it', (x, nm) => x.filter(e => e.querySelector('b')?.textContent === nm).length, foe.name || foe.id); let sel = '';
+    for (let i = 0; i < n && sel !== foe.cell; i++) { await page.$$eval('.side .side-it', (x, [nm, i]) => x.filter(e => e.querySelector('b')?.textContent === nm)[i].click(), [foe.name || foe.id, i]); await page.waitForTimeout(60); sel = await page.$eval('label.fld:has(span:text-is("Case précise")) select', s => s.value); }
+    check('case précise d\'un monstre', sel === foe.cell, `${foe.id} : ${sel}`); }
   // Paquets de rencontres : chaque carte
   await tab('Paquets de rencontres');
   for (const c of LEVEL.encounters?.cards || []) await page.click(`.side :text-is("${c.code || '?'} · ${c.title || c.id}") >> nth=0`);

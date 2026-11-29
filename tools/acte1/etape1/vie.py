@@ -4,24 +4,13 @@
 # Utilise les aides de gen.py (act, test, toast, give, heal, boost, dmg, IF, HAS, NHAS…) et modifie L.
 
 # ------------------------------------------------------------------ ressources (cartes R-xx, partagées par la campagne)
-RES = {
- 'fagot': {'name': 'Fagot de bois sec', 'icon': 'glow', 'code': 'R-01', 'type': 'conso', 'art': 'fagot',
-           'desc': 'Pour un feu.', 'effect': "Utiliser : un feu. Héros de la case : +2 PV, guéris du poison.",
-           'useCond': {'type': 'all', 'conds': []}, 'useEffects': [heal(2, 'here'), {'type': 'status', 'status': 'cure', 'who': 'here'}, toast("Le feu prend, petit et têtu. Vous tendez les mains : <b>+2 PV</b>.", 3500)]},
- 'poisson': {'name': 'Poisson séché', 'icon': 'herb', 'code': 'R-02', 'type': 'conso', 'art': 'poisson',
-           'desc': 'Ça se garde.', 'effect': "Utiliser : +2 PV au héros actif.", 'useCond': {'type': 'wounded'}, 'useNeed': "le héros actif n'a pas faim.",
-           'useEffects': [heal(2), toast("Ça sent la saumure et la fumée. Ça tient au corps : <b>+2 PV</b>.", 3000)]},
- 'corde': {'name': 'Corde de passeur', 'icon': 'shield', 'code': 'R-03', 'type': 'equip', 'art': 'corde',
-           'desc': 'Encordés, on tombe moins fort.', 'effect': "Tant que le groupe la possède : une chute sur la glace ne coûte plus de PV."},
- 'eaudevie': {'name': 'Flasque d\'eau-de-vie', 'icon': 'flask', 'code': 'R-04', 'type': 'conso', 'art': 'flasque',
-           'desc': 'Pour le courage.', 'effect': "Utiliser : +1 boost à chaque héros de la case.",
-           'useEffects': [boost(1, 'here'), toast("Une gorgée chacun. Ça brûle jusqu'aux genoux : <b>+1 boost</b>.", 3000)]},
+import sys; sys.path.insert(0, ROOT + 'tools/acte1')
+from ressources import ressources
+RES = {**ressources(),
  'croc': {'name': 'Croc du grand loup', 'icon': 'attack', 'code': 'O-18', 'type': 'conso', 'art': 'croc',
            'desc': 'Pris au chef de meute.', 'effect': "Utiliser : +2 boosts au héros actif. Les loups le sentent sur vous.",
            'useEffects': [boost(2), toast("Vous serrez le croc dans le poing. <b>+2 boosts</b>.", 3000)]},
 }
-for k, it in RES.items():
-    if 'useCond' in it and not it['useCond'].get('conds', True): del it['useCond']
 L['items'].update(RES)
 
 # la corde évite les PV perdus en glissant

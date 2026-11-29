@@ -289,6 +289,7 @@ L = {
                  "hamelin": HAMELIN_DOWN},
     "remember": [{"key": "acte1.crue", "value": "true"}, {"key": "acte1.passeursSauves", "flag": "passeursSauves"}, {"key": "acte1.bertheSait", "flag": "bertheSait"}],
 }
+exec(open('/home/user/Boardgame/tools/acte1/etape2/vie.py').read())  # de la vie sur chaque tuile
 out = '/home/user/Boardgame/levels/etape2.json'
 json.dump(L, open(out, 'w'), ensure_ascii=False, indent=1)
 print('écrit', out)

@@ -39,7 +39,10 @@
   },
   "2,0": {
    "terrain": "forest",
-   "code": "A-F13"
+   "code": "A-F13",
+   "name": "Le bois du calvaire",
+   "teaser": "Des chênes dans l'eau jusqu'aux genoux.",
+   "desc": "Des hurlements, tout près, puis plus rien. Les traces de pattes s'arrêtent au bord de l'eau et repartent ailleurs. <i>Zone des loups.</i>"
   },
   "3,0": {
    "terrain": "rock",
@@ -47,17 +50,28 @@
   },
   "4,0": {
    "terrain": "plains",
-   "code": "A-P15"
+   "code": "A-P15",
+   "name": "Le pré du calvaire",
+   "teaser": "Un pré en pente. L'eau monte déjà dans l'herbe.",
+   "desc": "Des piquets de clôture dépassent de l'eau en lignes droites, comme des notes de musique. La Lente a pris le bas du pré.",
+   "encounter": true
   },
   "5,0": {
    "terrain": "swamp",
-   "code": "A-M16"
+   "code": "A-M16",
+   "name": "Les aulnes noyés",
+   "teaser": "Des aulnes dans l'eau. L'eau monte vite, ici.",
+   "desc": "Les aulnes ont de l'eau jusqu'aux premières branches. Des choses s'y sont prises : des branches, des paniers, un chapeau.",
+   "minor": "boisFlotte"
   },
   "6,0": {
    "terrain": "water",
    "code": "A-E17",
    "blocked": true,
-   "label": "La Lente en crue"
+   "label": "La Lente en crue",
+   "name": "La Lente sous le calvaire",
+   "teaser": "Le fleuve, brun et rapide.",
+   "desc": "L'eau est brune, épaisse, pressée. Elle charrie des branches entières qui tournent sur elles-mêmes."
   },
   "0,1": {
    "terrain": "forest",
@@ -65,45 +79,76 @@
   },
   "1,1": {
    "terrain": "forest",
-   "code": "A-F19"
+   "code": "A-F19",
+   "name": "Les fourrés",
+   "teaser": "Des ronces, des houx, et des yeux.",
+   "desc": "Une odeur de chien mouillé. Quelque chose a couché ici cette nuit, en rond, et la place est encore tiède. <i>Zone des loups.</i>"
   },
   "2,1": {
    "terrain": "plains",
-   "code": "A-P20"
+   "code": "A-P20",
+   "name": "Le chemin du calvaire",
+   "teaser": "Un chemin creux qui descend vers Grève-Basse.",
+   "desc": "Le chemin est devenu ruisseau. Des gens l'ont monté avant vous : une poupée de chiffon, un sabot, une marmite.",
+   "encounter": true
   },
   "3,1": {
    "terrain": "plains",
-   "code": "A-P21"
+   "code": "A-P21",
+   "name": "Les jardins de Grève-Basse",
+   "teaser": "Des jardins en terrasses, au-dessus des toits.",
+   "desc": "Les gens d'en bas ont monté ici ce qu'ils ont pu sauver. Un grenier sur pilotis tient encore debout.",
+   "minor": "grenier"
   },
   "4,1": {
    "terrain": "plains",
-   "code": "A-P22"
+   "code": "A-P22",
+   "name": "Le séchoir",
+   "teaser": "Des perches et des filets. L'eau vient lécher les poteaux.",
+   "desc": "Le séchoir à filets des passeurs. L'eau monte entre les perches, mais le haut est encore au sec.",
+   "minor": "amarres"
   },
   "5,1": {
    "terrain": "water",
    "code": "A-M23",
    "blocked": true,
-   "label": "côté inondé"
+   "label": "côté inondé",
+   "name": "Les maisons du bord",
+   "teaser": "Des toits de chaume, au ras de l'eau.",
+   "desc": "Les maisons du bord de Grève-Basse n'ont plus que leur toit hors de l'eau. Sur l'un d'eux, quelqu'un agite un tablier.",
+   "minor": "toit"
   },
   "6,1": {
    "terrain": "water",
    "code": "A-E24",
    "blocked": true,
-   "label": "La Lente en crue"
+   "label": "La Lente en crue",
+   "name": "Le grand courant",
+   "teaser": "Le milieu du fleuve, où l'eau gronde.",
+   "desc": "Ici, la barque ne vous obéit plus qu'à moitié. Le courant décide, vous suggérez."
   },
   "7,1": {
    "terrain": "water",
    "code": "A-E25",
    "blocked": true,
-   "label": "La Lente en crue"
+   "label": "La Lente en crue",
+   "name": "La rive du Val",
+   "teaser": "L'autre rive, invisible dans la pluie.",
+   "desc": "De l'autre côté, le Val, et des fumées. Personne n'a traversé depuis trois jours."
   },
   "1,2": {
    "terrain": "forest",
-   "code": "A-F26"
+   "code": "A-F26",
+   "name": "Le bois des racines",
+   "teaser": "Des racines énormes, à nu dans la boue.",
+   "desc": "La crue a déchaussé les arbres. Entre les racines, des os de mouton, rongés. <i>Zone des loups.</i>"
   },
   "2,2": {
    "terrain": "plains",
-   "code": "A-P27"
+   "code": "A-P27",
+   "name": "Le pré noyé",
+   "teaser": "Un pré où l'eau stagne, immobile.",
+   "desc": "L'eau du pré ne bouge pas. Dessous, on devine des formes couchées dans l'herbe, qui ne sont pas des pierres. <i>Zone des noyés.</i>"
   },
   "3,2": {
    "terrain": "village",
@@ -117,23 +162,37 @@
    "terrain": "water",
    "code": "A-M30",
    "blocked": true,
-   "label": "côté inondé"
+   "label": "côté inondé",
+   "name": "La chapelle de Grève-Basse",
+   "teaser": "Un clocher qui sort de l'eau.",
+   "desc": "La chapelle a de l'eau jusqu'aux fenêtres. Les bancs flottent dans la nef. Le clocher dépasse, la cloche est encore là.",
+   "minor": "clocher"
   },
   "6,2": {
    "terrain": "water",
    "code": "A-E31",
    "blocked": true,
-   "label": "La Lente en crue"
+   "label": "La Lente en crue",
+   "name": "Le bras de la Fosse",
+   "teaser": "L'eau tourne, lentement, vers l'est.",
+   "desc": "Le courant tourne ici vers la Fosse aux Dames. On sent la barque tirée de côté, doucement, comme par la manche."
   },
   "7,2": {
    "terrain": "water",
    "code": "A-E32",
    "blocked": true,
-   "label": "La Lente en crue"
+   "label": "La Lente en crue",
+   "name": "Les eaux mortes",
+   "teaser": "Une eau lisse, qui ne bouge pas.",
+   "desc": "Pas une ride. Des bulles montent, une à une, du fond.",
+   "encounter": true
   },
   "1,3": {
    "terrain": "swamp",
-   "code": "A-M33"
+   "code": "A-M33",
+   "name": "La vasière",
+   "teaser": "De la vase grise, et des roseaux cassés.",
+   "desc": "Des empreintes de pieds nus dans la vase, des grands pieds, qui vont vers l'eau et n'en reviennent pas. <i>Zone des noyés.</i>"
   },
   "2,3": {
    "terrain": "swamp",
@@ -141,7 +200,11 @@
   },
   "3,3": {
    "terrain": "plains",
-   "code": "A-P35"
+   "code": "A-P35",
+   "name": "La ruelle des filets",
+   "teaser": "Une ruelle de Grève-Basse. L'eau gagne les seuils.",
+   "desc": "Des filets tendus d'une maison à l'autre, au-dessus de la ruelle, pour que les enfants ne tombent pas à l'eau. Ils sont tous dans les filets.",
+   "encounter": true
   },
   "4,3": {
    "terrain": "village",
@@ -151,7 +214,11 @@
    "terrain": "water",
    "code": "A-M37",
    "blocked": true,
-   "label": "côté inondé"
+   "label": "côté inondé",
+   "name": "La cale du saunier",
+   "teaser": "Un chaland couché sur le flanc.",
+   "desc": "Le chaland du saunier, arraché à son amarre, s'est couché sur le flanc contre la maison de Ragnier.",
+   "minor": "epave"
   },
   "6,3": {
    "terrain": "water",
@@ -163,7 +230,10 @@
    "terrain": "water",
    "code": "A-E39",
    "blocked": true,
-   "label": "La Lente en crue"
+   "label": "La Lente en crue",
+   "name": "L'aval de la Fosse",
+   "teaser": "Le fleuve repart, plus vite.",
+   "desc": "Après la Fosse, la Lente repart d'un coup, comme soulagée. Des cercueils passent, couvercle ouvert."
   },
   "0,4": {
    "terrain": "swamp",
@@ -171,45 +241,79 @@
   },
   "1,4": {
    "terrain": "swamp",
-   "code": "A-M41"
+   "code": "A-M41",
+   "name": "Le sentier de la tourbière",
+   "teaser": "Une passerelle de planches sur la tourbe.",
+   "desc": "Des planches posées sur la tourbe, et au bout, un homme en armes qui regarde dans votre direction. <i>Patrouille du baron.</i>"
   },
   "2,4": {
    "terrain": "swamp",
-   "code": "A-M42"
+   "code": "A-M42",
+   "name": "Les prés inondés",
+   "teaser": "Des prés couverts d'une eau peu profonde. Elle monte.",
+   "desc": "L'eau arrive aux genoux. On marche sur des choses molles, et on préfère ne pas savoir.",
+   "encounter": true
   },
   "3,4": {
    "terrain": "swamp",
-   "code": "A-M43"
+   "code": "A-M43",
+   "name": "Le gué des Vaches",
+   "teaser": "Un gué entre les marais. L'eau y monte vite.",
+   "desc": "Le gué où l'on passait les vaches. Une d'elles est restée là, au milieu, et elle ne veut pas bouger.",
+   "minor": "vache"
   },
   "4,4": {
    "terrain": "plains",
-   "code": "A-P44"
+   "code": "A-P44",
+   "name": "Le verger",
+   "teaser": "Des pommiers en fleur. L'eau est déjà au pied.",
+   "desc": "Des pommiers en fleur, les pieds dans l'eau. Les pétales tombent et partent au fil du courant, très vite.",
+   "encounter": true
   },
   "5,4": {
    "terrain": "water",
    "code": "A-M45",
    "blocked": true,
-   "label": "côté inondé"
+   "label": "côté inondé",
+   "name": "Les roselières",
+   "teaser": "Des roseaux, et des nasses attachées aux saules.",
+   "desc": "Des nasses d'osier pendent aux saules, pleines à craquer. Ragnier les a posées avant la crue et n'est jamais revenu.",
+   "minor": "nasseCrue"
   },
   "6,4": {
    "terrain": "water",
    "code": "A-E46",
    "blocked": true,
-   "label": "La Lente en crue"
+   "label": "La Lente en crue",
+   "name": "Le tourbillon d'en bas",
+   "teaser": "L'eau tourne, et la barque avec.",
+   "desc": "La Fosse aux Dames est juste au nord. Ici, l'eau hésite entre deux courants, et la barque aussi."
   },
   "7,4": {
    "terrain": "water",
    "code": "A-E47",
    "blocked": true,
-   "label": "La Lente en crue"
+   "label": "La Lente en crue",
+   "name": "Le large",
+   "teaser": "La Lente, à perte de vue.",
+   "desc": "La Lente est si large qu'on ne voit plus la rive du Val. Rien que de l'eau brune et des arbres qui dépassent.",
+   "encounter": true
   },
   "1,5": {
    "terrain": "plains",
-   "code": "A-P48"
+   "code": "A-P48",
+   "name": "Les jardins du bourg",
+   "teaser": "Des potagers derrière des murets.",
+   "desc": "Les potagers de Merlange, derrière leurs murets de pierre sèche. Une charrette de réfugiés s'est arrêtée là, l'essieu cassé.",
+   "minor": "charrette"
   },
   "2,5": {
    "terrain": "plains",
-   "code": "A-P49"
+   "code": "A-P49",
+   "name": "Le faubourg",
+   "teaser": "Des maisons basses, au bas du bourg. L'eau gagne.",
+   "desc": "Le faubourg de Merlange, où vivent les tanneurs. Ils empilent leurs peaux sur les toits.",
+   "encounter": true
   },
   "3,5": {
    "terrain": "plains",
@@ -217,25 +321,39 @@
   },
   "4,5": {
    "terrain": "plains",
-   "code": "A-P51"
+   "code": "A-P51",
+   "name": "Le chemin creux",
+   "teaser": "Un chemin bas entre deux haies. L'eau y arrive.",
+   "desc": "Le chemin est devenu un canal. Un cercueil de Merlange s'est échoué en travers, contre la haie.",
+   "minor": "cercueil"
   },
   "5,5": {
    "terrain": "water",
    "code": "A-M52",
    "blocked": true,
-   "label": "côté inondé"
+   "label": "côté inondé",
+   "name": "Les saulaies",
+   "teaser": "Des saules, et des barques amarrées aux branches.",
+   "desc": "Des familles ont amarré leurs barques aux saules et attendent dedans, sous des bâches, que l'eau baisse.",
+   "encounter": true
   },
   "6,5": {
    "terrain": "water",
    "code": "A-E53",
    "blocked": true,
-   "label": "La Lente en crue"
+   "label": "La Lente en crue",
+   "name": "Le courant de Merlange",
+   "teaser": "Le fleuve file vers le bourg.",
+   "desc": "Le courant porte vers le sud, vers le bac. On voit le clocher de Sainte-Aude, au-dessus de l'eau."
   },
   "7,5": {
    "terrain": "water",
    "code": "A-E54",
    "blocked": true,
-   "label": "La Lente en crue"
+   "label": "La Lente en crue",
+   "name": "Les eaux du Val",
+   "teaser": "La rive opposée, noyée de brume.",
+   "desc": "Une barque à la dérive, retournée, tourne lentement. Personne dessous."
   },
   "1,6": {
    "terrain": "plains",
@@ -251,17 +369,28 @@
   },
   "4,6": {
    "terrain": "plains",
-   "code": "A-P58"
+   "code": "A-P58",
+   "name": "Le chemin de la butte",
+   "teaser": "Le chemin du prieuré. L'eau y gagne chaque heure.",
+   "desc": "Le chemin qui monte au prieuré de Sainte-Aude. Un tonneau s'est échoué contre la haie.",
+   "minor": "tonneau"
   },
   "5,6": {
    "terrain": "plains",
-   "code": "A-P59"
+   "code": "A-P59",
+   "name": "Le potager des sœurs",
+   "teaser": "Des carrés de simples sur la pente. L'eau monte.",
+   "desc": "Le potager du prieuré, en terrasses sur la pente. Une sœur l'a quitté en hâte : il reste un panier et un sécateur.",
+   "minor": "potager"
   },
   "6,6": {
    "terrain": "water",
    "code": "A-E60",
    "blocked": true,
-   "label": "La Lente en crue"
+   "label": "La Lente en crue",
+   "name": "Le bras du prieuré",
+   "teaser": "Le fleuve, au pied de la butte.",
+   "desc": "L'eau bat le pied de la butte de Sainte-Aude. On entend, en haut, des sœurs qui chantent l'office."
   },
   "0,7": {
    "terrain": "rock",
@@ -269,7 +398,11 @@
   },
   "1,7": {
    "terrain": "rock",
-   "code": "A-R62"
+   "code": "A-R62",
+   "name": "La montée du château",
+   "teaser": "Une rue en pente, pavée, au sec.",
+   "desc": "La rue monte vers le château. Une fontaine coule, claire, la seule eau propre du bourg. Des gens font la queue avec des seaux.",
+   "minor": "sourceClaire"
   },
   "2,7": {
    "terrain": "village",
@@ -285,25 +418,45 @@
   },
   "5,7": {
    "terrain": "plains",
-   "code": "A-P66"
+   "code": "A-P66",
+   "name": "Le chemin des morts",
+   "teaser": "Le chemin du cimetière. L'eau le prendra bientôt.",
+   "desc": "Le chemin par où passent les enterrements. Des croix arrachées flottent dans les fossés.",
+   "encounter": true
   },
   "6,7": {
    "terrain": "water",
    "code": "A-E67",
    "blocked": true,
-   "label": "La Lente en crue"
+   "label": "La Lente en crue",
+   "name": "La pile du vieux pont",
+   "teaser": "Une pile de pierre au milieu du fleuve.",
+   "desc": "Une pile de pont, seule au milieu de l'eau. Il n'y a plus de pont depuis deux cents ans. Personne ne sait qui l'a bâti.",
+   "minor": "embacle"
   },
   "1,8": {
    "terrain": "rock",
-   "code": "A-R68"
+   "code": "A-R68",
+   "name": "Les douves",
+   "teaser": "Des douves pleines, au pied des tours.",
+   "desc": "Les douves du château débordent. Des valets pêchent dedans, à la ligne, sous l'œil d'un garde qui ne dit rien.",
+   "encounter": true
   },
   "2,8": {
    "terrain": "rock",
-   "code": "A-R69"
+   "code": "A-R69",
+   "name": "Les ruelles hautes",
+   "teaser": "Des ruelles en escalier, sous les remparts.",
+   "desc": "Les ruelles hautes du bourg, au sec. Une croix de pierre, à un carrefour, où l'on a posé des bougies pour les noyés.",
+   "minor": "croixChemin"
   },
   "3,8": {
    "terrain": "plains",
-   "code": "A-P70"
+   "code": "A-P70",
+   "name": "Le lavoir",
+   "teaser": "Un lavoir couvert, et des voix de femmes.",
+   "desc": "Le lavoir de Merlange, sous son toit de tuiles. L'eau du bassin est au ras du bord, et les femmes lavent quand même.",
+   "minor": "lavoir"
   },
   "4,8": {
    "terrain": "ruins",
@@ -317,19 +470,33 @@
    "terrain": "water",
    "code": "A-E73",
    "blocked": true,
-   "label": "La Lente en crue"
+   "label": "La Lente en crue",
+   "name": "Les cercueils",
+   "teaser": "Des caisses de bois qui flottent.",
+   "desc": "Des cercueils tournent dans un remous, couvercle ouvert. Certains sont vides.",
+   "encounter": true
   },
   "2,9": {
    "terrain": "rock",
-   "code": "A-R74"
+   "code": "A-R74",
+   "name": "Les carrières",
+   "teaser": "Des fronts de taille, au-dessus du bourg.",
+   "desc": "Les carrières d'où l'on a tiré la pierre de Merlange. Des centaines de rats s'y sont réfugiés, et ils ont faim. <i>Zone des rats.</i>"
   },
   "3,9": {
    "terrain": "plains",
-   "code": "A-P75"
+   "code": "A-P75",
+   "name": "Le jardin du cloître",
+   "teaser": "Un jardin clos, sous les murs du prieuré.",
+   "desc": "Le mur du jardin a cédé. Dans les plates-bandes, des rats gros comme des chats se disputent un sac de grain. <i>Zone des rats.</i>"
   },
   "4,9": {
    "terrain": "plains",
-   "code": "A-P76"
+   "code": "A-P76",
+   "name": "La berge du bac",
+   "teaser": "Une berge de galets. L'eau monte.",
+   "desc": "La berge du bac de Merlange, où l'on attendait le passeur. Des galets, des cordes, et des empreintes de bottes toutes fraîches.",
+   "encounter": true
   },
   "5,9": {
    "terrain": "swamp",
@@ -339,7 +506,10 @@
    "terrain": "water",
    "code": "A-E78",
    "blocked": true,
-   "label": "La Lente en crue"
+   "label": "La Lente en crue",
+   "name": "La chaîne du bac",
+   "teaser": "Une chaîne tendue au ras de l'eau.",
+   "desc": "La chaîne du bac traverse le fleuve d'une rive à l'autre. On peut s'y tenir, si on a de bons bras."
   }
  },
  "zones": [],
@@ -1668,6 +1838,10 @@
       {
        "type": "despawn",
        "cast": "soldat2"
+      },
+      {
+       "type": "despawn",
+       "cast": "soldat5"
       },
       {
        "type": "set",
@@ -4087,6 +4261,158 @@
    "spawnOn": "morts",
    "undead": true,
    "minParty": 3
+  },
+  {
+   "id": "loupA",
+   "name": "Loup d'hiver",
+   "kind": "fox",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "figurine": "Loup",
+   "place": "clairiere",
+   "cell": "2,0",
+   "hp": 3,
+   "atk": 50,
+   "def": 10,
+   "desc": "Un loup d'hiver que la crue a coincé dans le bois. Il a mangé tout ce qui flottait, et il a encore faim.",
+   "prowl": 1
+  },
+  {
+   "id": "loupB",
+   "name": "Loup d'hiver",
+   "kind": "fox",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "figurine": "Loup",
+   "place": "clairiere",
+   "cell": "1,2",
+   "hp": 3,
+   "atk": 50,
+   "def": 10,
+   "desc": "Un loup d'hiver que la crue a coincé dans le bois. Il a mangé tout ce qui flottait, et il a encore faim.",
+   "prowl": 1,
+   "minParty": 2
+  },
+  {
+   "id": "loupC",
+   "name": "Loup d'hiver",
+   "kind": "fox",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "figurine": "Loup",
+   "place": "clairiere",
+   "cell": "1,1",
+   "hp": 3,
+   "atk": 50,
+   "def": 10,
+   "desc": "Un loup d'hiver que la crue a coincé dans le bois. Il a mangé tout ce qui flottait, et il a encore faim.",
+   "prowl": 1,
+   "minParty": 3
+  },
+  {
+   "id": "noyeA",
+   "name": "Noyé",
+   "kind": "drowned",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "figurine": "Mort-vivant",
+   "place": "joncs",
+   "cell": "1,3",
+   "hp": 3,
+   "atk": 50,
+   "def": 10,
+   "desc": "Un noyé de la Lente, que la crue a fait remonter dans les prés. Il marche dans l'eau comme on rentre chez soi.",
+   "prowl": 1,
+   "undead": true
+  },
+  {
+   "id": "noyeB",
+   "name": "Noyé",
+   "kind": "drowned",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "figurine": "Mort-vivant",
+   "place": "joncs",
+   "cell": "2,2",
+   "hp": 3,
+   "atk": 50,
+   "def": 10,
+   "desc": "Un noyé de la Lente, que la crue a fait remonter dans les prés. Il marche dans l'eau comme on rentre chez soi.",
+   "prowl": 1,
+   "minParty": 2,
+   "undead": true
+  },
+  {
+   "id": "soldat5",
+   "name": "Soldat du baron",
+   "kind": "soldier",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "figurine": "Soldat",
+   "place": "tourbiere",
+   "cell": "1,4",
+   "hp": 3,
+   "atk": 50,
+   "def": 10,
+   "desc": "Le guetteur de la patrouille du baron, posté sur la passerelle. Il a ordre de ne laisser passer personne.",
+   "guard": 1,
+   "spawnOn": "guetteur"
+  },
+  {
+   "id": "ratA",
+   "name": "Rat des carrières",
+   "kind": "wolf",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "figurine": "Petite bête",
+   "place": "bibliotheque",
+   "cell": "3,9",
+   "hp": 2,
+   "atk": 50,
+   "def": 10,
+   "desc": "Un rat des carrières, gros comme un chat, chassé de son trou par l'eau. Ils sont des centaines, et ils mordent.",
+   "prowl": 1
+  },
+  {
+   "id": "ratB",
+   "name": "Rat des carrières",
+   "kind": "wolf",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "figurine": "Petite bête",
+   "place": "bibliotheque",
+   "cell": "2,9",
+   "hp": 2,
+   "atk": 50,
+   "def": 10,
+   "desc": "Un rat des carrières, gros comme un chat, chassé de son trou par l'eau. Ils sont des centaines, et ils mordent.",
+   "prowl": 1,
+   "minParty": 2
+  },
+  {
+   "id": "ratC",
+   "name": "Rat des carrières",
+   "kind": "wolf",
+   "color": "#8a1c1c",
+   "base": "#6a1616",
+   "team": "enemy",
+   "figurine": "Petite bête",
+   "place": "cimetiere",
+   "cell": "5,8",
+   "hp": 2,
+   "atk": 50,
+   "def": 10,
+   "desc": "Un rat des carrières, gros comme un chat, chassé de son trou par l'eau. Ils sont des centaines, et ils mordent.",
+   "prowl": 1,
+   "minParty": 3
   }
  ],
  "items": {
@@ -4133,21 +4459,21 @@
   "bonnet": {
    "name": "Bonnet brodé d'un H",
    "icon": "person",
-   "desc": "Un bonnet d'enfant délavé, pris à la croix du calvaire des Noyés. Une lettre brodée : H.",
    "code": "O-10",
    "type": "relique",
-   "art": "poupee",
+   "art": "bonnet",
    "keep": true,
-   "effect": "Un bonnet d'enfant, laine bouillie, brodé d'un H au fil rouge. Retrouvé à la croix des Noyés. Conservé dans la campagne."
+   "desc": "Un bonnet d'enfant en toile fine, brodé au fil rouge d'une seule lettre : H. Trouvé au calvaire des Noyés.",
+   "effect": "Brodé au fil rouge d'un H passé jusqu'au rose. Quelqu'un le reconnaîtra. Conservé."
   },
   "barque": {
    "name": "Barque de Grève-Basse",
    "icon": "map",
-   "desc": "Une barque à fond plat et sa gaffe : le groupe passe les cases d'eau.",
    "code": "O-11",
    "type": "equip",
-   "art": "briquet",
-   "effect": "Tant que le groupe la possède : les héros traversent et occupent les cases d'eau (fleuve, tuiles côté inondé). Dans le courant de la Lente : test d'Agilité à chaque case."
+   "art": "barque",
+   "desc": "Une barque de passeur, goudronnée, avec sa gaffe.",
+   "effect": "Le groupe traverse et occupe l'eau libre (Agilité dans le courant), même la Fosse. Rendue en fin d'étape."
   },
   "registre": {
    "name": "Registre de la paroisse",
@@ -4155,8 +4481,8 @@
    "desc": "Le registre des « rappelés à la Dame Grise », de la main des prêtres de Vieille-Ronce.",
    "code": "O-20",
    "type": "quete",
-   "art": "lettre",
-   "effect": "« Josse, fils d'Aldegonde, douze ans, le jour d'avant le dégel. » … « Aélis, sept ans. » … « Colin, neuf ans. » … « Lise. » Chaque fois : rappelé à la Dame Grise."
+   "art": "registre",
+   "effect": "Josse, fils d'Aldegonde, 12 ans, veille du dégel. Aélis, 7 ans. Colin, 9 ans. Lise. « Rappelés à la Dame. »"
   },
   "pageMarche": {
    "name": "Copie rongée du marché",
@@ -4164,8 +4490,8 @@
    "desc": "Une copie du marché d'Aldegonde, faite par un prêtre d'autrefois. Le bas est mangé.",
    "code": "O-21",
    "type": "quete",
-   "art": "lettre",
-   "effect": "« …quand ton fanal aura vu trente hivers, prends le plus jeune de mon sang… » La suite a été mangée par l'eau et les rats."
+   "art": "pageRongee",
+   "effect": "« …quand ton fanal aura vu trente hivers, prends le plus jeune de mon sang… » La suite est rongée."
   },
   "pain": {
    "name": "Pain du baron",
@@ -4193,7 +4519,7 @@
    "desc": "Un cahier de la bibliothèque basse, sauvé de l'eau.",
    "code": "O-23",
    "type": "quete",
-   "art": "lettre",
+   "art": "chronique",
    "effect": "« L'hiver du pont, la bourgmestre est montée à la Source, dans les Dents Grises, pour parler à la Dame. »"
   },
   "cleCrypte": {
@@ -4202,7 +4528,7 @@
    "desc": "Une clé de fer, prise à la ceinture de Mère Ide.",
    "code": "O-24",
    "type": "quete",
-   "art": "cle",
+   "art": "cleCrypte",
    "effect": "Ouvre la grille de la crypte de Sainte-Aude."
   },
   "chevaliere": {
@@ -4220,7 +4546,7 @@
    "desc": "Un chandelier d'étain, lourd comme un péché. Toucher : +1 dégât au héros actif jusqu'à la fin de l'étape.",
    "code": "O-26",
    "type": "equip",
-   "art": "lanterne",
+   "art": "chandelier",
    "useEffects": [
     {
      "type": "dmgBonus",
@@ -4235,13 +4561,13 @@
    ],
    "effect": "Utiliser : le héros actif gagne +1 dégât jusqu'à la fin de l'étape. Défaussez la carte."
   },
-  "cataplasme": {
+  "cataplasmeVert": {
    "name": "Cataplasme du rebouteux",
    "icon": "herb",
    "desc": "Une bouillie verte qui sent la menthe et le fumier. Toucher : soigne les héros de la case.",
    "code": "O-27",
    "type": "conso",
-   "art": "herbes",
+   "art": "cataplasmeVert",
    "useEffects": [
     {
      "type": "heal",
@@ -4255,6 +4581,87 @@
     }
    ],
    "effect": "Utiliser : les héros de la case regagnent 2 PV et guérissent du poison et de l'étourdissement."
+  },
+  "fagot": {
+   "name": "Fagot de bois sec",
+   "icon": "glow",
+   "code": "R-01",
+   "type": "conso",
+   "art": "fagot",
+   "desc": "Pour un feu.",
+   "effect": "Utiliser : un feu. Héros de la case : +2 PV, guéris du poison.",
+   "useEffects": [
+    {
+     "type": "heal",
+     "n": 2,
+     "who": "here"
+    },
+    {
+     "type": "status",
+     "status": "cure",
+     "who": "here"
+    },
+    {
+     "type": "toast",
+     "text": "Le feu prend, petit et têtu. Vous tendez les mains : <b>+2 PV</b>.",
+     "ms": 3500
+    }
+   ]
+  },
+  "poisson": {
+   "name": "Poisson séché",
+   "icon": "herb",
+   "code": "R-02",
+   "type": "conso",
+   "art": "poisson",
+   "desc": "Ça se garde.",
+   "effect": "Utiliser : +2 PV au héros actif.",
+   "useCond": {
+    "type": "wounded"
+   },
+   "useNeed": "le héros actif n'a pas faim.",
+   "useEffects": [
+    {
+     "type": "heal",
+     "n": 2,
+     "who": "active"
+    },
+    {
+     "type": "toast",
+     "text": "Ça sent la saumure et la fumée. Ça tient au corps : <b>+2 PV</b>.",
+     "ms": 3000
+    }
+   ]
+  },
+  "corde": {
+   "name": "Corde de passeur",
+   "icon": "shield",
+   "code": "R-03",
+   "type": "equip",
+   "art": "corde",
+   "desc": "Encordés, on tombe moins fort.",
+   "effect": "Tant que le groupe la possède : une chute (glace ou courant) ne coûte plus de PV."
+  },
+  "eaudevie": {
+   "name": "Flasque d'eau-de-vie",
+   "icon": "flask",
+   "code": "R-04",
+   "type": "conso",
+   "art": "flasque",
+   "desc": "Pour le courage.",
+   "effect": "Utiliser : +1 boost à chaque héros de la case.",
+   "useEffects": [
+    {
+     "type": "boost",
+     "n": 1,
+     "who": "here"
+    },
+    {
+     "type": "toast",
+     "text": "Une gorgée chacun. Ça brûle jusqu'aux genoux : <b>+1 boost</b>.",
+     "ms": 3000
+    }
+   ]
   }
  },
  "minors": [
@@ -4519,9 +4926,441 @@
      "once": true
     }
    ]
+  },
+  {
+   "id": "boisFlotte",
+   "name": "Bois flotté",
+   "icon": "glow",
+   "terrains": [],
+   "desc": "La crue a coincé des branches dans les aulnes, à hauteur d'homme. Elles sont presque sèches.",
+   "activities": [
+    {
+     "id": "boisFlotteF",
+     "icon": "glow",
+     "label": "Ramasser du bois",
+     "desc": "Un fagot de bois sec (carte R-01).",
+     "effects": [
+      {
+       "type": "give",
+       "item": "fagot",
+       "n": 1
+      },
+      {
+       "type": "toast",
+       "text": "Un fagot sous le bras. <i>Du bois sec, cette semaine, ça vaut de l'or.</i>",
+       "ms": 3000
+      }
+     ],
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "grenier",
+   "name": "Grenier sur pilotis",
+   "icon": "camp",
+   "terrains": [],
+   "desc": "Un grenier perché sur quatre poteaux, plein de foin sec. On y monte par une échelle.",
+   "activities": [
+    {
+     "id": "grenierR",
+     "icon": "camp",
+     "label": "S'abriter un moment",
+     "desc": "Héros présents : +1 PV, guéris du poison.",
+     "effects": [
+      {
+       "type": "heal",
+       "n": 1,
+       "who": "here"
+      },
+      {
+       "type": "status",
+       "status": "cure",
+       "who": "here"
+      },
+      {
+       "type": "toast",
+       "text": "Au sec, dans le foin, avec la pluie qui tambourine. Vous fermez les yeux une minute : <b>+1 PV</b>.",
+       "ms": 3500
+      }
+     ],
+     "once": true
+    },
+    {
+     "id": "grenierF",
+     "icon": "glow",
+     "label": "Prendre du foin sec",
+     "desc": "Un fagot de bois sec (carte R-01).",
+     "effects": [
+      {
+       "type": "give",
+       "item": "fagot",
+       "n": 1
+      }
+     ],
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "amarres",
+   "name": "Séchoir des passeurs",
+   "icon": "shield",
+   "terrains": [],
+   "desc": "Des perches, des filets raidis, et une corde goudronnée enroulée sur un piquet, au-dessus de l'eau.",
+   "activities": [
+    {
+     "id": "amarresC",
+     "icon": "shield",
+     "label": "Prendre la corde",
+     "desc": "Une corde de passeur (carte R-03).",
+     "effects": [
+      {
+       "type": "give",
+       "item": "corde",
+       "n": 1
+      },
+      {
+       "type": "toast",
+       "text": "Une bonne corde, qui sent le goudron. <i>Encordés, on tombe moins fort, et on ne passe pas par-dessus bord.</i>",
+       "ms": 3500
+      }
+     ],
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "clocher",
+   "name": "Le clocher noyé",
+   "icon": "bell",
+   "terrains": [],
+   "desc": "La chapelle de Grève-Basse a de l'eau jusqu'aux fenêtres. Le clocher dépasse, et la cloche est encore là.",
+   "activities": [
+    {
+     "id": "clocherS",
+     "icon": "bell",
+     "label": "Sonner pour les noyés",
+     "desc": "Héros présents : +1 boost. Les passeurs vous entendront.",
+     "effects": [
+      {
+       "type": "boost",
+       "n": 1,
+       "who": "here"
+      },
+      {
+       "type": "rep",
+       "npc": "ragnier",
+       "n": 1
+      },
+      {
+       "type": "toast",
+       "text": "Trois coups, lents. Sur les toits de Grève-Basse, les gens se signent. Ils savent que quelqu'un est venu. <b>+1 boost</b>.",
+       "ms": 4000
+      }
+     ],
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "epave",
+   "name": "Le chaland échoué",
+   "icon": "bag",
+   "terrains": [],
+   "desc": "Un chaland de sel couché sur le flanc, à moitié plein d'eau. La cale est encore fermée.",
+   "activities": [
+    {
+     "id": "epaveF",
+     "icon": "attack",
+     "label": "Forcer la cale",
+     "desc": "Force : ce qui reste à bord ; raté, l'eau glacée.",
+     "effects": [
+      {
+       "type": "test",
+       "stat": "force",
+       "diff": "normal",
+       "mod": 0,
+       "label": "Forcer la cale",
+       "success": [
+        {
+         "type": "give",
+         "item": "eaudevie",
+         "n": 1
+        },
+        {
+         "type": "give",
+         "item": "poisson",
+         "n": 1
+        },
+        {
+         "type": "toast",
+         "text": "Du sel fondu, et dans un coin sec, la réserve du patron : une flasque et un poisson fumé. <b>Cartes R-04 et R-02</b>.",
+         "ms": 4000
+        }
+       ],
+       "fail": [
+        {
+         "type": "damage",
+         "n": 1,
+         "who": "active",
+         "lethal": false
+        },
+        {
+         "type": "toast",
+         "text": "Le panneau cède d'un coup et vous tombez dans la cale pleine d'eau : <b>−1 PV</b>.",
+         "ms": 3500
+        }
+       ]
+      }
+     ],
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "nasseCrue",
+   "name": "Les nasses de Ragnier",
+   "icon": "eye",
+   "terrains": [],
+   "desc": "Des nasses d'osier attachées aux saules, pleines à craquer : la crue a rabattu le poisson dans les roseaux.",
+   "activities": [
+    {
+     "id": "nasseCrueF",
+     "icon": "eye",
+     "label": "Relever les nasses",
+     "desc": "Agilité : du poisson (R-02) ; raté, la barque prend l'eau.",
+     "effects": [
+      {
+       "type": "test",
+       "stat": "agilite",
+       "diff": "facile",
+       "mod": 0,
+       "label": "Relever les nasses depuis la barque",
+       "success": [
+        {
+         "type": "give",
+         "item": "poisson",
+         "n": 2
+        },
+        {
+         "type": "toast",
+         "text": "Deux beaux poissons. Ragnier ne vous en voudra pas : il en a partout. <b>2 cartes R-02</b>.",
+         "ms": 3500
+        }
+       ],
+       "fail": [
+        {
+         "type": "boost",
+         "n": -1,
+         "who": "active"
+        },
+        {
+         "type": "toast",
+         "text": "La barque penche, la nasse s'ouvre, le poisson repart. <b>−1 boost</b>.",
+         "ms": 3000
+        }
+       ]
+      }
+     ],
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "tonneau",
+   "name": "Le tonneau échoué",
+   "icon": "flask",
+   "terrains": [],
+   "desc": "Un tonneau marqué d'un brochet, échoué contre une haie. Il a dû partir de la cave de Margot.",
+   "activities": [
+    {
+     "id": "tonneauF",
+     "icon": "flask",
+     "label": "Le mettre en perce",
+     "desc": "Intelligence : savoir ce qu'il y a dedans avant de boire.",
+     "effects": [
+      {
+       "type": "test",
+       "stat": "intelligence",
+       "diff": "normal",
+       "mod": 0,
+       "label": "Goûter prudemment",
+       "success": [
+        {
+         "type": "give",
+         "item": "eaudevie",
+         "n": 1
+        },
+        {
+         "type": "toast",
+         "text": "De l'eau-de-vie de prune. Vous en remplissez une flasque, et vous rendrez le tonneau à Margot. <b>Carte R-04</b>.",
+         "ms": 3500
+        }
+       ],
+       "fail": [
+        {
+         "type": "boost",
+         "n": -1,
+         "who": "active"
+        },
+        {
+         "type": "toast",
+         "text": "Du vinaigre. Vous en avez bu une bonne gorgée avant de comprendre : <b>−1 boost</b>.",
+         "ms": 3000
+        }
+       ]
+      }
+     ],
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "potager",
+   "name": "Le potager des sœurs",
+   "icon": "herb",
+   "terrains": [],
+   "desc": "Des carrés de simples sur la pente du prieuré, juste au-dessus de l'eau. Plus pour longtemps.",
+   "activities": [
+    {
+     "id": "potagerF",
+     "icon": "herb",
+     "label": "Cueillir des simples",
+     "desc": "Intelligence : des herbes de soin ; raté, du persil.",
+     "effects": [
+      {
+       "type": "test",
+       "stat": "intelligence",
+       "diff": "facile",
+       "mod": 0,
+       "label": "Reconnaître les simples",
+       "success": [
+        {
+         "type": "give",
+         "item": "herbes",
+         "n": 1
+        },
+        {
+         "type": "toast",
+         "text": "Consoude, sauge, millepertuis. Les sœurs savent ce qu'elles plantent. <b>Carte O-01</b>.",
+         "ms": 3500
+        }
+       ],
+       "fail": [
+        {
+         "type": "toast",
+         "text": "Vous rapportez une brassée de persil et d'orties. Ça ne soigne personne.",
+         "ms": 3000
+        }
+       ]
+      }
+     ],
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "lavoir",
+   "name": "Le lavoir de Merlange",
+   "icon": "drop",
+   "terrains": [],
+   "desc": "Des femmes battent le linge, l'eau aux chevilles, et parlent de tout le monde sans lever les yeux.",
+   "activities": [
+    {
+     "id": "lavoirE",
+     "icon": "eye",
+     "label": "Écouter les lavandières",
+     "desc": "Intelligence : ce qu'on dit au bourg.",
+     "effects": [
+      {
+       "type": "test",
+       "stat": "intelligence",
+       "diff": "facile",
+       "mod": 0,
+       "label": "Écouter sans en avoir l'air",
+       "success": [
+        {
+         "type": "boost",
+         "n": 1,
+         "who": "active"
+        },
+        {
+         "type": "toast",
+         "text": "« Les sœurs de Sainte-Aude achètent de l'écorce de saule tous les matins. De l'écorce de saule ! Pour qui, je vous le demande. » <b>+1 boost</b>.",
+         "ms": 5000
+        }
+       ],
+       "fail": [
+        {
+         "type": "toast",
+         "text": "Elles se taisent quand vous approchez, et reprennent quand vous êtes passés.",
+         "ms": 3000
+        }
+       ]
+      }
+     ],
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "embacle",
+   "name": "L'embâcle",
+   "icon": "attack",
+   "terrains": [],
+   "desc": "Des troncs, des portes, une charrette entière, coincés en travers du courant contre une pile de pont.",
+   "activities": [
+    {
+     "id": "embacleF",
+     "icon": "attack",
+     "label": "Fouiller l'embâcle à la gaffe",
+     "desc": "Force : du bois sec et ce que la crue a pris ; raté, −1 PV.",
+     "effects": [
+      {
+       "type": "test",
+       "stat": "force",
+       "diff": "normal",
+       "mod": 0,
+       "label": "Dégager l'embâcle",
+       "success": [
+        {
+         "type": "give",
+         "item": "fagot",
+         "n": 1
+        },
+        {
+         "type": "xp",
+         "n": 3,
+         "who": "all"
+        },
+        {
+         "type": "toast",
+         "text": "Une porte de grange, un berceau vide, et dessous du bois sec. Vous prenez le bois. <b>Carte R-01</b>.",
+         "ms": 4000
+        }
+       ],
+       "fail": [
+        {
+         "type": "damage",
+         "n": 1,
+         "who": "active",
+         "lethal": false
+        },
+        {
+         "type": "toast",
+         "text": "Un tronc roule et vous coince la jambe contre le bordage : <b>−1 PV</b>.",
+         "ms": 3500
+        }
+       ]
+      }
+     ],
+     "once": true
+    }
+   ]
   }
  ],
- "minorChance": 0.2,
+ "minorChance": 0,
  "quests": {
   "aubrin": {
    "title": "Retrouver le père Aubrin et le registre",
@@ -4595,17 +5434,33 @@
      "success": [],
      "fail": [
       {
-       "type": "damage",
-       "n": 1,
-       "who": "active",
-       "lethal": false
+       "type": "if",
+       "cond": {
+        "type": "notHas",
+        "item": "corde"
+       },
+       "then": [
+        {
+         "type": "damage",
+         "n": 1,
+         "who": "active",
+         "lethal": false
+        },
+        {
+         "type": "toast",
+         "text": "Le courant vous jette contre une souche : <b>−1 PV</b>, la barque s'arrête."
+        }
+       ],
+       "else": [
+        {
+         "type": "toast",
+         "text": "Le courant vous jette contre une souche, mais la corde vous retient au bordage. La barque s'arrête.",
+         "ms": 3500
+        }
+       ]
       },
       {
        "type": "stopMove"
-      },
-      {
-       "type": "toast",
-       "text": "Le courant vous jette contre une souche : <b>−1 PV</b>, la barque s'arrête."
       }
      ]
     }
@@ -4675,6 +5530,41 @@
       }
      ],
      "else": []
+    }
+   ]
+  },
+  {
+   "id": "guetteur",
+   "label": "Le guetteur de la tourbière",
+   "cells": "1,4",
+   "when": "enter",
+   "cond": {
+    "type": "all",
+    "conds": [
+     {
+      "type": "notFlag",
+      "flag": "patrouilleAmie"
+     },
+     {
+      "type": "notFlag",
+      "flag": "guetteurVu"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "type": "set",
+     "flag": "guetteurVu",
+     "value": true
+    },
+    {
+     "type": "spawnWave",
+     "wave": "guetteur"
+    },
+    {
+     "type": "toast",
+     "text": "Au bout de la passerelle, un soldat du baron lève son arbalète : « Halte ! On ne passe pas. »",
+     "ms": 3500
     }
    ]
   }
@@ -5114,7 +6004,7 @@
      "effects": [
       {
        "type": "give",
-       "item": "cataplasme",
+       "item": "cataplasmeVert",
        "n": 1
       }
      ]
@@ -7486,7 +8376,7 @@
     },
     "c_pardon": {
      "s": "berthe",
-     "t": "J'ai pardonné à un lâche, il y a deux saisons. Pas deux. Sortez de chez moi. Sortez de mon hameau. Je ne veux plus jamais voir votre figure.",
+     "t": "J'ai pardonné à un lâche, une fois. Pas deux. Sortez de chez moi. Sortez de mon hameau. Je ne veux plus jamais voir votre figure.",
      "next": "d"
     },
     "c_dur": {
@@ -8767,6 +9657,56 @@
     ],
     "else": []
    }
+  ],
+  "soldat5": [
+   {
+    "type": "if",
+    "cond": {
+     "type": "noEnemiesAt",
+     "place": "tourbiere"
+    },
+    "then": [
+     {
+      "type": "toast",
+      "text": "Le camp de la patrouille est à vous : fouillez-le."
+     }
+    ],
+    "else": []
+   },
+   {
+    "type": "give",
+    "item": "pain",
+    "n": 1
+   },
+   {
+    "type": "toast",
+    "text": "Dans la besace du guetteur, sa ration : le pain du baron. <b>Carte O-22</b>.",
+    "ms": 3500
+   }
+  ],
+  "anguille": [
+   {
+    "type": "give",
+    "item": "poisson",
+    "n": 1
+   },
+   {
+    "type": "toast",
+    "text": "L'anguille, ça se mange. <b>Carte R-02</b>.",
+    "ms": 3000
+   }
+  ],
+  "noyeA": [
+   {
+    "type": "give",
+    "item": "eaudevie",
+    "n": 1
+   },
+   {
+    "type": "toast",
+    "text": "Le noyé avait une flasque à la ceinture, encore bouchée. <b>Carte R-04</b>.",
+    "ms": 3500
+   }
   ]
  },
  "remember": [
@@ -8782,5 +9722,653 @@
    "key": "acte1.bertheSait",
    "flag": "bertheSait"
   }
- ]
+ ],
+ "encounters": {
+  "id": "crue",
+  "name": "Rencontres de crue",
+  "cards": [
+   {
+    "id": "cercueil",
+    "code": "C-01",
+    "title": "Le cercueil à la dérive",
+    "text": "Un cercueil passe, couvercle entrouvert. Volonté : regarder dedans ; échec −1 boost.",
+    "art": "cercueilDerive",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "volonte",
+      "diff": "normal",
+      "mod": 0,
+      "label": "Regarder le mort",
+      "success": [
+       {
+        "type": "give",
+        "item": "herbes",
+        "n": 1
+       },
+       {
+        "type": "toast",
+        "text": "Une vieille femme, les mains croisées sur un bouquet d'herbes de soin. Elle n'en a plus besoin. <b>Carte O-01</b>.",
+        "ms": 4000
+       }
+      ],
+      "fail": [
+       {
+        "type": "boost",
+        "n": -1,
+        "who": "active"
+       },
+       {
+        "type": "toast",
+        "text": "Vous reculez trop vite. Le cercueil continue sa route vers Merlange. <b>−1 boost</b>.",
+        "ms": 3000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "barqueVide",
+    "code": "C-02",
+    "title": "La barque vide",
+    "text": "Une barque passe, vide, une gaffe en travers. Elle est à quelqu'un de Grève-Basse.",
+    "art": "barqueVide",
+    "effects": [
+     {
+      "type": "choose",
+      "title": "La barque vide",
+      "text": "Le nom de Ragnier est gravé sur le banc. Il compte ses barques comme ses enfants.",
+      "options": [
+       {
+        "label": "L'amarrer solidement pour les passeurs",
+        "effects": [
+         {
+          "type": "rep",
+          "npc": "ragnier",
+          "n": 1
+         },
+         {
+          "type": "boost",
+          "n": 1,
+          "who": "active"
+         },
+         {
+          "type": "toast",
+          "text": "Vous l'amarrez à un saule. Les passeurs la trouveront. <b>+1 boost</b>.",
+          "ms": 3000
+         }
+        ]
+       },
+       {
+        "label": "La laisser filer",
+        "effects": [
+         {
+          "type": "toast",
+          "text": "Elle tourne une fois sur elle-même et part vers le sud.",
+          "ms": 2500
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "averse",
+    "code": "C-03",
+    "title": "L'averse",
+    "text": "La pluie tombe si dru qu'on ne voit plus ses pieds. Sans feu, on y laisse des forces.",
+    "art": "averse",
+    "effects": [
+     {
+      "type": "choose",
+      "title": "L'averse",
+      "text": "L'eau tombe du ciel et monte du sol à la fois.",
+      "options": [
+       {
+        "label": "Allumer un feu à l'abri (défaussez un fagot)",
+        "effects": [
+         {
+          "type": "take",
+          "item": "fagot"
+         },
+         {
+          "type": "heal",
+          "n": 1,
+          "who": "here"
+         },
+         {
+          "type": "toast",
+          "text": "Sous un auvent, autour d'un petit feu, vous attendez que ça passe. <b>+1 PV</b>.",
+          "ms": 3500
+         }
+        ],
+        "cond": {
+         "type": "has",
+         "item": "fagot"
+        },
+        "need": "un fagot"
+       },
+       {
+        "label": "Continuer sous la pluie",
+        "effects": [
+         {
+          "type": "boost",
+          "n": -1,
+          "who": "here"
+         },
+         {
+          "type": "toast",
+          "text": "Trempés jusqu'aux os : <b>−1 boost</b> pour les héros présents.",
+          "ms": 3000
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "chien",
+    "code": "C-04",
+    "title": "Le chien sur le toit",
+    "text": "Un chien hurle sur un toit, l'eau aux pattes. Agilité : l'attraper ; échec −1 PV.",
+    "art": "chienToit",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "agilite",
+      "diff": "normal",
+      "mod": 0,
+      "label": "Attraper le chien",
+      "success": [
+       {
+        "type": "boost",
+        "n": 1,
+        "who": "here"
+       },
+       {
+        "type": "toast",
+        "text": "Il vous lèche la figure et ne vous quitte plus jusqu'au soir. <b>+1 boost</b>.",
+        "ms": 3500
+       }
+      ],
+      "fail": [
+       {
+        "type": "damage",
+        "n": 1,
+        "who": "active",
+        "lethal": false
+       },
+       {
+        "type": "toast",
+        "text": "Le toit cède, vous tombez dans l'eau, le chien saute tout seul sur la rive. <b>−1 PV</b>.",
+        "ms": 3500
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "anguilles",
+    "code": "C-05",
+    "title": "Les anguilles",
+    "text": "L'eau grouille d'anguilles qui remontent la crue. Force : en attraper une (R-02).",
+    "art": "anguilles",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "force",
+      "diff": "normal",
+      "mod": 0,
+      "label": "Attraper une anguille",
+      "success": [
+       {
+        "type": "give",
+        "item": "poisson",
+        "n": 1
+       },
+       {
+        "type": "toast",
+        "text": "Une anguille longue comme le bras. Ça se fume. <b>Carte R-02</b>.",
+        "ms": 3000
+       }
+      ],
+      "fail": [
+       {
+        "type": "damage",
+        "n": 1,
+        "who": "active",
+        "lethal": false
+       },
+       {
+        "type": "toast",
+        "text": "Elle vous mord jusqu'au sang et file : <b>−1 PV</b>.",
+        "ms": 3000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "digue",
+    "code": "C-06",
+    "title": "La digue qui cède",
+    "text": "La levée de terre fond sous vos pieds. Agilité ; échec −1 PV et vous vous arrêtez.",
+    "art": "digue",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "agilite",
+      "diff": "normal",
+      "mod": 0,
+      "label": "Sauter à temps",
+      "success": [
+       {
+        "type": "toast",
+        "text": "Vous sautez sur le sec juste avant que la digue parte.",
+        "ms": 2500
+       }
+      ],
+      "fail": [
+       {
+        "type": "damage",
+        "n": 1,
+        "who": "active",
+        "lethal": false
+       },
+       {
+        "type": "stopMove"
+       },
+       {
+        "type": "toast",
+        "text": "La digue part avec vous dessus : <b>−1 PV</b>, et vous restez là à reprendre votre souffle.",
+        "ms": 3500
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sangsues",
+    "code": "C-07",
+    "title": "Les sangsues",
+    "text": "Vous sortez de l'eau couverts de sangsues. Un fagot pour les brûler, sinon −1 PV.",
+    "art": "sangsues",
+    "effects": [
+     {
+      "type": "choose",
+      "title": "Les sangsues",
+      "text": "Elles sont partout : sous les manches, dans les bottes.",
+      "options": [
+       {
+        "label": "Les brûler une à une (défaussez un fagot)",
+        "effects": [
+         {
+          "type": "take",
+          "item": "fagot"
+         },
+         {
+          "type": "toast",
+          "text": "Un tison, de la patience, et elles tombent toutes seules.",
+          "ms": 3000
+         }
+        ],
+        "cond": {
+         "type": "has",
+         "item": "fagot"
+        },
+        "need": "un fagot"
+       },
+       {
+        "label": "Les arracher",
+        "effects": [
+         {
+          "type": "damage",
+          "n": 1,
+          "who": "active",
+          "lethal": false
+         },
+         {
+          "type": "toast",
+          "text": "Elles partent avec un bout de peau : <b>−1 PV</b>.",
+          "ms": 3000
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "soeur",
+    "code": "C-08",
+    "title": "La sœur quêteuse",
+    "text": "Une sœur de Sainte-Aude, un panier au bras, quête pour les réfugiés.",
+    "art": "soeurQueteuse",
+    "effects": [
+     {
+      "type": "choose",
+      "title": "La sœur quêteuse",
+      "text": "« Pour ceux qui ont tout perdu. Même un quignon. »",
+      "options": [
+       {
+        "label": "Lui donner votre pain",
+        "effects": [
+         {
+          "type": "take",
+          "item": "pain"
+         },
+         {
+          "type": "boost",
+          "n": 1,
+          "who": "here"
+         },
+         {
+          "type": "xp",
+          "n": 3,
+          "who": "all"
+         },
+         {
+          "type": "toast",
+          "text": "Elle bénit le pain, puis vous. « Le prieuré a besoin de bras. Et de gens qui savent se taire. » <b>+1 boost</b>.",
+          "ms": 4500
+         }
+        ],
+        "cond": {
+         "type": "has",
+         "item": "pain"
+        },
+        "need": "du pain"
+       },
+       {
+        "label": "Lui demander qui elle soigne",
+        "effects": [
+         {
+          "type": "toast",
+          "text": "Elle baisse les yeux sur son panier : de l'écorce de saule, pour la fièvre. « Les réfugiés. » Elle s'en va très vite.",
+          "ms": 4000
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "rats",
+    "code": "C-09",
+    "title": "Les rats",
+    "text": "Des centaines de rats fuient l'eau en vous passant dessus. Agilité ; échec −1 PV, poison.",
+    "art": "ratsFuite",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "agilite",
+      "diff": "facile",
+      "mod": 0,
+      "label": "Monter sur un muret",
+      "success": [
+       {
+        "type": "toast",
+        "text": "Vous les regardez passer depuis un muret. Ça dure longtemps.",
+        "ms": 2500
+       }
+      ],
+      "fail": [
+       {
+        "type": "damage",
+        "n": 1,
+        "who": "active",
+        "lethal": false
+       },
+       {
+        "type": "status",
+        "status": "poison",
+        "who": "active"
+       },
+       {
+        "type": "toast",
+        "text": "Ils mordent en passant : <b>−1 PV</b>, et la morsure s'infecte (<b>empoisonné</b>).",
+        "ms": 3500
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cloche",
+    "code": "C-10",
+    "title": "La cloche noyée",
+    "text": "Sous l'eau, une cloche sonne une fois. Volonté : réussite +1 boost ; échec −1 boost.",
+    "art": "clocheNoyee",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "volonte",
+      "diff": "normal",
+      "mod": 0,
+      "label": "Ne pas écouter",
+      "success": [
+       {
+        "type": "boost",
+        "n": 1,
+        "who": "active"
+       },
+       {
+        "type": "toast",
+        "text": "Vous continuez. L'eau se tait.",
+        "ms": 2500
+       }
+      ],
+      "fail": [
+       {
+        "type": "boost",
+        "n": -1,
+        "who": "active"
+       },
+       {
+        "type": "toast",
+        "text": "Vous restez là, à attendre le deuxième coup. Il ne vient pas. <b>−1 boost</b>.",
+        "ms": 3500
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pain",
+    "code": "C-11",
+    "title": "Le sac de pain",
+    "text": "Un sac de la distribution du baron, tombé d'une charrette. Le pain est à peine mouillé.",
+    "art": "painMouille",
+    "effects": [
+     {
+      "type": "give",
+      "item": "pain",
+      "n": 1
+     },
+     {
+      "type": "toast",
+      "text": "Une miche grise, marquée au fer du baron. <b>Carte O-22</b>.",
+      "ms": 3000
+     }
+    ]
+   },
+   {
+    "id": "vague",
+    "code": "C-12",
+    "title": "La vague",
+    "text": "Une vague de crue déferle. Force : tenir bon ; échec −1 PV et +1 glas.",
+    "art": "vague",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "force",
+      "diff": "normal",
+      "mod": 0,
+      "label": "Tenir bon",
+      "success": [
+       {
+        "type": "toast",
+        "text": "Accrochés à un arbre, vous laissez passer la vague.",
+        "ms": 2500
+       }
+      ],
+      "fail": [
+       {
+        "type": "damage",
+        "n": 1,
+        "who": "active",
+        "lethal": false
+       },
+       {
+        "type": "glas",
+        "n": 1
+       },
+       {
+        "type": "toast",
+        "text": "La vague vous emporte vingt pas plus loin : <b>−1 PV</b>, et la Lente gagne du terrain (<b>+1 glas</b>).",
+        "ms": 4000
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "deserteur",
+    "code": "C-13",
+    "title": "Le déserteur",
+    "text": "Un soldat du baron, sans casque, court vers les bois : « Vous m'avez pas vu. »",
+    "art": "deserteur",
+    "effects": [
+     {
+      "type": "choose",
+      "title": "Le déserteur",
+      "text": "Il a perdu son arbalète et sa veste. Il tremble.",
+      "options": [
+       {
+        "label": "Le laisser filer",
+        "effects": [
+         {
+          "type": "boost",
+          "n": 1,
+          "who": "active"
+         },
+         {
+          "type": "toast",
+          "text": "« Hamelin vous fait suivre depuis Grève-Basse. Je dis ça, je dis rien. » Il disparaît dans les haies. <b>+1 boost</b>.",
+          "ms": 4500
+         }
+        ]
+       },
+       {
+        "label": "Accepter sa flasque contre votre silence",
+        "effects": [
+         {
+          "type": "give",
+          "item": "eaudevie",
+          "n": 1
+         },
+         {
+          "type": "toast",
+          "text": "Il vous la fourre dans les mains et file. <b>Carte R-04</b>.",
+          "ms": 3000
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "heron",
+    "code": "C-14",
+    "title": "Le héron",
+    "text": "Un héron pêche au milieu d'un champ devenu lac. Tout est calme. +1 boost, +1 PV.",
+    "art": "heron",
+    "effects": [
+     {
+      "type": "boost",
+      "n": 1,
+      "who": "active"
+     },
+     {
+      "type": "heal",
+      "n": 1,
+      "who": "active"
+     },
+     {
+      "type": "toast",
+      "text": "Vous le regardez pêcher un moment. Il prend son temps. Vous aussi. <b>+1 boost, +1 PV</b>.",
+      "ms": 3500
+     }
+    ]
+   },
+   {
+    "id": "bois",
+    "code": "C-15",
+    "title": "Le bois flotté",
+    "text": "Des branches sèches prises dans une haie, au-dessus de l'eau. De quoi faire un feu (R-01).",
+    "art": "boisFlotte",
+    "effects": [
+     {
+      "type": "give",
+      "item": "fagot",
+      "n": 1
+     },
+     {
+      "type": "toast",
+      "text": "Du bois sec, au-dessus de l'eau. <b>Carte R-01</b>.",
+      "ms": 3000
+     }
+    ]
+   },
+   {
+    "id": "lavandiere",
+    "code": "C-16",
+    "title": "La lavandière",
+    "text": "Une femme lave du linge dans la crue en chantant. Elle n'a pas de visage. Volonté difficile.",
+    "art": "lavandiere",
+    "effects": [
+     {
+      "type": "test",
+      "stat": "volonte",
+      "diff": "difficile",
+      "mod": 0,
+      "label": "Passer sans répondre",
+      "success": [
+       {
+        "type": "boost",
+        "n": 2,
+        "who": "active"
+       },
+       {
+        "type": "toast",
+        "text": "Vous passez sans un mot. Derrière vous, la chanson s'arrête net. <b>+2 boosts</b>.",
+        "ms": 4000
+       }
+      ],
+      "fail": [
+       {
+        "type": "boost",
+        "n": -1,
+        "who": "active"
+       },
+       {
+        "type": "status",
+        "status": "stun",
+        "who": "active"
+       },
+       {
+        "type": "toast",
+        "text": "Elle vous tend un drap mouillé, et vous le prenez. Il est glacé. <b>−1 boost</b>, et vous êtes <b>étourdi</b>.",
+        "ms": 4500
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
 }

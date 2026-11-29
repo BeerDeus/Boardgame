@@ -99,8 +99,8 @@ items = {
                'desc': "Un bonnet d'enfant en toile fine, brodé au fil rouge d'une seule lettre : H. Trouvé au calvaire des Noyés.",
                'effect': "Brodé au fil rouge d'un H passé jusqu'au rose. Quelqu'un le reconnaîtra. Conservé."},
     'barque': {'name': 'Barque de Grève-Basse', 'icon': 'map', 'code': 'O-11', 'type': 'equip', 'art': 'barque',
-               'desc': "Une barque de passeur, goudronnée, avec sa gaffe. Pour l'eau libre entre les glaces.",
-               'effect': "Le groupe traverse l'eau libre (Agilité) et résiste au tourbillon de la Fosse. Rendue en fin d'étape."},
+               'desc': "Une barque de passeur, goudronnée, avec sa gaffe.",
+               'effect': "Le groupe traverse et occupe l'eau libre (Agilité dans le courant), même la Fosse. Rendue en fin d'étape."},
     'brindille': {'name': 'Brindille', 'icon': 'person', 'code': 'O-12', 'type': 'quete', 'art': 'brindille',
                   'desc': "La poupée de chiffon de Lise. Elle dort avec, d'habitude.",
                   'effect': "Mettez-la dans les mains de Lise endormie : elle se réveille, sans jet de dés."},
@@ -118,7 +118,7 @@ items = {
                    'effect': "Tant que le groupe le possède : le froid de la glace ne coûte plus de boost."},
     'ordre': {'name': 'Ordre de patrouille', 'icon': 'scroll', 'code': 'O-17', 'type': 'quete', 'art': 'ordre',
               'desc': "Un ordre scellé aux armes de Merlange, trouvé au bivouac de la patrouille.",
-              'effect': "« Ramener l'enfant au château. Vivante. Sans témoins. » Montré au sergent Hamelin, il rend le refus plus facile."},
+              'effect': "« Ramener l'enfant au château. Vivante. Sans témoins. » Montré à Hamelin, il rend le refus plus facile."},
 }
 for k in ('herbes', 'medaillon'):
     pass

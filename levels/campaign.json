@@ -31,8 +31,11 @@
     {
      "id": "e2",
      "num": "Étape II",
-     "title": "À venir",
-     "soon": true
+     "title": "La crue",
+     "level": "levels/etape2.json",
+     "image": "assets/bg/painting1.jpg",
+     "status": "live",
+     "desc": "Le dégel est venu d'un coup et la Lente a pris la plaine. Merlange cherche un prêtre pour le pendre : retrouvez le père Aubrin et son registre avant les hommes du baron."
     },
     {
      "id": "e3",

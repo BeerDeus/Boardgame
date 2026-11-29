@@ -4601,8 +4601,8 @@
    "code": "O-11",
    "type": "equip",
    "art": "barque",
-   "desc": "Une barque de passeur, goudronnée, avec sa gaffe. Pour l'eau libre entre les glaces.",
-   "effect": "Le groupe traverse l'eau libre (Agilité) et résiste au tourbillon de la Fosse. Rendue en fin d'étape."
+   "desc": "Une barque de passeur, goudronnée, avec sa gaffe.",
+   "effect": "Le groupe traverse et occupe l'eau libre (Agilité dans le courant), même la Fosse. Rendue en fin d'étape."
   },
   "brindille": {
    "name": "Brindille",
@@ -4656,7 +4656,7 @@
    "type": "quete",
    "art": "ordre",
    "desc": "Un ordre scellé aux armes de Merlange, trouvé au bivouac de la patrouille.",
-   "effect": "« Ramener l'enfant au château. Vivante. Sans témoins. » Montré au sergent Hamelin, il rend le refus plus facile."
+   "effect": "« Ramener l'enfant au château. Vivante. Sans témoins. » Montré à Hamelin, il rend le refus plus facile."
   },
   "fagot": {
    "name": "Fagot de bois sec",
@@ -4716,7 +4716,7 @@
    "type": "equip",
    "art": "corde",
    "desc": "Encordés, on tombe moins fort.",
-   "effect": "Tant que le groupe la possède : une chute sur la glace ne coûte plus de PV."
+   "effect": "Tant que le groupe la possède : une chute (glace ou courant) ne coûte plus de PV."
   },
   "eaudevie": {
    "name": "Flasque d'eau-de-vie",
