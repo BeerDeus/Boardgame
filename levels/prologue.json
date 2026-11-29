@@ -859,7 +859,8 @@
    "base": "#d4a84a",
    "team": "npc",
    "place": "hameau",
-   "role": "Aubergiste du hameau"
+   "role": "Aubergiste du hameau",
+   "figurine": "Matrone"
   },
   {
    "id": "mathilde",
@@ -869,7 +870,8 @@
    "base": "#d4a84a",
    "team": "npc",
    "place": "forge",
-   "role": "Forgeronne du hameau"
+   "role": "Forgeronne du hameau",
+   "figurine": "Artisan"
   },
   {
    "id": "lise",
@@ -880,17 +882,19 @@
    "team": "npc",
    "place": "verger",
    "idle": "sit",
-   "role": "Fillette du hameau"
+   "role": "Fillette du hameau",
+   "figurine": "Enfant"
   },
   {
    "id": "hersende",
    "name": "Hersende",
-   "kind": "npc",
+   "kind": "oldwoman",
    "color": "#8a8f99",
    "base": "#d4a84a",
    "team": "npc",
    "place": "hameau",
-   "role": "Grand-mère de Lise"
+   "role": "Grand-mère de Lise",
+   "figurine": "Vieille femme"
   },
   {
    "id": "rat1",
@@ -904,7 +908,8 @@
    "hp": 1,
    "atk": 30,
    "def": 0,
-   "desc": "Des rats gros comme des chiens, réveillés dans les sacs de grain du moulin."
+   "desc": "Des rats gros comme des chiens, réveillés dans les sacs de grain du moulin.",
+   "figurine": "Petite bête"
   },
   {
    "id": "rat2",
@@ -919,7 +924,8 @@
    "atk": 30,
    "def": 0,
    "minParty": 2,
-   "desc": "Des rats gros comme des chiens, réveillés dans les sacs de grain du moulin."
+   "desc": "Des rats gros comme des chiens, réveillés dans les sacs de grain du moulin.",
+   "figurine": "Petite bête"
   },
   {
    "id": "gaspard",
@@ -930,18 +936,20 @@
    "team": "npc",
    "place": "camp",
    "hidden": true,
-   "role": "Chasseur"
+   "role": "Chasseur",
+   "figurine": "Chasseur"
   },
   {
    "id": "gardien",
    "name": "Le Gardien",
-   "kind": "ferryman",
+   "kind": "ghost",
    "color": "#5f7f8f",
    "base": "#d4a84a",
    "team": "npc",
    "place": "pont",
    "hidden": true,
-   "role": "Gardien du Pont de Brume"
+   "role": "Gardien du Pont de Brume",
+   "figurine": "Spectre"
   },
   {
    "id": "loup1",
@@ -955,7 +963,8 @@
    "hp": 2,
    "atk": 40,
    "def": 5,
-   "desc": "Affamés par la brume, les loups de la tanière rôdent en meute autour du camp du chasseur."
+   "desc": "Affamés par la brume, les loups de la tanière rôdent en meute autour du camp du chasseur.",
+   "figurine": "Loup"
   },
   {
    "id": "loup2",
@@ -969,7 +978,8 @@
    "hp": 2,
    "atk": 40,
    "def": 5,
-   "desc": "Affamés par la brume, les loups de la tanière rôdent en meute autour du camp du chasseur."
+   "desc": "Affamés par la brume, les loups de la tanière rôdent en meute autour du camp du chasseur.",
+   "figurine": "Loup"
   },
   {
    "id": "loup3",
@@ -984,7 +994,8 @@
    "atk": 40,
    "def": 5,
    "minParty": 3,
-   "desc": "Affamés par la brume, les loups de la tanière rôdent en meute autour du camp du chasseur."
+   "desc": "Affamés par la brume, les loups de la tanière rôdent en meute autour du camp du chasseur.",
+   "figurine": "Loup"
   },
   {
    "id": "noye",
@@ -999,7 +1010,8 @@
    "atk": 45,
    "def": 5,
    "undead": true,
-   "desc": "Un noyé du gué, revenu des eaux froides. Il traîne ceux qui passent vers le fond."
+   "desc": "Un noyé du gué, revenu des eaux froides. Il traîne ceux qui passent vers le fond.",
+   "figurine": "Mort-vivant"
   },
   {
    "id": "garde1",
@@ -1014,7 +1026,8 @@
    "atk": 50,
    "def": 10,
    "undead": true,
-   "desc": "Un soldat de l'ancienne Garde, mort à son poste. Il défend encore la Tour du Guet."
+   "desc": "Un soldat de l'ancienne Garde, mort à son poste. Il défend encore la Tour du Guet.",
+   "figurine": "Mort-vivant guerrier"
   },
   {
    "id": "garde2",
@@ -1030,7 +1043,8 @@
    "def": 10,
    "undead": true,
    "minParty": 2,
-   "desc": "Un soldat de l'ancienne Garde, mort à son poste. Il défend encore la Tour du Guet."
+   "desc": "Un soldat de l'ancienne Garde, mort à son poste. Il défend encore la Tour du Guet.",
+   "figurine": "Mort-vivant guerrier"
   },
   {
    "id": "sentinelle",
@@ -1046,7 +1060,8 @@
    "def": 15,
    "undead": true,
    "static": true,
-   "desc": "Ce qui reste du capitaine Odon : une ombre qui sonne le glas du haut de la Tour. L'eau bénite la fait chanceler."
+   "desc": "Ce qui reste du capitaine Odon : une ombre qui sonne le glas du haut de la Tour. L'eau bénite la fait chanceler.",
+   "figurine": "Seigneur mort-vivant"
   },
   {
    "id": "rodeur",
@@ -1061,7 +1076,8 @@
    "atk": 45,
    "def": 10,
    "undead": true,
-   "desc": "Une silhouette d'os et de brume, rapide et silencieuse. Elle frappe ceux qui s'attardent."
+   "desc": "Une silhouette d'os et de brume, rapide et silencieuse. Elle frappe ceux qui s'attardent.",
+   "figurine": "Mort-vivant"
   },
   {
    "id": "rodeur2",
@@ -1077,7 +1093,8 @@
    "def": 10,
    "undead": true,
    "minParty": 3,
-   "desc": "Une silhouette d'os et de brume, rapide et silencieuse. Elle frappe ceux qui s'attardent."
+   "desc": "Une silhouette d'os et de brume, rapide et silencieuse. Elle frappe ceux qui s'attardent.",
+   "figurine": "Mort-vivant"
   }
  ],
  "items": {
