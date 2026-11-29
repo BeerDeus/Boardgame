@@ -3412,32 +3412,32 @@
   "bonnet": {
    "name": "Bonnet brodé d'un H",
    "icon": "person",
-   "desc": "Un bonnet d'enfant délavé, brodé d'un H, trouvé au calvaire des Noyés.",
    "code": "O-10",
    "type": "relique",
-   "art": "poupee",
+   "art": "bonnet",
    "keep": true,
-   "effect": "Le bonnet d'Hersende, porté par Aélis le soir où elle a été prise. La Lente reconnaît les bonnets, pas les visages."
+   "desc": "Un bonnet d'enfant en toile fine, brodé au fil rouge d'une seule lettre : H. Trouvé au calvaire des Noyés.",
+   "effect": "Brodé au fil rouge d'un H passé jusqu'au rose. Quelqu'un le reconnaîtra. Conservé."
   },
   "carnet": {
    "name": "Carnet d'Aldegonde",
    "icon": "scroll",
-   "desc": "Le carnet retrouvé sous le foyer de la cabane, au-dessus de Pierrefeu.",
+   "desc": "Un carnet de peau roussi, trouvé sous l'âtre de la cabane de la Rousse.",
    "code": "O-30",
    "type": "relique",
-   "art": "lettre",
+   "art": "carnet",
    "keep": true,
    "effect": "« Qu'on m'enterre là où Josse jouait, sous le pommier de la Combe. » Conservé dans la campagne."
   },
   "silexPierrefeu": {
    "name": "Sac de silex de Pierrefeu",
    "icon": "rune",
-   "desc": "Les silex noirs de la carrière, donnés par Douce.",
+   "desc": "Des silex noirs du banc du bas, donnés par Douce.",
    "code": "O-31",
    "type": "relique",
-   "art": "silex",
+   "art": "sacSilex",
    "keep": true,
-   "effect": "Des silex noirs de Pierrefeu, qui chantent sous l'acier. Une forge en tire une flamme qui tient. Conservé dans la campagne."
+   "effect": "Des silex noirs du banc du bas, qui chantent sous l'acier. Une forge saura quoi en faire. Conservé."
   },
   "recuOdon": {
    "name": "Page des comptes du baron",

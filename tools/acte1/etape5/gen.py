@@ -1059,5 +1059,10 @@ L = {
     'remember': [{'key': 'acte1.etape5', 'value': 'true'}, {'key': 'acte1.lanterneRendue', 'flag': 'josseNomme'}, {'key': 'acte1.dameSourde', 'flag': 'dameSourde'}],
 }
 out = os.environ.get('OUT', f'{ROOT}/levels/etape5.json')
+# cartes partagées : définition identique à celle des étapes qui les créent (même carte imprimée)
+_SH = {**{k: v for k, v in json.load(open(f'{ROOT}/levels/etape1.json'))['items'].items() if k in ('herbes', 'medaillon', 'bonnet')},
+       **{k: v for k, v in json.load(open(f'{ROOT}/levels/etape3.json'))['items'].items() if k in ('carnet', 'silexPierrefeu', 'ordreBaron')}}
+for _k in _SH:
+    if _k in L['items']: L['items'][_k] = copy.deepcopy(_SH[_k])
 json.dump(L, open(out, 'w'), ensure_ascii=False, indent=1)
 print('écrit', out, os.path.getsize(out))

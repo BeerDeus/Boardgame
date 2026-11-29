@@ -3,6 +3,7 @@ import { emptyLevel, LEVEL_FORMAT, SEASONS, TERRAIN_WHEN } from '../core/level.j
 import { checkLevel, walk, KINDS, TEAMS } from '../core/level-check.js';
 import { STATS, DIFFICULTIES } from '../core/stats.js';
 import { HEROES } from '../core/heroes.js';
+import { TERRAINS } from '../core/terrains.js';
 import { statBadge, statChip } from '../core/stat-icons.js';
 import { DRAFT_KEY } from '../core/campaign.js';
 import { h, input, textarea, checkbox, select, field, row, btn, icoBtn, fieldFor, effectsEditor, condEditor, sideList, options, iconSelect, uniqueId, slug, IMAGES, lazyEffects, lazyList } from './fields.js';
@@ -148,7 +149,10 @@ function panelGeneral() {
   p.append(h('h3', {}, 'Saison et règles'), row(
     field('Saison', select(L.season || '', Object.entries(SEASONS), v => { if (v) L.season = v; else delete L.season; changed(); }, { empty: '(aucune)' }), 'Affichée dans la bannière de manche et le HUD. Les effets se règlent dans « Événements › Règles de terrain ».'),
     field('Blessures', checkbox(rules.wounds, v => { if (v) rules.wounds = true; else delete rules.wounds; rctx.changed(); }, 'Un héros qui tombe prend une carte Blessure'), '−10 à une stat tirée au sort, pour cette étape et toute la suivante.')),
-    h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, 'Les héros traversent les cases infranchissables si… (ex. le groupe a une barque)'), condEditor(rules, 'crossBlocked', rctx)));
+    h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, 'Les héros traversent les cases infranchissables si… (ex. le groupe a une barque)'), condEditor(rules, 'crossBlocked', rctx)),
+    field('Terrains lents (déplacement −1)', h('div', { class: 'chips' }, ...Object.entries(TERRAINS).map(([k, t]) => checkbox((rules.slow || []).includes(k), v => {
+      const s = new Set(rules.slow || []); if (v) s.add(k); else s.delete(k);
+      if (s.size) rules.slow = Object.keys(TERRAINS).filter(x => s.has(x)); else delete rules.slow; rctx.changed(); }, t.label))), 'Un héros qui commence son déplacement sur l\'un de ces terrains avance d\'une case de moins (neige…).'));
   p.append(h('h3', {}, 'Introduction (pages de narration)'));
   const pages = h('div');
   L.intro.forEach((pg, i) => { const b = narrBlock(pg, `Page ${i + 1}`, () => { L.intro.splice(i, 1); changed(); render(); }); b.append(fieldFor('cond', pg, 'cond', ctx, 'Affichée seulement si (ex. « Le héros fait partie du groupe »)')); pages.append(b); });
@@ -327,7 +331,7 @@ function panelQuests() {
       h('div', { class: 'cardrow' }, h('div', { class: 'cardprev', html: itemCardSVG(it, { width: '126px', height: '176px' }) }),
         h('div', {}, row(field('Code', input(it.code, v => { it.code = v; changed(); }, { placeholder: 'O-05' })),
           field('Type', select(it.type || '', Object.entries(ITEM_TYPES), v => { it.type = v || undefined; changed(); render(); }, { empty: '(auto)' }))),
-          field('Illustration', select(it.art || '', Object.entries(ART_NAMES), v => { it.art = v || undefined; changed(); render(); }, { empty: '(selon l\'icône)' })),
+          field('Illustration', select(it.art || '', Object.keys(ART).map(k => [k, ART_NAMES[k] ? `${ART_NAMES[k]} (${k})` : k]), v => { it.art = v || undefined; changed(); render(); }, { empty: '(selon l\'icône)' })),
           field('Texte de la carte', textarea(it.effect, v => { it.effect = v; changed(); }, { rows: 2, placeholder: it.desc || 'Effet imprimé sur la carte' }), 'Vide = la description.')))),
     h('details', { open: it.useEffects?.length ? true : undefined }, h('summary', {}, `Utilisable depuis l'inventaire (${it.useEffects?.length || 0} effet(s))`),
       row(field('Consommé à l\'usage', checkbox(it.consume !== false, v => { if (v) delete it.consume; else it.consume = false; changed(); }))),
@@ -343,6 +347,7 @@ function panelEvents() {
   L.glasEvents ||= {}; L.zones ||= []; L.remember ||= [];
   const ge = h('div');
   for (const n of Object.keys(L.glasEvents).sort((a, b) => a - b)) ge.append(h('div', { class: 'nested' }, h('div', { class: 'nested-l' }, `Au glas n° ${n}`, icoBtn('✕', 'Supprimer', () => { delete L.glasEvents[n]; changed(); render(); }, 'del')), effectsEditor(L.glasEvents[n], ctx)));
+  const last = L.onLastGlas || [], lastGlas = effectsEditor(last, { ...ctx, changed: () => { if (last.length) L.onLastGlas = last; else delete L.onLastGlas; changed(); } });
   const zs = h('div');
   L.zones.forEach((z, i) => zs.append(h('div', { class: 'card' }, row(fieldFor('text', z, 'id', ctx, 'Identifiant'), fieldFor('text', z, 'label', ctx, 'Nom'),
     field('Ou : toutes les cases à l\'est de', select(z.beyond, options(ctx, 'place'), v => { if (v) z.beyond = v; else delete z.beyond; changed(); }, { empty: '(cases peintes sur la carte)' })),
@@ -360,6 +365,7 @@ function panelEvents() {
     btn('+ Règle de terrain', () => { (L.terrainRules ||= []).push({ id: uniqueId('regle', new Set((L.terrainRules || []).map(x => x.id))), label: '', when: 'enter', terrain: 'water', effects: [] }); changed(); render(); }, 'small'),
     h('h2', {}, 'Événements de glas'), h('p', { class: 'muted' }, 'Déclenchés quand la cloche atteint ce nombre de glas (fin de chaque manche).'), ge,
     row(btn('+ Événement de glas', () => { const n = prompt('Au glas numéro ?', '3'); if (n && +n > 0) { L.glasEvents[+n] ||= []; changed(); render(); } }, 'small')),
+    h('h3', {}, 'Au dernier glas (avant la défaite)'), h('p', { class: 'muted' }, 'Joués quand le dernier glas sonne. L\'effet « Victoire » évite la défaite (ex. objectif rempli, il ne reste qu\'à fuir).'), lastGlas,
     h('h2', {}, 'Zones verrouillées'), h('p', { class: 'muted' }, 'Peignez les cases d\'une zone dans l\'onglet Carte. Elles restent invisibles jusqu\'à l\'effet « Déverrouiller une zone ».'), zs,
     btn('+ Zone', () => { L.zones.push({ id: uniqueId('zone', new Set(L.zones.map(z => z.id))), label: '' }); changed(); render(); }, 'small'),
     h('h2', {}, 'Mémoire de campagne (fin du niveau)'), h('p', { class: 'muted' }, 'Ce que les niveaux suivants pourront lire (condition « Mémoire de campagne »).'), rm,

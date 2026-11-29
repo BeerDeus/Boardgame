@@ -874,6 +874,12 @@ victoryText = {'title': 'Le deuxième hiver', 'image': 'assets/bg/painting4.jpg'
 defeatText = {'title': 'La citerne', 'image': 'assets/bg/painting2.jpg', 'text':
     "Le château de Merlange garde ce qu'il a pris. Au matin, le baron fait porter un mot à Vieille-Ronce, de sa belle écriture : la pupille est rappelée à la Dame Grise, le pays est en paix, et Monseigneur partage la peine de la famille.<br><br>Hersende lit le mot, le plie en quatre et le range dans le coffre, avec le bonnet d'Aélis et l'écharpe de Colin.<br><br><small>Vous pouvez recommencer l'étape.</small>"}
 
+# cartes partagées : définition identique à celle des étapes qui les créent (même carte imprimée)
+_SH = {**{k: v for k, v in json.load(open(f'{ROOT}/levels/etape1.json'))['items'].items() if k in ('herbes', 'medaillon', 'bonnet')},
+       **{k: v for k, v in json.load(open(f'{ROOT}/levels/etape3.json'))['items'].items() if k in ('carnet', 'silexPierrefeu', 'ordreBaron')}}
+for _k in _SH:
+    if _k in items: items[_k] = copy.deepcopy(_SH[_k])
+
 level = {
     'format': 1, 'id': 'etape4', 'title': 'Étape IV — Le deuxième hiver', 'tutorial': False, 'season': 'hiver',
     'rules': {'wounds': True},

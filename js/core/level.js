@@ -81,6 +81,7 @@ export const CONDS = {
   alive:     { label: 'Figurine en vie', fields: [['cast', 'cast', '', 'Figurine']] },
   rep:       { label: 'Réputation PNJ ≥', fields: [['npc', 'cast', '', 'PNJ'], ['n', 'number', 1, 'Au moins']] },
   memory:    { label: 'Mémoire de campagne', fields: [['key', 'text', '', 'Clé']] },
+  heroAt:    { label: 'Un héros est sur une de ces cases', fields: [['hero', 'hero', '', 'Héros (vide = héros actif)'], ['cells', 'cells', '', 'Cases (c,r;c,r…)']] },
   onTerrain: { label: 'Le héros actif est sur le terrain', fields: [['terrain', 'terrain', 'plains', 'Terrain']] },
   tileBlocked: { label: 'Case infranchissable', fields: [['cell', 'cell', '', 'Case (c,r)']] },
   hasWound:  { label: 'Le héros actif a une Blessure', fields: [['stat', 'woundStat', '', 'Stat (vide = n\'importe laquelle)']] },
@@ -125,6 +126,7 @@ export function evalCond(c, g) {
     case 'difficulty': return (g.difficulty?.() || 'normal') === (c.level || 'normal');
     case 'round': return g.round() >= (+c.n || 1);
     case 'glas': return g.glasNow() >= (+c.n || 1);
+    case 'heroAt': return g.heroAt(c.hero || g.activeId(), parseCells(c.cells));
     case 'night': return g.isNight();
     case 'counter': return (g.counterOf(c.key) || 0) >= (+c.n || 1);
     case 'onTerrain': return g.onTerrain(c.terrain);
@@ -259,7 +261,7 @@ export function fromData(d) {
     talk: mapObj(d.talk, rules => g => { for (const r of rules) if (evalCond(r.cond, g)) return r.dialogue || null; return null; }),
     idleLine: mapObj(d.idleLine, t => () => t),
     afterTalk: mapObj(d.afterTalk, fx), onReveal: mapObj(d.onReveal, fx), onEnter: mapObj(d.onEnter, fx),
-    glasEvents: mapObj(d.glasEvents, fx), onDefeat: mapObj(d.onDefeat, fx),
+    glasEvents: mapObj(d.glasEvents, fx), onDefeat: mapObj(d.onDefeat, fx), onLastGlas: d.onLastGlas?.length ? fx(d.onLastGlas) : null,
     remember: d.remember?.length ? g => Object.fromEntries(d.remember.map(r => [r.key, r.flag ? g.flag(r.flag) : parseVal(r.value)])) : undefined,
     bossExtraGlas: d.bossExtraGlas,
   };

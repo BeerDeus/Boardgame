@@ -71,34 +71,29 @@ def V(cond, t): return {"cond": cond, "t": t}
 BR = '<br><br>'
 
 # ------------------------------------------------------------------ objets
-items = {
- "herbes": {"name": "Herbes de soin", "icon": "herb", "desc": "Toucher : soigne 3 PV au héros actif. Conservées entre les étapes.", "keep": True,
-            "useEffects": [heal(3)], "useCond": {"type": "wounded"}, "useNeed": "le héros actif n'a pas besoin de soins.",
-            "code": "O-01", "type": "conso", "art": "herbes", "effect": "Utiliser : soigne 3 PV au héros actif et guérit le poison. Conservées entre les étapes."},
- "medaillon": {"name": "Médaillon d'Odon", "icon": "coin", "desc": "Le médaillon du capitaine Odon, confié par sa sœur Berthe.", "code": "O-09", "type": "relique", "art": "medaillon", "keep": True,
-               "effect": "Montré à celui qui fut Odon, il réveille sa mémoire. Conservé dans la campagne."},
- "bonnet": {"name": "Bonnet brodé d'un H", "icon": "person", "desc": "Un bonnet d'enfant délavé, brodé d'un H, pris au calvaire des Noyés.", "code": "O-10", "type": "relique", "art": "poupee", "keep": True,
-            "effect": "Un bonnet d'enfant brodé d'un H. Quelqu'un, à Vieille-Ronce, le reconnaîtra. Conservé dans la campagne."},
- "carnet": {"name": "Carnet d'Aldegonde", "icon": "scroll", "desc": "Un carnet de peau roussi, trouvé sous l'âtre de la cabane de la Rousse.", "code": "O-30", "type": "relique", "art": "lettre", "keep": True,
-            "effect": "Trois pages lisibles, de la main d'Aldegonde. Elle y dit où elle veut être enterrée. Conservé dans la campagne."},
- "silexPierrefeu": {"name": "Sac de silex de Pierrefeu", "icon": "rune", "desc": "Des silex noirs du banc du bas, donnés par Douce.", "code": "O-31", "type": "relique", "art": "silex", "keep": True,
-                    "effect": "Les meilleurs silex noirs du banc du bas. Une forge saura quoi en faire. Conservé dans la campagne."},
- "ordreBaron": {"name": "Ordre signé du baron", "icon": "scroll", "desc": "L'ordre de détruire la pierre de la Source, signé et scellé aux armes de Merlange.", "code": "O-32", "type": "relique", "art": "lettre", "keep": True,
-                "effect": "« Détruire la pierre de la Source et quiconque voudrait l'en empêcher. » Signé Guérin de Merlange. Une preuve. Conservé dans la campagne."},
- "outre": {"unique": True, "name": "Outre de Pierrefeu", "icon": "flask", "desc": "Une outre de peau, pleine d'une eau qui sent la pierre.", "code": "O-33", "type": "equip", "art": "huile",
-           "effect": "Tant que le groupe la possède : la chaleur (rochers, lande) ne fait plus perdre de boost."},
- "couvertures": {"unique": True, "name": "Couvertures des bergers", "icon": "bag", "desc": "Des couvertures de laine brute qui sentent le mouton et la fumée.", "code": "O-34", "type": "equip",
+_E1 = json.load(open(f'{ROOT}/levels/etape1.json'))['items']
+items = {k: _E1[k] for k in ('herbes', 'medaillon', 'bonnet')}   # cartes partagées : définition identique (même carte imprimée)
+items.update({
+ "carnet": {"name": "Carnet d'Aldegonde", "icon": "scroll", "desc": "Un carnet de peau roussi, trouvé sous l'âtre de la cabane de la Rousse.", "code": "O-30", "type": "relique", "art": "carnet", "keep": True,
+            "effect": "« Qu'on m'enterre là où Josse jouait, sous le pommier de la Combe. » Conservé dans la campagne."},
+ "silexPierrefeu": {"name": "Sac de silex de Pierrefeu", "icon": "rune", "desc": "Des silex noirs du banc du bas, donnés par Douce.", "code": "O-31", "type": "relique", "art": "sacSilex", "keep": True,
+                    "effect": "Des silex noirs du banc du bas, qui chantent sous l'acier. Une forge saura quoi en faire. Conservé."},
+ "ordreBaron": {"name": "Ordre signé du baron", "icon": "scroll", "desc": "L'ordre de détruire la pierre de la Source, signé et scellé aux armes de Merlange.", "code": "O-32", "type": "relique", "art": "ordreBaron", "keep": True,
+                "effect": "« Détruire la pierre, et n'en rien rapporter. » Signé Guérin de Merlange. Une preuve. Conservé."},
+ "outre": {"unique": True, "name": "Outre de Pierrefeu", "icon": "flask", "desc": "Une outre de peau, pleine d'une eau qui sent la pierre.", "code": "O-33", "type": "equip", "art": "outre",
+           "effect": "Tant que le groupe la possède : en bas, un test de Force raté ne coûte plus de boost (chaleur)."},
+ "couvertures": {"unique": True, "name": "Couvertures des bergers", "icon": "bag", "desc": "Des couvertures de laine brute qui sentent le mouton et la fumée.", "code": "O-34", "type": "equip", "art": "couvertures",
                  "effect": "Tant que le groupe les possède : le froid (neige, glace) ne fait plus perdre de PV."},
- "corde": {"unique": True, "name": "Corde des Morel", "icon": "key", "desc": "Trente brasses de chanvre goudronné, prêtées par Jacquet Morel.", "code": "O-35", "type": "equip",
-           "effect": "Tant que le groupe la possède : les tests d'Agilité des crevasses et des passerelles sont faciles."},
- "baume": {"name": "Baume de résine", "icon": "herb", "desc": "Un pot de résine de pin cuite avec de la graisse.", "code": "O-36", "type": "conso", "art": "herbes",
+ "cordeMorel": {"unique": True, "name": "Corde des Morel", "icon": "key", "desc": "Trente brasses de chanvre goudronné, prêtées par Jacquet Morel.", "code": "O-35", "type": "equip", "art": "cordeMorel",
+                "effect": "Tant que le groupe la possède : les tests d'Agilité des crevasses et des passerelles sont faciles."},
+ "baume": {"name": "Baume de résine", "icon": "herb", "desc": "Un pot de résine de pin cuite avec de la graisse.", "code": "O-36", "type": "conso", "art": "baume",
            "useEffects": [heal(2), status('cure')], "useCond": {"type": "wounded"}, "useNeed": "le héros actif n'a pas besoin de soins.",
            "effect": "Utiliser : soigne 2 PV au héros actif et guérit le poison. Défaussez la carte."},
- "masse": {"unique": True, "name": "Masse du banc du bas", "icon": "attack", "desc": "La masse de Garin, le père de Brann. Le manche est poli par deux mains différentes.", "code": "O-37", "type": "equip",
+ "masse": {"unique": True, "name": "Masse du banc du bas", "icon": "attack", "desc": "La masse de Garin, le père de Brann. Le manche est poli par deux mains différentes.", "code": "O-37", "type": "equip", "art": "masse",
            "effect": "Brann la porte : +1 dégât à ses attaques pendant cette étape."},
- "clocheMeneuse": {"name": "Cloche de la meneuse", "icon": "bell", "desc": "Une cloche de bronze cabossée, au collier de cuir rongé.", "code": "O-38", "type": "quete",
+ "clocheMeneuse": {"name": "Cloche de la meneuse", "icon": "bell", "desc": "Une cloche de bronze cabossée, au collier de cuir rongé.", "code": "O-38", "type": "quete", "art": "clocheMeneuse",
                    "effect": "La cloche de la brebis meneuse d'Anseau, retrouvée dans la combe aux loups. À rapporter au refuge."},
-}
+})
 
 # ------------------------------------------------------------------ carte
 tiles = {k: {kk: vv for kk, vv in v.items() if kk in ('terrain', 'code', 'label', 'blocked', 'zone')} for k, v in MAP['tiles'].items()}
@@ -143,7 +138,7 @@ place('pins', "Une forêt de pins qui sent la résine chaude.",
 
 place('pierrefeu', "Des cabanes de pierre sèche accrochées au versant, et le bruit des masses.",
       "Le village des carriers, collé à la carrière comme un nid d'hirondelles. Une poussière grise se colle aux dents. Partout, des treuils et des rampes.",
-      [act('chant', 'camp', "Rester pour le chant du soir", "+1 glas. Repos complet des héros présents ; les carriers chantent. (Brann, si c'est lui qui reste.)", [], once=True),
+      [act('chant', 'camp', "Rester pour le chant du soir", "+1 glas. Repos complet des héros présents. Le soir, Douce et ses carriers chantent.", [], once=True),
        act('repas', 'heart', "Manger avec les carriers", "Héros présents : +2 PV.", [heal(2, 'here'), toast("Du pain dur, du fromage de chèvre, et une soupe où la cuillère tient debout. Personne ne parle en mangeant.")], once=True)],
       poi={"icon": "camp", "label": "Pierrefeu"})
 
@@ -214,17 +209,19 @@ place('col', "Un passage entre deux dents de pierre. Il y neige même en août."
                 [boost(-1), toast("Des pierres empilées. Vous tournez autour un moment dans le vent : <b>−1 boost</b>.")])], once=True)],
       poi={"icon": "rune", "label": "Col"})
 
+CHUTE_PASSERELLE = IF(has('corde'), [toast("Une planche cède. Encordés, vous restez pendus au filin, sans mal, et vous remontez en bas. Il faudra recommencer.")],
+                      [dmg(2), toast("Une planche cède. Vous vous rattrapez au filin, l'épaule contre la roche : <b>−2 PV</b>. Vous êtes toujours en bas.")])
 place('gorges', "Un couloir de roche chaude. Des passerelles de corde au-dessus du vide.",
       "Les gorges : la Lente passe ici au printemps, en grondant. En été, la roche chauffe comme un four, et les parois tombent par plaques. Des passerelles de corde enjambent les ressauts.",
       [act('passerelle', 'move', "Prendre les passerelles", "Agilité : rejoint le haut des gorges ; échec : −2 PV.", [
-           IF(has('corde'),
-              [test('agilite', 'facile', "Traverser les passerelles (encordé)", [move('hautGorges'), toast("Encordé, on traverse presque sans regarder en bas.")], [dmg(2), toast("Une planche cède ; la corde vous retient, mais la roche vous a cueilli : <b>−2 PV</b>.")])],
-              [test('agilite', 'normal', "Traverser les passerelles", [move('hautGorges'), toast("La passerelle tangue, grince, tient.")], [dmg(2), toast("Une planche cède. Vous vous rattrapez au filin, l'épaule contre la roche : <b>−2 PV</b>. Vous êtes toujours en bas.")])])],
+           IF(has('cordeMorel'),
+              [test('agilite', 'facile', "Traverser les passerelles (corde des Morel)", [move('hautGorges'), toast("Avec la corde des Morel en main courante, on traverse presque sans regarder en bas.")], [CHUTE_PASSERELLE])],
+              [test('agilite', 'normal', "Traverser les passerelles", [move('hautGorges'), toast("La passerelle tangue, grince, tient.")], [CHUTE_PASSERELLE])])],
            cond=nflag('pierreLue'), need="(on ne remonte pas après la Source)"),
        act('retendre', 'force', "Aider Jacquet à retendre un filin", "Force : il prête une corde en échange.", [
-           test('force', 'normal', "Retendre le filin", [give('corde'), qd('corde'), toast("Le filin chante sous la tension. Jacquet vous jette une <b>corde</b> roulée : « Vous me la rendrez. Ou vous serez morts, et je la reprendrai sur vous. »")],
+           test('force', 'normal', "Retendre le filin", [give('cordeMorel'), qd('corde'), toast("Le filin chante sous la tension. Jacquet vous jette une <b>corde</b> roulée : « Vous me la rendrez. Ou vous serez morts, et je la reprendrai sur vous. »")],
                 [dmg(1), toast("Le filin vous échappe et vous fouette l'avant-bras : <b>−1 PV</b>. « Encore une fois, et doucement. »")])],
-           cond=nhas('corde'))],
+           cond=nhas('cordeMorel'))],
       poi={"icon": "move", "label": "Passerelles"})
 
 place('hautGorges', "La sortie des gorges, sous un ciel trop grand.",
@@ -356,11 +353,10 @@ cast = [
  # le baron n'apparaît pas dans cette étape (jamais posé) : il sert de cible à la réputation (rep.baron)
  npc('baron', 'Guérin de Merlange', 'noble', 'routeHaut', "Baron de Merlange (absent)", 'Noble', spawnOn='absent'),
  npc('mabile', 'Mabile', 'oldwoman', 'cirque', "Gardienne de la Source", 'Vieille femme', color="#cfd6dc"),
- foe('loup1', 'Loup', 'fox', 'combe', 3, 50, 10, 'Loup', LOUP, guard=3),
+ foe('loup1', 'Louve meneuse', 'fox', 'combe', 4, 50, 10, 'Loup', LOUP, guard=3),
  foe('loup2', 'Loup', 'fox', 'combe', 3, 50, 10, 'Loup', LOUP, guard=3, minParty=2),
- foe('loup3', 'Loup', 'fox', 'combe', 3, 50, 10, 'Loup', LOUP, guard=3, minParty=3),
- foe('vipere1', 'Vipère', 'wolf', 'pins', 2, 50, 10, 'Petite bête', VIP, spawnOn='viperes', guard=1),
- foe('vipere2', 'Vipère', 'wolf', 'pins', 2, 50, 10, 'Petite bête', VIP, spawnOn='viperes', guard=1, minParty=3),
+ foe('vipere1', 'Vipère', 'wolf', 'pins', 3, 50, 10, 'Petite bête', VIP, spawnOn='viperes', guard=1),
+ foe('vipere2', 'Vipère', 'wolf', 'pins', 3, 50, 10, 'Petite bête', VIP, spawnOn='viperes', guard=1, minParty=3),
  foe('mort1', 'Mort du glacier', 'skeleton', 'glacier', 4, 50, 10, 'Mort-vivant', MORT, spawnOn='mortsGlacier', undead=True, guard=2),
  foe('mort2', 'Mort du glacier', 'skeleton', 'glacier', 3, 50, 10, 'Mort-vivant', MORT, spawnOn='mortsGlacier', undead=True, guard=2, minParty=2),
  foe('lav1', "Lavandière (l'aînée)", 'washer', 'source', 3, 55, 10, 'Spectre', LAV, team='boss', spawnOn='lavandieres', undead=True, guard=2, color="#d8e4ea"),
@@ -368,13 +364,12 @@ cast = [
  foe('lav3', "Lavandière (la cadette)", 'washer', 'source', 3, 55, 10, 'Spectre', LAV, team='boss', spawnOn='lavandieres', undead=True, guard=2, color="#d8e4ea"),
  foe('hamelin', 'Sergent Hamelin', 'soldier', 'glacier', 5, 55, 20, 'Sergent', "Le sergent du baron. Il a lu votre contrat au Brochet. Il fait le travail sale sans état d'âme, et il tient parole.", spawnOn='hamelinN', color="#6a5a8a"),
  foe('hamelinF', 'Sergent Hamelin (furieux)', 'soldier', 'glacier', 7, 60, 20, 'Sergent', "Le sergent du baron, qui a porté trois lieues un gamin de passeur emmailloté en croyant porter Lise. Il ne l'a pas digéré.", spawnOn='hamelinF', color="#6a5a8a"),
- foe('caporal', 'Caporal Thibaut', 'soldier', 'glacier', 4, 55, 15, 'Sergent', "Le caporal qui a pris la place d'Hamelin. Il n'en voulait pas. Il obéit quand même.", spawnOn='caporal', color="#6a5a8a"),
  foe('soldat1', 'Arbalétrier', 'soldier', 'glacier', 3, 55, 15, 'Soldat', SOLD, spawnOn='embuscade'),
  foe('soldat2', 'Arbalétrier', 'soldier', 'cirque', 3, 55, 15, 'Soldat', SOLD, spawnOn='embuscade'),
  foe('soldat3', 'Arbalétrier', 'soldier', 'grottes', 3, 55, 15, 'Soldat', SOLD, spawnOn='embuscade', minParty=3),
 ]
 SOLDATS = ['soldat1', 'soldat2', 'soldat3']
-CHEFS = ['hamelin', 'hamelinF', 'caporal']
+CHEFS = ['hamelin', 'hamelinF']
 
 # ------------------------------------------------------------------ dialogues
 dialogues = {}
@@ -564,6 +559,7 @@ DUEL = [despawn('soldat1'), despawn('soldat2'), despawn('soldat3'), setf('duel')
 dialogues['embuscade'] = {"scene": "Au-dessus du glacier, un homme est assis sur un rocher, les coudes sur les genoux. Autour de lui, dans la neige, des soldats aux couleurs de Merlange, l'arbalète tendue. Un carreau est déjà planté à vos pieds. Le sergent Hamelin lève un papier scellé.", "start": "a", "nodes": {
  "a": N('hamelin', "Mes gardiens de fanal. Vous êtes montés loin, pour des gens qu'on paie à garder une lampe.", 'b',
         variants=[V(mem('acte1.hamelinDupe'), "Un gamin de passeur. Emmailloté comme un jambon. Trois lieues dans mes bras avant qu'il me demande à boire, avec l'accent de Grève-Basse. Vous m'avez bien eu. (Il ne sourit pas.) Le baron a beaucoup ri. Moi moins. Le contrat est rompu, au cas où vous vous posiez la question."),
+                  V(ALL(mem('acte1.contratRompu'), mem('acte1.hamelinDesarme')), "Tiens. Les anciens employés. La dernière fois, au prieuré, vous m'avez mis à genoux dans la boue. (Il se lève.) Cette fois-ci, j'ai choisi le terrain."),
                   V(mem('acte1.contratRompu'), "Tiens. Les anciens employés. Vous êtes montés loin, pour des gens qui ne sont plus payés.")],
         effects=[IF(mem('acte1.hamelinDupe'), [rem('acte1.contratRompu'), setf('contratRompuIci'), rep('hamelin', -1)])]),
  "b": N('hamelin', "L'ordre du baron. Je dois <b>détruire votre pierre</b>. Il ne veut pas qu'on puisse un jour lui demander d'en discuter les termes. Il dit que les marchés qu'on discute sont des marchés qu'on perd.", 'c'),
@@ -582,19 +578,10 @@ dialogues['embuscade'] = {"scene": "Au-dessus du glacier, un homme est assis sur
  "vol_ko": N('hamelin', "(Il vous attrape le poignet au vol, sans même regarder.) Toujours les doigts fins, demoiselle. Pas assez fins. (Il vous repousse d'un coup de genou.) Tirez !", 'combat', effects=[dmg(1)]),
  "duel": N('narrator', "Les arbalétriers reculent dans la neige. Hamelin tire son épée et attend, les pieds bien plantés. Au-dessus du cirque, la neige craque, très doucement, comme un plancher sous un pas.", None),
  "laisser": N('hamelin', "Voilà des employés. Vingt livres au printemps, comme convenu. (Il passe sans vous regarder. Ses hommes le suivent vers la Source, la masse sur l'épaule.) Ne traînez pas, la montagne n'aime pas le bruit qu'on va faire.", None,
-        effects=[despawn('hamelin'), despawn('hamelinF'), despawn('caporal')] + [despawn(s) for s in SOLDATS] + [setf('pierreLaissee'), setf('embuscadeFinie'), rem('acte1.pierreBrisee'), rep('baron', 1), rep('hamelin', 1),
+        effects=[despawn('hamelin'), despawn('hamelinF')] + [despawn(s) for s in SOLDATS] + [setf('pierreLaissee'), setf('embuscadeFinie'), rem('acte1.pierreBrisee'), rep('baron', 1), rep('hamelin', 1),
                  toast("<i>Derrière vous, des coups de masse résonnent dans le cirque. La pierre ne sera plus lue par personne. Vous l'avez recopiée, au moins ?</i>")]),
  "combat": N('narrator', "Les arbalètes claquent. Les carreaux sifflent dans la neige.", None, effects=[setf('combatHamelin')]),
 }}
-dialogues['embuscadeCaporal'] = {"scene": "Au-dessus du glacier, des soldats aux couleurs de Merlange, l'arbalète tendue. Un carreau est déjà planté à vos pieds. Celui qui les commande est jeune, et porte des galons trop neufs.", "start": "a", "nodes": {
- "a": N('caporal', "Le sergent Hamelin est mort au printemps. Le baron m'a donné sa place et ses ordres. Je ne voulais ni l'une ni les autres. (Il montre un papier scellé.) Je dois <b>détruire la pierre</b>. Et vous empêcher de m'en empêcher.", None, choices=[
-    C("La pierre est lue. La casser ne sert plus à rien. Rentrez chez vous, caporal.", None, once=True, test=T('volonte', 'normal', "Faire reculer le caporal", 'ok', 'ko')),
-    C("Personne ne touche à cette pierre.", 'ko')]),
- "ok": N('caporal', "(Il baisse les yeux sur le papier.) Gardez-le, alors. Moi, je ne sais pas lire, de toute façon. (Il vous le tend, et ses hommes redescendent.)", None,
-        effects=[give('ordreBaron'), rem('acte1.ordreBaron'), setf('ordrePris'), qd('ordre'), despawn('caporal')] + [despawn(s) for s in SOLDATS] + [setf('embuscadeFinie')]),
- "ko": N('caporal', "Alors c'est comme ça. Tirez.", None, effects=[setf('combatHamelin')]),
-}}
-
 # ---- PNJ secondaires (courts)
 dialogues['gaucher'] = {"scene": "Un carrier aux avant-bras comme des cuisses, qui graisse un treuil avec de la graisse de mouton.", "start": "a", "nodes": {
  "a": N('gaucher', "Vous voulez des silex ? Voyez la patronne. Vous voulez un conseil ? Ne restez pas sous le treuil.", None, choices=[
@@ -663,30 +650,25 @@ dialogues['jacquet'] = {"scene": "Un homme maigre, assis au bord d'une passerell
 talk = {k: [{"dialogue": k}] for k in ['douce', 'mabile', 'gaucher', 'ponce', 'tiphaine', 'anseau', 'jacquet']}
 
 # ------------------------------------------------------------------ règles de terrain (saison)
-def chaleur(terr, label):
-    return {"id": f"chaleur_{terr}", "label": label, "when": "turnStart", "terrain": terr, "cond": nhas('outre'), "effects": [
-        rnd(50, [IF(flag('canicule'),
-                    [test('volonte', 'normal', "Tenir sous le soleil", [], [boost(-1), toast("Le soleil vous écrase la nuque. {héros} n'a plus d'eau dans la tête : <b>−1 boost</b>. <small>(Une outre protège de la chaleur.)</small>")])],
-                    [test('volonte', 'facile', "Tenir sous le soleil", [], [boost(-1), toast("La chaleur monte des pierres comme d'un four. {héros} titube : <b>−1 boost</b>. <small>(Une outre protège de la chaleur.)</small>")])])])]}
+CHUTE_CREVASSE = [{"type": "stopMove"},
+    IF(has('corde'), [toast("Un pont de neige cède sous {héros}. La corde se tend d'un coup et le retient au bord, sans mal. Il s'arrête là.")],
+       [dmg(1), rnd(40, [wound(), toast("Un pont de neige cède : {héros} tombe dans une crevasse et s'en extrait en sang. <b>−1 PV et une Blessure</b>. Il s'arrête là. <small>(Encordé, une chute ne coûte rien.)</small>")],
+                    [toast("Un pont de neige cède sous {héros}, qui se rattrape au bord : <b>−1 PV</b>. Il s'arrête là. <small>(Encordé, une chute ne coûte rien.)</small>")])])]
+BAS = ['rock', 'plains', 'forest', 'village', 'ruins']   # « en bas » : la chaleur (tests de Force ratés), voir chaleur() plus bas
 terrainRules = [
- chaleur('rock', "Chaleur des rochers"),
- chaleur('plains', "Chaleur de la lande"),
  {"id": "froid", "label": "Froid des hauteurs", "when": "turnStart", "cells": ';'.join(FROID), "cond": nhas('couvertures'),
   "effects": [dmg(1), toast("Le froid des hauteurs mord {héros} jusqu'aux os : <b>−1 PV</b>. <small>(Les couvertures des bergers protègent du froid.)</small>")]},
  {"id": "crevasses", "label": "Crevasses", "when": "enter", "terrain": "ice", "effects": [
-    IF(has('corde'),
-       [test('agilite', 'facile', "Éviter les crevasses (encordé)", [], [{"type": "stopMove"}, dmg(1), toast("La glace cède sous {héros} ; la corde le retient au bord : <b>−1 PV</b>, il s'arrête là.")])],
-       [test('agilite', 'normal', "Éviter les crevasses", [], [{"type": "stopMove"}, dmg(1), rnd(40, [wound(), toast("Un pont de neige cède : {héros} tombe dans une crevasse et s'en extrait en sang. <b>−1 PV et une Blessure</b>. Il s'arrête là.")], [toast("Un pont de neige cède sous {héros}, qui se rattrape au bord : <b>−1 PV</b>. Il s'arrête là.")])])])]},
+    IF(has('cordeMorel'), [test('agilite', 'facile', "Éviter les crevasses (corde des Morel)", [], CHUTE_CREVASSE)],
+       [test('agilite', 'normal', "Éviter les crevasses", [], CHUTE_CREVASSE)])]},
  {"id": "eboulements", "label": "Éboulements des gorges", "when": "enter", "cells": ';'.join(GORGES), "effects": [
     rnd(30, [toast("Un bruit de sac qu'on vide, au-dessus : <b>éboulement !</b>"), test('agilite', 'normal', "Esquiver l'éboulement", [toast("{héros} se plaque contre la paroi. Les pierres passent.")], [dmg(1), {"type": "stopMove"}, toast("Une plaque de roche frappe {héros} à l'épaule : <b>−1 PV</b>. Il s'arrête, sonné.")])])]},
  {"id": "embuscade", "label": "Embuscade d'Hamelin", "when": "enter", "cells": ';'.join(HAUT), "cond": ALL(flag('pierreLue'), nflag('embuscade')), "effects": [
     setf('embuscade'), {"type": "stopMove"}, qs('ordre'),
     toast("Un carreau d'arbalète se plante dans la neige, aux pieds de {héros}."),
-    IF(mem('acte1.hamelinMort'),
-       [wave('caporal'), wave('embuscade'), dlg('embuscadeCaporal', 'caporal')],
-       [IF(mem('acte1.hamelinDupe'),
-           [wave('hamelinF'), wave('embuscade'), dlg('embuscade', 'hamelinF')],
-           [wave('hamelinN'), wave('embuscade'), dlg('embuscade', 'hamelin')])])]},
+    IF(mem('acte1.hamelinDupe'),
+       [wave('hamelinF'), wave('embuscade'), dlg('embuscade', 'hamelinF')],
+       [wave('hamelinN'), wave('embuscade'), dlg('embuscade', 'hamelin')])]},
 ]
 # avalanche : héros qui commencent leur tour en haut après la chute de la neige
 ens = []
@@ -702,7 +684,7 @@ AVALANCHE = [setf('avalanche'), {"type": "bell"},
          "<b>Courez.</b> Tout héros qui commence son tour <b>en haut de la montagne</b> (les cinq premières rangées de tuiles, de la Source au col) est pris par la neige : −2 PV et une carte Blessure, puis −1 PV à chaque tour tant qu'il y reste.", 'assets/bg/painting2.jpg'),
     IF(ANY(*[alive(c) for c in CHEFS + SOLDATS]),
        [toast("Les hommes du baron courent aussi, dans la même direction que vous, sans plus se soucier de personne : <b>retirez leurs figurines</b>."),
-        IF(ANY(alive('hamelin'), alive('hamelinF'), alive('caporal')), [setf('hamelinFui'), toast("<i>Hamelin s'enfuit dans la neige, l'ordre du baron dans sa ceinture.</i>")])] +
+        IF(ANY(alive('hamelin'), alive('hamelinF')), [setf('hamelinFui'), toast("<i>Hamelin s'enfuit dans la neige, l'ordre du baron dans sa ceinture.</i>")])] +
        [despawn(c) for c in CHEFS + SOLDATS])]
 def glas_event(n):
     ev = []
@@ -711,14 +693,14 @@ def glas_event(n):
     if n == 6:
         ev.append(IF(nflag('hamelinAnnonce'), [setf('hamelinAnnonce'), toast("En contrebas, sur la route, un éclat de métal au soleil : <b>des hommes aux couleurs de Merlange</b> montent derrière vous.")]))
     if n == 14:
-        ev.append(IF(nflag('pierreLue'), [setf('canicule'), toast("Le soleil tape comme un marteau sur une enclume. <b>Canicule</b> : sans outre, la chaleur devient un test de Volonté normal.")]))
+        ev.append(IF(nflag('pierreLue'), [setf('canicule'), toast("Le soleil tape comme un marteau sur une enclume. <b>Canicule</b> : sans outre, en bas, un test de Force raté coûte maintenant <b>2 boosts</b>.")]))
     if n == 22:
         ev.append(IF(nflag('crepuscule'), [toast("Les ombres s'allongent sur les Dents Grises. <i>L'été ne durera pas : là-haut, la glace reviendra.</i>")]))
     ev.append(IF(flag('descente'), [counter('aval'),
         IF(ALL(ccond('aval', 4), nflag('avalancheTombe')), [setf('avalancheTombe'), {"type": "bell"}, toast("<b>La montagne bouge.</b>")],
            [IF(ALL(ccond('aval', 2), nflag('aval1')), [setf('aval1'), {"type": "bell"}, toast("Au-dessus du cirque, la neige <b>craque</b>, longuement, comme un plancher sous un pas. <i>Descendez. Vite.</i>")])])]))
     return ev
-glasEvents = {str(n): glas_event(n) for n in range(1, 46)}
+glasEvents = {str(n): glas_event(n) for n in range(1, 50)}
 terrainRules.insert(0, {"id": "chuteNeige", "label": "L'avalanche tombe", "when": "turnStart", "cells": ';'.join(tiles), "cond": ALL(flag('avalancheTombe'), nflag('avalanche')), "effects": AVALANCHE})
 
 # ------------------------------------------------------------------ fin : Hamelin vaincu, lavandières vaincues, victoire
@@ -731,14 +713,12 @@ HAM_KO = [IF(NOT(has('ordreBaron')),
           choose("Hamelin, à genoux", "Le sergent attend, les mains ouvertes sur les cuisses. Il ne demande rien.", [
               opt("Le laisser redescendre. « Dites au baron que la pierre a parlé. »", [rem('acte1.hamelinEpargne'), rep('hamelin', 1), toast("Hamelin se relève, ramasse son bonnet, et redescend sans se retourner. <i>Il s'en souviendra. Dans quel sens, c'est une autre affaire.</i>")]),
               opt("L'achever dans la neige.", [rem('acte1.hamelinMort'), rep('baron', -1), toast("La neige boit le sang très vite. Personne ne dit rien. <i>Au château, quelqu'un comptera un homme de moins.</i>")])])]
-onDefeat = {'hamelin': HAM_KO, 'hamelinF': HAM_KO,
-            'caporal': [IF(NOT(has('ordreBaron')), [give('ordreBaron'), rem('acte1.ordreBaron'), qd('ordre'), toast("Sur le caporal, un papier scellé aux armes de Merlange : <b>l'ordre du baron</b>.")]), setf('embuscadeFinie'),
-                        IF(ANY(*[alive(s) for s in SOLDATS]), [toast("Les arbalétriers s'enfuient : <b>retirez leurs figurines</b>.")] + [despawn(s) for s in SOLDATS])]}
+onDefeat = {'hamelin': HAM_KO, 'hamelinF': HAM_KO}
 LAV_FIN = IF(ALL(NOT(alive('lav1')), NOT(alive('lav2')), NOT(alive('lav3'))),
              [setf('lavPassees'), qd('lavandieres'), toast("La dernière lavandière se défait comme de la brume sur l'eau. Le linceul flotte un instant, puis coule. <i>La pierre attend la dernière lumière.</i>")])
 for l in ['lav1', 'lav2', 'lav3']: onDefeat[l] = [LAV_FIN]
-LOUPS_FIN = IF(ALL(NOT(alive('loup1')), NOT(alive('loup2')), NOT(alive('loup3'))), [setf('loupsMorts'), toast("La combe se tait. <i>Dans la tanière, quelque chose brille sous la laine.</i>")])
-for l in ['loup1', 'loup2', 'loup3']: onDefeat[l] = [LOUPS_FIN]
+LOUPS_FIN = IF(ALL(NOT(alive('loup1')), NOT(alive('loup2'))), [setf('loupsMorts'), toast("La combe se tait. <i>Dans la tanière, quelque chose brille sous la laine.</i>")])
+for l in ['loup1', 'loup2']: onDefeat[l] = [LOUPS_FIN]
 
 onReveal = {
  'pierrefeu': [IF(party('brann'),
@@ -752,23 +732,11 @@ onReveal = {
      [toast("Du haut des rampes, une voix à faire tomber les pierres : « Des gens d'en bas ! Montez, on ne mord pas ! »")])],
  'combe': [toast("Des grognements montent de la combe. Les loups ne fuient pas : ils ont faim.")],
  'source': [narr("La Source", "Au fond du cirque, au pied de la falaise noire : un bassin rond, parfaitement immobile, si sombre qu'on n'y voit pas son reflet. L'eau en sort par en dessous, sans bruit. Une pierre levée, à moitié dans l'eau." + BR + "C'est tout. Un fleuve qui fait trembler un pays naît là, d'un trou d'eau qu'on traverserait en dix brasses.", 'assets/bg/painting3.jpg')],
- 'glacier': [toast("Le glacier. Sur la glace, <b>chaque pas est un test d'Agilité</b> (les crevasses). Une corde aide.")],
+ 'glacier': [toast("Le glacier. Sur la glace, <b>chaque pas est un test d'Agilité</b> (les crevasses). La corde des Morel rend le test facile ; encordés (carte R-03), une chute ne coûte rien.")],
 }
 onEnter = {'routeHaut': [IF(flag('pierreLue'), [qd('descente'), {"type": "victory"}])]}
 
-# ------------------------------------------------------------------ rencontres mineures
-minors = [
- {"id": "cairnC", "name": "Cairn de carriers", "icon": "rune", "terrains": ["rock", "snow", "plains"], "desc": "Des pierres empilées, la plus haute marquée d'un cercle et d'une flamme.", "activities": [
-    act('cairnLire', 'rune', "Lire la marque", "Un repère.", [toast("Un cercle, une flamme, et une flèche grossière vers le haut. Les carriers balisent le chemin de la Source depuis toujours : <b>+1 boost</b>."), boost(1)], once=True)]},
- {"id": "sourceTarie", "name": "Source tarie", "icon": "drop", "terrains": ["plains", "rock", "forest"], "desc": "Une source de berger, à sec. La mousse est encore humide dessous.", "activities": [
-    act('creuser', 'drop', "Creuser sous la mousse", "Intelligence : trouver l'eau.", [test('intelligence', 'normal', "Trouver l'eau", [heal(2, 'here'), toast("Une main de profondeur, et l'eau remonte, froide. <b>+2 PV</b> pour ceux qui sont là.")], [boost(-1), toast("De la terre, encore de la terre. Vous avez soif et mal aux ongles : <b>−1 boost</b>.")])], once=True)]},
- {"id": "nidViperes", "name": "Pierrier chaud", "icon": "eye", "terrains": ["rock", "forest"], "desc": "Un tas de pierres plates qui chauffent au soleil. Il y a quelque chose dessous.", "activities": [
-    act('soulever', 'agilite', "Soulever les pierres", "Agilité : un sac de colporteur… et ce qui dort dessous.", [test('agilite', 'normal', "Soulever sans se faire mordre", [give('herbes'), toast("Un sac de colporteur oublié, et des herbes encore bonnes.")], [dmg(1), status('poison'), toast("Une vipère vous mord le poignet : <b>−1 PV et poison</b>.")])], once=True)]},
- {"id": "bouquetin", "name": "Bouquetin mort", "icon": "herb", "terrains": ["snow", "rock"], "desc": "Un bouquetin tombé d'une corniche, gelé, intact.", "activities": [
-    act('depecer', 'force', "Prélever de la viande", "Force : le froid l'a conservé.", [test('force', 'normal', "Dépecer la bête gelée", [heal(2, 'here'), toast("De la viande crue et froide, mais c'est de la viande : <b>+2 PV</b> pour ceux qui sont là.")], [dmg(1), toast("Le couteau ripe sur la peau gelée et vous entaille la main : <b>−1 PV</b>.")])], once=True)]},
- {"id": "genepi", "name": "Touffe de génépi", "icon": "herb", "terrains": ["snow", "rock"], "desc": "Une touffe d'herbe argentée, accrochée à la roche.", "activities": [
-    act('cueillirG', 'herb', "Cueillir le génépi", "Héros présents : +1 boost.", [boost(1, 'here'), toast("Amer à pleurer. Ça réveille : <b>+1 boost</b>.")], once=True)]},
-]
+minors = []   # rencontres placées : voir vie.py
 
 # ------------------------------------------------------------------ quêtes (jamais affichées)
 quests = {
@@ -792,7 +760,8 @@ intro = [
   "Vous êtes partis le lendemain, vers l'amont."},
  {"title": "Le Haut-Pays", "image": "assets/bg/painting3.jpg", "text":
   "<b>But</b> : remonter la Lente jusqu'à <b>la Source</b>, dans les Dents Grises, et lire ce qu'Aldegonde a vraiment gravé sur la pierre. Puis redescendre jusqu'à la <b>route du Haut-Pays</b>, d'où vous partez." + BR +
-  "Après <b>Pierrefeu</b>, la carrière, deux chemins : <b>les gorges</b>, courtes et sèches, dont les parois tombent par plaques ; <b>le col</b>, long et froid. En bas, la <b>chaleur</b> coûte des boosts ; en haut, le <b>froid</b> coûte des PV ; sur le glacier, chaque pas peut ouvrir une <b>crevasse</b>." + BR +
+  "Après <b>Pierrefeu</b>, la carrière, deux chemins : <b>les gorges</b>, courtes et sèches, dont les parois tombent par plaques ; <b>le col</b>, long et froid. Les deux se rejoignent au glacier." + BR +
+  "<b>En bas</b> (rochers, lande, forêt, village, ruines), la <b>chaleur</b> : sans outre, un test de Force raté coûte aussi 1 boost. <b>En haut</b> (neige, glace), le <b>froid</b> : sans couvertures, −1 PV au début de chaque tour (sauf aux grottes et au refuge), et l'on avance d'<b>une case de moins</b>. Sur la glace, chaque pas peut ouvrir une <b>crevasse</b>." + BR +
   "<b>Blessures</b> : à partir de cette étape, un héros qui tombe prend une <b>carte Blessure</b> (−10 à une stat tirée au sort) pour cette étape et toute la suivante. Préparez les cartes Blessure (B-01 à B-05) à côté de la pioche d'objets." + BR +
   "Personne ne tiendra le compte de ce que vous apprendrez là-haut : <b>prenez des notes</b>. Ce qui est gravé sur une pierre ne se relit pas deux fois."},
  {"title": "Pour Brann", "image": "assets/bg/painting2.jpg", "cond": party('brann'), "text":
@@ -809,15 +778,40 @@ defeatText = {"title": "La montagne", "image": "assets/bg/painting2.jpg", "text"
   "Plus tard, des bergers trouveront des traces de pas qui montent, et aucune qui descende. Dans trente ans, quand la glace se retirera, quelqu'un vous verra peut-être, les yeux ouverts, à regarder vers le haut." + BR +
   "Recommencez : la montagne n'a pas bougé, et vous connaissez le chemin."}
 
+# ------------------------------------------------------------------ vie des tuiles (textes, rencontres, rôdeurs, butin, paquet d'été)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vie.py'), encoding='utf-8').read())
+
+# ------------------------------------------------------------------ chaleur : en bas, sans outre, un test de Force raté coûte 1 boost (2 en canicule)
+CHALEUR = IF(ALL(nhas('outre'), ANY(*[{"type": "onTerrain", "terrain": t} for t in BAS])),
+             [IF(flag('canicule'), [boost(-2), toast("La chaleur : {héros} a sué pour rien sous la canicule. <b>−2 boosts</b>. <small>(Une outre protège de la chaleur.)</small>")],
+                 [boost(-1), toast("La chaleur : {héros} a sué pour rien. <b>−1 boost</b>. <small>(Une outre protège de la chaleur.)</small>")])])
+def chaleur(x):
+    if isinstance(x, list):
+        for y in x: chaleur(y)
+    elif isinstance(x, dict):
+        if x.get('type') == 'test' and x.get('stat') == 'force': x['fail'] = x['fail'] + [CHALEUR]
+        if 'stat' in x and 'failEffects' in x and x.get('stat') == 'force': x['failEffects'] = x['failEffects'] + [CHALEUR]
+        for v in list(x.values()):
+            if v is not CHALEUR: chaleur(v)
+chaleur([places, minors, dialogues, terrainRules, onDefeat, onReveal, glasEvents, ENCOUNTERS])
+
+# ------------------------------------------------------------------ dernier glas : pierre lue, la neige tombe, mais l'objectif est rempli
+onLastGlas = [IF(flag('pierreLue'), [
+    narr("La montagne tombe", "Le dernier glas sonne quelque part sous la glace, et tout le haut de la montagne se détache d'un coup." + BR +
+         "Ceux qui sont encore dans les hauteurs (les cinq premières rangées de tuiles) sont pris par la neige : <b>une carte Blessure chacun</b>. Les autres courent, et la neige s'arrête à leurs talons." + BR +
+         "Vous vous retrouvez tous, plus tard, sur la route du Haut-Pays. Personne ne sait comment.", 'assets/bg/painting2.jpg')] +
+    [IF({"type": "heroAt", "hero": h, "cells": ';'.join(ENSEVELIS)}, [wound(h)]) for h in HEROS] +
+    [qd('descente'), {"type": "victory"}])]
+
 level = {
  "format": 1, "id": "etape3", "title": "Étape III — La Source", "tutorial": False, "season": "ete",
- "rules": {"wounds": True},
+ "rules": {"wounds": True, "slow": ["snow", "ice"]},
  "glasBase": {"facile": 36, "normal": 32, "difficile": 28}, "boost": {"start": 2, "max": 5, "perRound": 1},
  "hexMap": MAP['hexMap'], "tiles": tiles, "zones": [],
- "places": places, "cast": cast, "items": items, "minors": minors, "minorChance": 0.2,
+ "places": places, "cast": cast, "items": items, "minors": minors, "minorChance": 0, "encounters": ENCOUNTERS,
  "quests": quests, "intro": intro, "victoryText": victoryText, "defeatText": defeatText,
  "dialogues": dialogues, "talk": talk, "idleLine": {"baron": "Le baron est loin, à Merlange."}, "afterTalk": {}, "onReveal": onReveal, "onEnter": onEnter,
- "glasEvents": glasEvents, "onDefeat": onDefeat, "terrainRules": terrainRules,
+ "glasEvents": glasEvents, "onLastGlas": onLastGlas, "onDefeat": onDefeat, "terrainRules": terrainRules,
  "remember": [{"key": "acte1.etape3", "value": "true"}],
 }
 out = f'{ROOT}/levels/etape3.json'

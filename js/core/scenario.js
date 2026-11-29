@@ -161,7 +161,8 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
   const rider = () => party().find(h => h.mount && st.cast.some(c => c.id === h.mount.cast));
   const mountId = () => rider()?.mount.cast;
   const isRiding = id => !!S.mounted && rider()?.id === id && !!S.figs[mountId()]?.alive;
-  const moveOf = id => def(id).move + (isRiding(id) ? def(id).mount.bonus : 0);
+  const slowHere = id => (L0.rules?.slow || []).includes(tileOf(S.figs[id]?.tile)?.terrain); // terrains lents (neige…) : −1 déplacement
+  const moveOf = id => { const m = def(id).move + (isRiding(id) ? def(id).mount.bonus : 0); return slowHere(id) ? Math.max(1, m - 1) : m; };
   function boostMaxOf(id) { return st.boost.max + (def(id)?.boostMax || 0); }
   const hstat = (id, k, n = 1) => { S.hstats[id] ||= {}; S.hstats[id][k] = (S.hstats[id][k] || 0) + n; };
   /** Blessure (campagne) : −10 à une stat ; now = reçue pendant cette étape (enregistrée dans la campagne à la fin) */
@@ -252,6 +253,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     flag: k => !!S.flags[k], set: (k, v = true) => { S.flags[k] = v; },
     // --- lecture de l'état (conditions de l'éditeur)
     activeId: () => active(), skillOf, hpOf: id => S.figs[id]?.hp ?? 0, maxHpOf: id => def(id)?.hp ?? 0, partySize: () => S.party.length, difficulty: () => S.difficulty, round: () => S.round, glasNow: () => S.glas,
+    heroAt: (id, cells) => !!S.figs[id]?.alive && cells.includes(crOf(S.figs[id].tile)),
     isNight: () => S.tod === 'night', counterOf: k => S.counters[k] || 0,
     /** {héros} → nom du héros actif */
     fill: t => String(t ?? '').replace(/\{h[ée]ros\}|\{hero\}/gi, activeDef()?.name || 'vous'),
@@ -519,7 +521,7 @@ export async function runScenario({ engine, ui, dialogue, engineId, ready, draft
     await sleep(800);
     for (let n = before + 1; n <= S.glas; n++) if (st.glasEvents?.[n]) await st.glasEvents[n](g);
     if (S.glasMax - S.glas === 2) ui.toast('⚠ Plus que <b>2 glas</b> !', 3000);
-    if (S.glas >= S.glasMax) return finish(false);
+    if (S.glas >= S.glasMax) { if (st.onLastGlas) await st.onLastGlas(g); return finish(false); } // « au dernier glas » peut encore donner la victoire
     save();
   }
 

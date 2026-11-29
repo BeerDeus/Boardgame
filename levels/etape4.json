@@ -6059,12 +6059,12 @@
   "ordreBaron": {
    "name": "Ordre signé du baron",
    "icon": "scroll",
+   "desc": "L'ordre de détruire la pierre de la Source, signé et scellé aux armes de Merlange.",
    "code": "O-32",
    "type": "relique",
-   "art": "lettre",
-   "keep": false,
-   "desc": "L'ordre trouvé sur Hamelin : détruire la pierre de la Source.",
-   "effect": "« Détruire la pierre, et n'en rien rapporter. » Signé Guérin de Merlange. Preuve contre le baron (Étape IV)."
+   "art": "ordreBaron",
+   "keep": true,
+   "effect": "« Détruire la pierre, et n'en rien rapporter. » Signé Guérin de Merlange. Une preuve. Conservé."
   },
   "recuOdon": {
    "name": "Page des comptes du baron",

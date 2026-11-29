@@ -45,6 +45,7 @@ export function walk(L, visit) {
   for (const r of L.terrainRules || []) { const w = `Règle de terrain « ${r.label || r.id || '?'} »`; cnd(r.cond, w); eff(r.effects, w); }
   for (const c of L.cast || []) if (c.walk) { const w = `Marche de « ${c.name || c.id} »`; cnd(c.walk.cond, w); eff(c.walk.onStep, `${w} › à chaque pas`); eff(c.walk.onArrive, `${w} › à l'arrivée`); }
   cnd(L.rules?.crossBlocked, 'Règles › traverser les cases infranchissables');
+  eff(L.onLastGlas, 'Au dernier glas');
   (L.intro || []).forEach((p, i) => cnd(p.cond, `Introduction › page ${i + 1}`));
 }
 
@@ -96,6 +97,7 @@ export function checkLevel(L) {
     if (t.code != null && t.code !== '') { if (typeof t.code !== 'string') E('code de tuile : texte attendu', `Case ${k}`); else if (codes.has(t.code)) E(`code « ${t.code} » déjà utilisé par la case ${codes.get(t.code)}`, `Case ${k}`); else codes.set(t.code, k); }
     if (t.blocked) blocked.add(k); }
   for (const k of blocked) if (usedCells.has(k)) W(`case infranchissable mais porte le lieu « ${usedCells.get(k)} »`, `Case ${k}`);
+  for (const t of L.rules?.slow || []) if (!TERRAINS[t]) E(`terrain lent « ${t} » inconnu`, 'Règles › terrains lents');
   if (L.season && !SEASONS[L.season]) W(`saison « ${L.season} » inconnue (${Object.keys(SEASONS).join(', ')})`, 'Saison');
   // règles de terrain (saisons)
   (L.terrainRules || []).forEach((r, i) => {

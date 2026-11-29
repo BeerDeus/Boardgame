@@ -40,8 +40,11 @@
     {
      "id": "e3",
      "num": "Étape III",
-     "title": "À venir",
-     "soon": true
+     "title": "La Source",
+     "level": "levels/etape3.json",
+     "image": "assets/bg/painting3.jpg",
+     "status": "live",
+     "desc": "L'été a tout séché, et la Source n'est plus sous la glace. Remontez la Lente jusqu'aux Dents Grises et lisez ce que la bourgmestre a vraiment promis."
     },
     {
      "id": "e4",
